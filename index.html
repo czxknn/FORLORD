@@ -1,0 +1,2064 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZEROBOX — 免費工具全能箱 | 免下載免註冊的線上實用計算與文字工具</title>
+  <meta name="description" content="需要什麼工具，ZEROBOX 免費幫你完成。提供百分比、折扣、BMI、成績平均、考試倒數、毛利率、淨利、日期差距、字數統計等 15 款免費繁體中文線上工具，免下載、免註冊即開即用。" />
+  <meta property="og:title" content="ZEROBOX — 免費工具全能箱" />
+  <meta property="og:description" content="不需要下載、不需要註冊，打開 ZEROBOX，立即開始使用 15 項生活、學生、商業、時間與文字免費線上工具。" />
+  <meta property="og:type" content="website" />
+  <link rel="canonical" href="https://zerobox.example.com/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060B19',
+              900: '#0B132B',
+              800: '#131E3A',
+              700: '#1C2B4F',
+            },
+            emerald: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .card-hover:hover { transform: translateY(-3px); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+  </style>
+  <script id="schema-org" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ZEROBOX 免費工具全能箱",
+    "description": "需要什麼工具，ZEROBOX 免費幫你完成。提供 15 款免下載、免註冊的繁體中文免費線上計算器與文字工具。",
+    "inLanguage": "zh-Hant"
+  }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-navy-950/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- 品牌 LOGO -->
+      <a href="#/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-navy-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-black text-xl tracking-tight text-slate-900 dark:text-white">ZERO<span class="text-emerald-500">BOX</span></span>
+          <span class="hidden sm:inline-block ml-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">免費工具全能箱</span>
+        </div>
+      </a>
+
+      <!-- 桌面版導覽連結 -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#/" class="hover:text-emerald-500 transition-colors">首頁總覽</a>
+        <a href="#/?cat=all" onclick="scrollToSection('tools-section')" class="hover:text-emerald-500 transition-colors">全部 15 款工具</a>
+        <a href="#/?cat=favorites" onclick="scrollToSection('tools-section')" class="hover:text-emerald-500 transition-colors flex items-center gap-1">
+          我的收藏 <span id="nav-fav-count" class="text-xs px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-bold">0</span>
+        </a>
+        <a href="#guide-section" onclick="scrollToSection('guide-section')" class="hover:text-emerald-500 transition-colors">使用教學</a>
+        <a href="#faq-section" onclick="scrollToSection('faq-section')" class="hover:text-emerald-500 transition-colors">常見問題</a>
+      </nav>
+
+      <!-- 右側功能按鈕 -->
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" type="button" aria-label="切換深淺色模式" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-navy-900 hover:border-emerald-500/50 text-slate-700 dark:text-slate-200 transition-colors">
+          <span id="theme-icon-sun" class="hidden">☀️</span>
+          <span id="theme-icon-moon">🌙</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="開啟手機選單" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-navy-900 text-slate-700 dark:text-slate-200">
+          ☰
+        </button>
+      </div>
+    </div>
+
+    <!-- 手機版展開選單 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 px-4 py-4 space-y-3">
+      <a href="#/" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">🏠 首頁總覽</a>
+      <a href="#/?cat=all" onclick="closeMobileMenu(); scrollToSection('tools-section')" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">🧰 全部 15 款工具</a>
+      <a href="#/?cat=favorites" onclick="closeMobileMenu(); scrollToSection('tools-section')" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">❤️ 我的收藏工具</a>
+      <a href="#guide-section" onclick="closeMobileMenu(); scrollToSection('guide-section')" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">📖 使用教學</a>
+      <a href="#faq-section" onclick="closeMobileMenu(); scrollToSection('faq-section')" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">❓ 常見問題</a>
+    </div>
+  </header>
+
+  <!-- 主內容動態容器 -->
+  <main id="app-root" class="flex-1"></main>
+
+  <!-- 複製成功浮動提示 -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-emerald-500 text-navy-950 font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2">
+    <span>✅</span>
+    <span id="toast-msg">已成功複製結果到剪貼簿！</span>
+  </div>
+
+  <!-- 頁尾資訊 -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900/60 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="font-black text-xl text-slate-900 dark:text-white">ZERO<span class="text-emerald-500">BOX</span></span>
+            <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-medium">免費工具全能箱</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+            需要什麼工具，ZEROBOX 免費幫你完成。專為學生、上班族、創業者打造的純前端繁體中文工具平台，無需註冊、不儲存個人隱私資料，所有運算皆在你的瀏覽器本機瞬間完成。
+          </p>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-3">工具分類快速入口</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="#/?cat=life" class="hover:text-emerald-500">生活計算（百分比 / 折扣 / BMI）</a></li>
+            <li><a href="#/?cat=student" class="hover:text-emerald-500">學生工具（成績平均 / 考試倒數）</a></li>
+            <li><a href="#/?cat=business" class="hover:text-emerald-500">商業工具（毛利率 / 淨利 / 營業額）</a></li>
+            <li><a href="#/?cat=time" class="hover:text-emerald-500">時間工具（日期差距 / 年齡 / 單位）</a></li>
+            <li><a href="#/?cat=text" class="hover:text-emerald-500">文字工具（字數統計 / 大小寫 / 清理）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-3">商業合作與平台資訊</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="#monetization-section" onclick="scrollToSection('monetization-section')" class="hover:text-emerald-500">聯名合作與工具嵌入申請</a></li>
+            <li><a href="#monetization-section" onclick="scrollToSection('monetization-section')" class="hover:text-emerald-500">聯盟行銷與推薦夥伴計畫</a></li>
+            <li><a href="#monetization-section" onclick="scrollToSection('monetization-section')" class="hover:text-emerald-500">ZEROBOX Pro 進階版預告</a></li>
+            <li><span class="text-xs text-slate-500">隱私聲明：本網站採純本機運算，不上傳任何輸入數值。</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-slate-200 dark:border-slate-800 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>© 2026 ZEROBOX 免費工具全能箱. All rights reserved.</p>
+        <p>繁體中文純前端零元創業架構 · 支援手機、平板與電腦</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ==========================================
+    // 1. 完整 15 項工具資料庫與獨立 SEO Metadata
+    // ==========================================
+    const CATEGORIES = [
+      { id: 'all', name: '全部工具', icon: '🧰', desc: '瀏覽全部 15 款免費工具' },
+      { id: 'life', name: '生活計算', icon: '🧮', desc: '百分比、購物折扣與健康 BMI' },
+      { id: 'student', name: '學生工具', icon: '🎓', desc: '學期成績平均、考試倒數與讀書計畫' },
+      { id: 'business', name: '商業工具', icon: '💼', desc: '電商毛利率、淨利與營業額試算' },
+      { id: 'time', name: '時間工具', icon: '⏳', desc: '日期天數差距、精準年齡與單位轉換' },
+      { id: 'text', name: '文字工具', icon: '✍️', desc: '中英字數統計、大小寫與空白清理' },
+      { id: 'favorites', name: '我的收藏', icon: '❤️', desc: '儲存在瀏覽器的常用工具清單' }
+    ];
+
+    const TOOLS = [
+      {
+        slug: 'percentage-calculator',
+        name: '百分比計算器',
+        category: 'life',
+        categoryName: '生活計算',
+        icon: '％',
+        popular: true,
+        isNew: false,
+        shortDesc: '快速計算「A 的 B% 是多少」、「A 佔 B 的幾%」以及「數值增減百分比」。',
+        seoTitle: '線上百分比計算器（％數換算、成長率計算）| ZEROBOX 免費工具全能箱',
+        seoDesc: '免費繁體中文線上百分比計算器，支援三種最常用百分比換算公式：計算某數的百分之幾、兩數佔比與漲跌幅度百分比，一鍵複製結果。',
+        guide: '選擇你需要的計算情境（例如：計算折扣金額或業績成長幅度），輸入兩個數字後系統會自動在瀏覽器本機算出精準百分比與數值。'
+      },
+      {
+        slug: 'discount-calculator',
+        name: '折扣計算器',
+        category: 'life',
+        categoryName: '生活計算',
+        icon: '🏷️',
+        popular: true,
+        isNew: false,
+        shortDesc: '支援台灣習慣的「幾折（如 85 折）」與「折抵幾 %」，立即算出折後價與省下金額。',
+        seoTitle: '線上折扣計算器（台灣幾折換算、週年慶打折試算）| ZEROBOX 免費工具全能箱',
+        seoDesc: '逛街購物必備！輸入原價與台灣習慣的折數（例如 8 折、75 折、88 折），立即算出折扣後實付金額與總共省下多少錢。',
+        guide: '輸入商品原價，再輸入台灣常見的折數（例如打 8 折請輸入 8，打 85 折請輸入 85），也能額外疊加折價券金額。'
+      },
+      {
+        slug: 'bmi-calculator',
+        name: 'BMI 計算器',
+        category: 'life',
+        categoryName: '生活計算',
+        icon: '⚖️',
+        popular: true,
+        isNew: false,
+        shortDesc: '依據台灣衛福部成人標準，輸入身高與體重立即評估 BMI 指數與理想體重範圍。',
+        seoTitle: '線上 BMI 計算器（台灣衛福部標準、理想體重範圍查詢）| ZEROBOX 免費工具全能箱',
+        seoDesc: '採用台灣衛生福利部國民健康署 BMI 標準，輸入身高（公分）與體重（公斤），免費計算身體質量指數與健康體重建議區間。',
+        guide: '請輸入身高（公分 cm）與體重（公斤 kg），系統將依據台灣衛福部標準（18.5 ≤ BMI < 24 為健康體位）提供判讀與理想體重區間。'
+      },
+      {
+        slug: 'gpa-average-calculator',
+        name: '成績平均計算器',
+        category: 'student',
+        categoryName: '學生工具',
+        icon: '📊',
+        popular: true,
+        isNew: false,
+        shortDesc: '同時支援「一般算術平均」與「大學學分加權平均」，可自由增減科目列數。',
+        seoTitle: '線上成績平均計算器（支援學分加權平均、段考平均計算）| ZEROBOX 免費工具全能箱',
+        seoDesc: '免費學生成績平均計算器，可輸入各科分數與學分數，自動計算算術平均分數、學分加權平均與總修習學分，支援一鍵複製。',
+        guide: '輸入各科分數與對應學分數（若計算國高中段考一般平均，學分欄位全部維持 1 即可），點擊「新增科目」可無限擴充。'
+      },
+      {
+        slug: 'exam-countdown',
+        name: '考試倒數計算器',
+        category: 'student',
+        categoryName: '學生工具',
+        icon: '⏰',
+        popular: false,
+        isNew: true,
+        shortDesc: '輸入大考或證照考試日期，即時顯示剩餘天數、小時數與每週讀書衝刺配額。',
+        seoTitle: '線上考試倒數計算器（學測、分科測驗、國考倒數計時）| ZEROBOX 免費工具全能箱',
+        seoDesc: '設定你的目標考試名稱與日期，即時倒數剩餘天數、小時與分鐘，並自動換算剩餘週末天數，幫助學生規劃衝刺進度。',
+        guide: '輸入考試名稱（如：116 學測、多益考試）並選擇考試日期，系統會即時計算距離考試還剩幾天與幾個週末。'
+      },
+      {
+        slug: 'study-time-calculator',
+        name: '學習時間計算器',
+        category: 'student',
+        categoryName: '學生工具',
+        icon: '📚',
+        popular: false,
+        isNew: true,
+        shortDesc: '規劃每日讀書時數與休息番茄鐘比例，計算累積總學習時數與目標達成天數。',
+        seoTitle: '線上學習時間計算器（讀書計畫總時數與番茄鐘分配）| ZEROBOX 免費工具全能箱',
+        seoDesc: '免費學習時間規劃工具，輸入每日預計讀書時間、每週讀書天數與總目標時數，自動計算預計完成日期與專注休息比例。',
+        guide: '設定你希望累積的總學習時數（例如準備證照需要 120 小時）與每天能投入的時間，幫你算出需要幾天完成。'
+      },
+      {
+        slug: 'gross-margin-calculator',
+        name: '毛利率計算器',
+        category: 'business',
+        categoryName: '商業工具',
+        icon: '📈',
+        popular: true,
+        isNew: false,
+        shortDesc: '電商賣家與創業者必備！輸入商品售價與進貨成本，秒算毛利金額、毛利率與成本加成率。',
+        seoTitle: '線上毛利率計算器（電商定價、毛利與加成率試算）| ZEROBOX 免費工具全能箱',
+        seoDesc: '免費商業毛利率計算器，輸入商品銷售價格與進貨成本，立即算出單件毛利、毛利率（Gross Margin）與成本加成率（Markup）。',
+        guide: '輸入商品最終售價與進貨（或製造成本），系統會清楚區分「毛利率（毛利÷售價）」與「加成率（毛利÷成本）」，避免定價虧損。'
+      },
+      {
+        slug: 'net-profit-calculator',
+        name: '淨利計算器',
+        category: 'business',
+        categoryName: '商業工具',
+        icon: '💰',
+        popular: false,
+        isNew: false,
+        shortDesc: '完整計入進貨成本、平台抽成手續費、運費與廣告費，算出真正放進口袋的淨利潤。',
+        seoTitle: '線上淨利計算器（扣除平台手續費、運費與廣告費實賺試算）| ZEROBOX 免費工具全能箱',
+        seoDesc: '專為網拍賣家與小型創業者設計的淨利計算器，輸入總營收、商品成本、平台抽成比例與營運管銷費用，精準算出稅前淨利與淨利率。',
+        guide: '除了商品成本外，別忘了填入蝦皮/電商平台成交手續費百分比、包材運費與廣告費，才能算出真實淨利率。'
+      },
+      {
+        slug: 'revenue-calculator',
+        name: '營業額計算器',
+        category: 'business',
+        categoryName: '商業工具',
+        icon: '🏪',
+        popular: false,
+        isNew: true,
+        shortDesc: '透過「客單價 × 每日成交單數 × 營業天數」推估月營收與年營收，反推業績目標。',
+        seoTitle: '線上營業額計算器（客單價、日營收與月業績目標推算）| ZEROBOX 免費工具全能箱',
+        seoDesc: '免費創業營業額試算工具，輸入平均客單價、每日成交筆數與每月營業天數，快速預估月營業額與年營業額規模。',
+        guide: '輸入預估的平均客單價（AOV）、每天成交訂單數以及每月營業天數，即可快速模擬不同營運規模的月營收與年營收。'
+      },
+      {
+        slug: 'date-difference-calculator',
+        name: '日期差距計算器',
+        category: 'time',
+        categoryName: '時間工具',
+        icon: '📅',
+        popular: true,
+        isNew: false,
+        shortDesc: '精準計算兩個日期之間相隔幾天、幾週、幾個月，並自動統計包含幾個工作日與週末。',
+        seoTitle: '線上日期差距計算器（兩個日期相隔天數、工作日計算）| ZEROBOX 免費工具全能箱',
+        seoDesc: '免費線上日期天數計算器，選擇開始日期與結束日期，立即算出總相隔天數、週數、工作日天數（排除六日）與週末天數。',
+        guide: '選擇「開始日期」與「結束日期」，可自由勾選是否包含結束當天，系統會同步列出總天數與週一至週五的工作日天數。'
+      },
+      {
+        slug: 'age-calculator',
+        name: '年齡計算器',
+        category: 'time',
+        categoryName: '時間工具',
+        icon: '🎂',
+        popular: false,
+        isNew: false,
+        shortDesc: '輸入西元出生年月日，精準算出實歲（幾歲幾個月幾天）、虛歲、生肖與下次生日倒數。',
+        seoTitle: '線上年齡計算器（實歲、虛歲換算、生肖與出生天數查詢）| ZEROBOX 免費工具全能箱',
+        seoDesc: '免費繁體中文年齡計算器，輸入出生年月日，立即計算精確足歲（年/月/日）、台灣傳統虛歲、十二生肖以及距離下次生日還有幾天。',
+        guide: '選擇你的西元出生年月日，系統會自動比對今天日期，精確計算足歲、虛歲、已出生總天數與下次生日倒數。'
+      },
+      {
+        slug: 'time-unit-converter',
+        name: '時間單位轉換器',
+        category: 'time',
+        categoryName: '時間工具',
+        icon: '⏱️',
+        popular: false,
+        isNew: false,
+        shortDesc: '毫秒、秒、分鐘、小時、天、週、月、年一鍵雙向換算，剪片與專案排程超方便。',
+        seoTitle: '線上時間單位轉換器（秒、分鐘、小時、天數即時換算）| ZEROBOX 免費工具全能箱',
+        seoDesc: '免費線上時間換算工具，輸入任意數值與單位（毫秒、秒、分鐘、小時、天、週、年），即時轉換為所有常見時間單位。',
+        guide: '輸入數字並選擇原始時間單位（例如將 450 分鐘換算成小時，或將 100,000 秒換算成天數），下方會立即列出所有單位換算結果。'
+      },
+      {
+        slug: 'word-counter',
+        name: '字數統計器',
+        category: 'text',
+        categoryName: '文字工具',
+        icon: '📝',
+        popular: true,
+        isNew: false,
+        shortDesc: '即時統計中文字數、英文單字數、含空白總字元、不含空白字數、段落數與閱讀時間。',
+        seoTitle: '線上字數統計器（中文字數、英文單字、不含空白字元計算）| ZEROBOX 免費工具全能箱',
+        seoDesc: '寫報告、寫貼文、寫履歷必備！免費繁體中文線上字數統計器，即時區分中文字數、英文單字數、標點符號、行數與預估閱讀時間。',
+        guide: '將文章貼入下方文字框，系統會即時在瀏覽器本機統計中文字數、英文單字數、含空白/不含空白字元數，絕不會上傳你的文章內容。'
+      },
+      {
+        slug: 'case-converter',
+        name: '英文字母大小寫轉換器',
+        category: 'text',
+        categoryName: '文字工具',
+        icon: 'Aa',
+        popular: false,
+        isNew: false,
+        shortDesc: '支援全大寫（UPPERCASE）、全小寫（lowercase）、首字大寫（Title Case）與句首大寫。',
+        seoTitle: '線上英文字母大小寫轉換器（全大寫、全小寫、標題首字大寫）| ZEROBOX 免費工具全能箱',
+        seoDesc: '免費英文大小寫轉換工具，一鍵將英文段落轉換為全部大寫、全部小寫、每個單字首字母大寫（Title Case）或句子開頭大寫，並支援一鍵複製。',
+        guide: '貼上英文內容後，點擊下方任一轉換模式按鈕即可瞬間完成格式轉換，適合整理英文報告標題、程式變數或社群貼文。'
+      },
+      {
+        slug: 'text-cleaner',
+        name: '空白與多餘換行清理器',
+        category: 'text',
+        categoryName: '文字工具',
+        icon: '🧹',
+        popular: false,
+        isNew: true,
+        shortDesc: '從 PDF 或網頁複製文字總是亂斷行？一鍵清除多餘空行、重複空白與前後縮排。',
+        seoTitle: '線上文字排版清理器（刪除多餘換行、清除多餘空白工具）| ZEROBOX 免費工具全能箱',
+        seoDesc: '解決從 PDF、論文或網頁複製文字時產生大量斷行與多餘空白的困擾！提供一鍵合併斷行、移除空行、清理多餘空格等實用功能。',
+        guide: '將從 PDF 或網頁複製來的雜亂文字貼入框內，選擇「清除多餘空行」或「合併所有換行為單一段落」，一鍵還原乾淨排版。'
+      }
+    ];
+
+    // ==========================================
+    // 2. 本地日期輔助函式（避免跨時區日期偏移）
+    // ==========================================
+    function formatLocalDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // ==========================================
+    // 3. 狀態管理（深淺色模式、收藏、最近使用）
+    // ==========================================
+    const STORAGE_FAV_KEY = 'zerobox_favorites_v1';
+    const STORAGE_RECENT_KEY = 'zerobox_recent_v1';
+    const STORAGE_THEME_KEY = 'zerobox_theme_v1';
+
+    function safeLoadArray(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    let state = {
+      searchQuery: '',
+      selectedCategory: 'all',
+      favorites: safeLoadArray(STORAGE_FAV_KEY),
+      recent: safeLoadArray(STORAGE_RECENT_KEY),
+      theme: localStorage.getItem(STORAGE_THEME_KEY) === 'light' ? 'light' : 'dark'
+    };
+
+    function applyTheme(theme) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      try { localStorage.setItem(STORAGE_THEME_KEY, state.theme); } catch (e) {}
+      const html = document.documentElement;
+      const sun = document.getElementById('theme-icon-sun');
+      const moon = document.getElementById('theme-icon-moon');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        if (sun) sun.classList.remove('hidden');
+        if (moon) moon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        if (sun) sun.classList.add('hidden');
+        if (moon) moon.classList.remove('hidden');
+      }
+    }
+
+    function updateFavBadge() {
+      const badge = document.getElementById('nav-fav-count');
+      if (badge) badge.textContent = state.favorites.length;
+    }
+
+    function toggleFavorite(slug, event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const idx = state.favorites.indexOf(slug);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast('已從收藏清單移除');
+      } else {
+        state.favorites.unshift(slug);
+        showToast('已加入「我的收藏」❤️');
+      }
+      try { localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(state.favorites)); } catch (e) {}
+      updateFavBadge();
+      renderRoute();
+    }
+
+    function recordRecentTool(slug) {
+      state.recent = [slug, ...state.recent.filter(s => s !== slug)].slice(0, 6);
+      try { localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(state.recent)); } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    function copyText(text) {
+      const str = String(text ?? '');
+      if (!str || str === '-' || str.includes('請輸入') || str.includes('已清除')) {
+        showToast('⚠️ 目前沒有可複製的有效結果');
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => {
+          showToast('已複製結果：' + str.slice(0, 28) + (str.length > 28 ? '...' : ''));
+        }).catch(() => fallbackCopy(str));
+      } else {
+        fallbackCopy(str);
+      }
+    }
+
+    function fallbackCopy(str) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製結果到剪貼簿！');
+      } catch (e) {
+        showToast('⚠️ 複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function scrollToSection(id) {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    // ==========================================
+    // 4. 動態 SEO Metadata 更新
+    // ==========================================
+    function updateSEO(title, desc, toolObj = null) {
+      document.title = title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', desc);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', title);
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute('content', desc);
+
+      const schemaEl = document.getElementById('schema-org');
+      if (schemaEl) {
+        if (toolObj) {
+          schemaEl.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": toolObj.name + " - ZEROBOX 免費工具全能箱",
+            "description": toolObj.seoDesc,
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+            "inLanguage": "zh-Hant"
+          });
+        } else {
+          schemaEl.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "ZEROBOX 免費工具全能箱",
+            "description": "需要什麼工具，ZEROBOX 免費幫你完成。提供 15 款免下載、免註冊的繁體中文免費線上計算器與文字工具。",
+            "inLanguage": "zh-Hant"
+          });
+        }
+      }
+    }
+
+    // ==========================================
+    // 5. 路由解析與頁面渲染引擎
+    // ==========================================
+    function parseHash() {
+      const rawHash = window.location.hash || '#/';
+      const cleaned = rawHash.startsWith('#') ? rawHash.slice(1) : rawHash;
+      const [pathPart, queryPart] = cleaned.split('?');
+      const params = new URLSearchParams(queryPart || '');
+      return { path: pathPart || '/', params };
+    }
+
+    function renderRoute() {
+      const { path, params } = parseHash();
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (params.has('cat')) {
+        state.selectedCategory = params.get('cat');
+      }
+
+      if (path === '/' || path === '') {
+        updateSEO(
+          'ZEROBOX — 免費工具全能箱 | 免下載免註冊的線上實用計算與文字工具',
+          '需要什麼工具，ZEROBOX 免費幫你完成。提供百分比、折扣、BMI、成績平均、考試倒數、毛利率、淨利、日期差距、字數統計等 15 款免費繁體中文線上工具。'
+        );
+        root.innerHTML = renderHomePage();
+        bindHomeEvents();
+      } else if (path.startsWith('/tool/')) {
+        const slug = path.replace('/tool/', '');
+        const tool = TOOLS.find(t => t.slug === slug);
+        if (tool) {
+          recordRecentTool(tool.slug);
+          updateSEO(tool.seoTitle, tool.seoDesc, tool);
+          root.innerHTML = renderToolPage(tool);
+          initToolLogic(tool.slug);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          updateSEO('找不到頁面 (404) | ZEROBOX 免費工具全能箱', '您造訪的工具頁面不存在，請返回 ZEROBOX 首頁瀏覽全部 15 款免費工具。');
+          root.innerHTML = render404Page();
+        }
+      } else {
+        updateSEO('找不到頁面 (404) | ZEROBOX 免費工具全能箱', '您造訪的頁面不存在，請返回 ZEROBOX 首頁。');
+        root.innerHTML = render404Page();
+      }
+    }
+
+    // ==========================================
+    // 6. 首頁渲染
+    // ==========================================
+    function renderToolCard(tool) {
+      const isFav = state.favorites.includes(tool.slug);
+      return `
+        <div class="card-hover group relative flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 shadow-sm hover:shadow-xl hover:shadow-emerald-500/5">
+          <div>
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <a href="#/tool/${tool.slug}" class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-navy-800 group-hover:bg-emerald-500/15 flex items-center justify-center text-xl font-bold text-emerald-600 dark:text-emerald-400 transition-colors shrink-0">
+                ${tool.icon}
+              </a>
+              <div class="flex items-center gap-1.5">
+                ${tool.popular ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">🔥 熱門</span>' : ''}
+                ${tool.isNew ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">✨ 最新</span>' : ''}
+                <button type="button" onclick="toggleFavorite('${tool.slug}', event)" title="${isFav ? '取消收藏' : '加入收藏'}" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors text-base cursor-pointer">
+                  ${isFav ? '❤️' : '🤍'}
+                </button>
+              </div>
+            </div>
+            <div class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-1">${tool.categoryName}</div>
+            <a href="#/tool/${tool.slug}" class="block text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors mb-2">${tool.name}</a>
+            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">${tool.shortDesc}</p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+            <a href="#/tool/${tool.slug}" class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 group-hover:text-emerald-500">
+              <span>立即免費開啟</span>
+              <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+            </a>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHomePage() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const filteredTools = TOOLS.filter(tool => {
+        const matchCat =
+          state.selectedCategory === 'all' ? true :
+          state.selectedCategory === 'favorites' ? state.favorites.includes(tool.slug) :
+          tool.category === state.selectedCategory;
+        const matchSearch = !q ||
+          tool.name.toLowerCase().includes(q) ||
+          tool.shortDesc.toLowerCase().includes(q) ||
+          tool.categoryName.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      const popularTools = TOOLS.filter(t => t.popular);
+      const latestTools = TOOLS.filter(t => t.isNew);
+      const recentTools = state.recent.map(slug => TOOLS.find(t => t.slug === slug)).filter(Boolean);
+
+      return `
+        <section class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80 bg-gradient-to-b from-white via-slate-50 to-slate-100/70 dark:from-navy-900 dark:via-navy-950 dark:to-navy-950">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-semibold mb-6">
+              <span>⚡ 需要什麼工具，ZEROBOX 免費幫你完成</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-5">
+              你需要的免費工具，<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">都在這裡。</span>
+            </h1>
+            <p class="text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+              不需要下載、不需要註冊，打開 ZEROBOX，立即開始使用。
+            </p>
+
+            <div class="max-w-2xl mx-auto relative">
+              <div class="relative flex items-center">
+                <span class="absolute left-4 text-slate-400 text-lg">🔍</span>
+                <input
+                  id="home-search-input"
+                  type="text"
+                  value="${escapeHtmlAttr(state.searchQuery)}"
+                  placeholder="搜尋你需要的工具（例如：折扣、BMI、學分平均、毛利率、字數統計...）"
+                  class="w-full pl-12 pr-24 py-4 rounded-2xl bg-white dark:bg-navy-900 border-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 focus:outline-none text-slate-900 dark:text-white shadow-lg shadow-slate-900/5 dark:shadow-black/30 text-sm sm:text-base"
+                />
+                ${state.searchQuery ? `
+                  <button id="clear-search-btn" type="button" class="absolute right-4 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-500 cursor-pointer">
+                    清除
+                  </button>
+                ` : ''}
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs text-slate-500 dark:text-slate-400">
+                <span>熱門搜尋：</span>
+                <button type="button" onclick="quickSearch('折扣')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">折扣計算</button>
+                <button type="button" onclick="quickSearch('BMI')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">BMI 計算</button>
+                <button type="button" onclick="quickSearch('平均')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">成績平均</button>
+                <button type="button" onclick="quickSearch('毛利率')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">電商毛利率</button>
+                <button type="button" onclick="quickSearch('字數')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">字數統計</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 pt-12">
+
+          ${recentTools.length > 0 ? `
+            <section>
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold flex items-center gap-2 text-slate-900 dark:text-white">
+                  <span>🕒</span> 最近使用工具
+                </h2>
+                <button type="button" onclick="clearRecentTools()" class="text-xs text-slate-500 hover:text-emerald-500 cursor-pointer">清除紀錄</button>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                ${recentTools.map(t => `
+                  <a href="#/tool/${t.slug}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-sm font-medium transition-colors">
+                    <span>${t.icon}</span>
+                    <span>${t.name}</span>
+                  </a>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <section id="tools-section" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <h2 class="text-2xl font-black text-slate-900 dark:text-white">工具分類與全站工具庫</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">點擊分類篩選，或點愛心將常用工具加入個人收藏</p>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-navy-900 text-slate-700 dark:text-slate-300 self-start">
+                目前顯示 ${filteredTools.length} / ${TOOLS.length} 項工具
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mb-8">
+              ${CATEGORIES.map(cat => {
+                const active = state.selectedCategory === cat.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectCategory('${cat.id}')"
+                    class="flex flex-col items-start p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                      active
+                        ? 'bg-emerald-500 text-navy-950 border-emerald-400 shadow-lg shadow-emerald-500/20 font-bold'
+                        : 'bg-white dark:bg-navy-900 border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-slate-800 dark:text-slate-200'
+                    }"
+                  >
+                    <span class="text-xl mb-1">${cat.icon}</span>
+                    <span class="text-sm font-bold">${cat.name}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${filteredTools.length > 0 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${filteredTools.map(renderToolCard).join('')}
+              </div>
+            ` : `
+              <div class="text-center py-14 px-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <div class="text-4xl mb-3">🔍</div>
+                <h3 class="text-lg font-bold mb-1">找不到符合條件的工具</h3>
+                <p class="text-sm text-slate-500 mb-4">${state.selectedCategory === 'favorites' ? '你目前還沒有收藏任何工具，點擊卡片右上角的愛心即可加入收藏！' : '請嘗試更換搜尋關鍵字或切換回「全部工具」。'}</p>
+                <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-emerald-500 text-navy-950 font-bold text-sm hover:bg-emerald-400 transition-colors cursor-pointer">
+                  顯示全部 15 款工具
+                </button>
+              </div>
+            `}
+          </section>
+
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+              <div class="flex items-center gap-2 mb-5">
+                <span class="text-xl">🔥</span>
+                <h2 class="text-xl font-black text-slate-900 dark:text-white">最受歡迎熱門工具</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${popularTools.slice(0, 4).map(renderToolCard).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-5">
+                <span class="text-xl">✨</span>
+                <h2 class="text-xl font-black text-slate-900 dark:text-white">最新上架工具</h2>
+              </div>
+              <div class="space-y-4">
+                ${latestTools.map(t => `
+                  <a href="#/tool/${t.slug}" class="card-hover block p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-xs font-bold text-emerald-500">${t.categoryName}</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-bold">NEW</span>
+                    </div>
+                    <div class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                      <span>${t.icon}</span>
+                      <span>${t.name}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2">${t.shortDesc}</p>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section id="monetization-section" class="space-y-6 scroll-mt-20">
+            <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/60 dark:bg-navy-900/40 p-5 text-center">
+              <div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-1">贊助商廣告版位 · Google AdSense 預留區</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">此區塊預留給未來通過 Google AdSense 審核後自動展示相關學習、軟體與商業服務廣告（目前未串接廣告代碼）。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-500 mb-3">精選效率推薦（聯盟行銷預留區）</span>
+                <h3 class="font-bold text-lg mb-2">創業者與學生數位工具箱</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                  未來將精選適合電商賣家的雲端發票、開店平台，以及適合學生的筆記與線上課程資源（所有聯盟分潤連結皆會明確揭露）。
+                </p>
+                <span class="text-xs font-semibold text-slate-400">合作夥伴審核建置中</span>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-500 mb-3">品牌聯名與工具嵌入合作</span>
+                <h3 class="font-bold text-lg mb-2">客製化計算器聯名計畫</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                  歡迎教育創作者、補習班、電商顧問與部落客申請專屬聯名工具或免費將 ZEROBOX 計算器嵌入您的網站。
+                </p>
+                <a href="#faq-section" onclick="scrollToSection('faq-section')" class="text-xs font-bold text-emerald-500 hover:underline">了解聯名合作方式 →</a>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-white border border-emerald-500/30">
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500 text-navy-950 mb-3">ZEROBOX Pro 未來規劃</span>
+                <h3 class="font-bold text-lg mb-2">進階批次報表與無廣告體驗</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                  現有 15 項核心工具承諾永久免費開放。未來將針對企業用戶推出 Excel 批次匯入試算、自訂稅率模板與純淨無廣告版。
+                </p>
+                <span class="text-xs font-semibold text-emerald-400">第一階段免費版營運中</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="guide-section" class="scroll-mt-20 rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10">
+            <div class="max-w-2xl mb-8">
+              <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-2">三步驟開始使用 ZEROBOX</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">沒有繁瑣流程，打開網頁就能解決工作與學習上的計算難題。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500 text-navy-950 font-black flex items-center justify-center mb-4">1</div>
+                <h3 class="font-bold text-base mb-1.5">搜尋或點選分類</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">在首頁搜尋框輸入關鍵字，或依照「生活、學生、商業、時間、文字」五大分類找到對應工具。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500 text-navy-950 font-black flex items-center justify-center mb-4">2</div>
+                <h3 class="font-bold text-base mb-1.5">輸入數值即時運算</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">所有計算直接在你的手機或電腦瀏覽器內完成，免註冊帳號，資料絕不外流。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500 text-navy-950 font-black flex items-center justify-center mb-4">3</div>
+                <h3 class="font-bold text-base mb-1.5">一鍵複製與收藏常用</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">點擊「複製結果」直接貼到 LINE 或報告中，按下愛心即可將工具保存在你的瀏覽器裡。</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="faq-section" class="scroll-mt-20">
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-6">常見問題（FAQ）</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-base mb-2 text-slate-900 dark:text-white">Q1：使用 ZEROBOX 需要付費或註冊帳號嗎？</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">完全不需要。ZEROBOX 目前提供的 15 項工具皆為 100% 免費，不需要填寫 Email、不需要註冊密碼，打開網頁就能直接使用。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-base mb-2 text-slate-900 dark:text-white">Q2：我輸入的營業額、成績或文章會被網站記錄嗎？</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">不會。本網站採用純前端本機運算架構，你的所有輸入數值與文字都只留在你自己的裝置記憶體中，不會傳送到任何遠端伺服器。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-base mb-2 text-slate-900 dark:text-white">Q3：我的「收藏工具」儲存在哪裡？</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">收藏清單與最近使用紀錄是透過瀏覽器的 LocalStorage 技術儲存在你的手機或電腦本機中，只要不清除瀏覽器快取資料，下次打開依然保留。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-base mb-2 text-slate-900 dark:text-white">Q4：手機版可以使用嗎？</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">可以！ZEROBOX 採用全響應式介面設計（RWD），無論使用 iPhone、Android 手機、iPad 平板或桌上型電腦都能流暢操作。</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      `;
+    }
+
+    function bindHomeEvents() {
+      const searchInput = document.getElementById('home-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          const cursor = e.target.selectionStart ?? state.searchQuery.length;
+          renderRoute();
+          const newInput = document.getElementById('home-search-input');
+          if (newInput) {
+            newInput.focus();
+            try { newInput.setSelectionRange(cursor, cursor); } catch (err) {}
+          }
+        });
+      }
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          renderRoute();
+        });
+      }
+    }
+
+    function quickSearch(keyword) {
+      state.searchQuery = keyword;
+      state.selectedCategory = 'all';
+      renderRoute();
+      scrollToSection('tools-section');
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderRoute();
+    }
+
+    function resetFilters() {
+      state.searchQuery = '';
+      state.selectedCategory = 'all';
+      renderRoute();
+    }
+
+    function clearRecentTools() {
+      state.recent = [];
+      try { localStorage.removeItem(STORAGE_RECENT_KEY); } catch (e) {}
+      renderRoute();
+      showToast('已清除最近使用紀錄');
+    }
+
+    // ==========================================
+    // 7. 獨立工具頁面外框 + 404 頁面
+    // ==========================================
+    function renderToolPage(tool) {
+      const isFav = state.favorites.includes(tool.slug);
+      const relatedTools = TOOLS.filter(t => t.category === tool.category && t.slug !== tool.slug);
+
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+          <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">
+            <a href="#/" class="hover:text-emerald-500">首頁</a>
+            <span>/</span>
+            <a href="#/?cat=${tool.category}" class="hover:text-emerald-500">${tool.categoryName}</a>
+            <span>/</span>
+            <span class="text-slate-900 dark:text-white font-semibold">${tool.name}</span>
+          </nav>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-2xl font-black text-emerald-600 dark:text-emerald-400 shrink-0">
+                ${tool.icon}
+              </div>
+              <div>
+                <span class="text-xs font-bold text-emerald-500">${tool.categoryName} · 免費線上工具</span>
+                <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">${tool.name}</h1>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleFavorite('${tool.slug}', event)" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-900 hover:border-emerald-500 text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
+                <span>${isFav ? '❤️' : '🤍'}</span>
+                <span>${isFav ? '已收藏' : '收藏工具'}</span>
+              </button>
+              <a href="#/" class="px-3.5 py-2 rounded-xl bg-slate-200/70 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-sm font-semibold">
+                ← 返回全部工具
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/5 dark:shadow-black/30 p-5 sm:p-8 mb-8">
+            <div id="tool-workspace"></div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 mb-8 space-y-3">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>📘</span> ${tool.name} 使用說明與注意事項
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${tool.guide}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">提示：所有計算皆在您的瀏覽器本機執行，點擊「清除」可快速重設所有輸入欄位。</p>
+          </div>
+
+          <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-4 text-center mb-8">
+            <span class="text-[11px] text-slate-400">廣告預留版位（Google AdSense / 相關工具推薦）</span>
+          </div>
+
+          ${relatedTools.length > 0 ? `
+            <div>
+              <h2 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">同分類其他免費工具（${tool.categoryName}）</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${relatedTools.map(renderToolCard).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function render404Page() {
+      return `
+        <div class="max-w-xl mx-auto px-4 py-24 text-center">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-emerald-500/10 text-emerald-500 text-4xl font-black mb-6">404</div>
+          <h1 class="text-3xl font-black mb-3 text-slate-900 dark:text-white">找不到這個工具頁面</h1>
+          <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+            您輸入的網址可能有誤，或該工具已移動位置。別擔心，ZEROBOX 首頁還有 15 款免費工具隨時為您服務！
+          </p>
+          <a href="#/" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold shadow-lg shadow-emerald-500/20 transition-all">
+            <span>🏠 回到 ZEROBOX 首頁</span>
+          </a>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 8. 全部 15 項工具完整真實計算邏輯
+    // ==========================================
+    const inputCls = "w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 focus:border-emerald-500 focus:outline-none text-slate-900 dark:text-white font-medium";
+    const btnPrimaryCls = "px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold transition-colors cursor-pointer";
+    const btnSecondaryCls = "px-5 py-3 rounded-xl bg-slate-200/80 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-slate-800 dark:text-slate-200 font-semibold transition-colors cursor-pointer";
+
+    function initToolLogic(slug) {
+      const ws = document.getElementById('tool-workspace');
+      if (!ws) return;
+
+      // 1. 百分比計算器
+      if (slug === 'percentage-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-bold mb-2">選擇計算模式</label>
+              <select id="pct-mode" class="${inputCls}">
+                <option value="of">模式一：計算「數值 A」的「B %」是多少？</option>
+                <option value="ratio">模式二：計算「數值 A」佔「數值 B」的百分之幾？</option>
+                <option value="change">模式三：從「原數值 A」變成「新數值 B」的漲跌百分比（％）</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label id="pct-label-a" class="block text-sm font-bold mb-1.5">數值 A（基數）</label>
+                <input id="pct-a" type="number" step="any" placeholder="例如：2000" class="${inputCls}" />
+              </div>
+              <div>
+                <label id="pct-label-b" class="block text-sm font-bold mb-1.5">百分比 B（%）</label>
+                <input id="pct-b" type="number" step="any" placeholder="例如：15" class="${inputCls}" />
+              </div>
+            </div>
+            <div id="pct-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="pct-calc" type="button" class="${btnPrimaryCls}">立即計算</button>
+              <button id="pct-clear" type="button" class="${btnSecondaryCls}">清除重設</button>
+              <button id="pct-copy" type="button" class="${btnSecondaryCls}">📋 複製結果</button>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 mb-1">計算結果</div>
+              <div id="pct-res" class="text-2xl sm:text-3xl font-black text-emerald-500">-</div>
+              <div id="pct-sub" class="text-sm text-slate-500 mt-1">請輸入上方數值進行計算</div>
+            </div>
+          </div>
+        `;
+        const modeEl = document.getElementById('pct-mode');
+        const aEl = document.getElementById('pct-a');
+        const bEl = document.getElementById('pct-b');
+        const errEl = document.getElementById('pct-err');
+        const resEl = document.getElementById('pct-res');
+        const subEl = document.getElementById('pct-sub');
+
+        modeEl.addEventListener('change', () => {
+          const m = modeEl.value;
+          document.getElementById('pct-label-a').textContent = m === 'change' ? '原始數值 A' : '數值 A';
+          document.getElementById('pct-label-b').textContent = m === 'of' ? '百分比 B（%）' : (m === 'change' ? '新數值 B' : '總數值 B');
+          calc();
+        });
+
+        function calc() {
+          errEl.classList.add('hidden');
+          const a = parseFloat(aEl.value);
+          const b = parseFloat(bEl.value);
+          if (isNaN(a) || isNaN(b)) {
+            resEl.textContent = '-';
+            subEl.textContent = '請輸入完整數值';
+            return;
+          }
+          const m = modeEl.value;
+          if (m === 'of') {
+            const ans = (a * b) / 100;
+            resEl.textContent = ans.toLocaleString('zh-TW', { maximumFractionDigits: 4 });
+            subEl.textContent = `${a} 的 ${b}% 等於 ${ans}`;
+          } else if (m === 'ratio') {
+            if (b === 0) {
+              errEl.textContent = '⚠️ 分母（數值 B）不可為 0';
+              errEl.classList.remove('hidden');
+              resEl.textContent = '-';
+              return;
+            }
+            const ans = (a / b) * 100;
+            resEl.textContent = ans.toFixed(2) + '%';
+            subEl.textContent = `${a} 佔 ${b} 的比例為 ${ans.toFixed(2)}%`;
+          } else {
+            if (a === 0) {
+              errEl.textContent = '⚠️ 原始數值 A 不可為 0';
+              errEl.classList.remove('hidden');
+              resEl.textContent = '-';
+              return;
+            }
+            const diff = b - a;
+            const ans = (diff / Math.abs(a)) * 100;
+            const sign = ans > 0 ? '+' : '';
+            resEl.textContent = `${sign}${ans.toFixed(2)}%`;
+            subEl.textContent = `數值變化量為 ${diff > 0 ? '+' : ''}${diff}`;
+          }
+        }
+        aEl.addEventListener('input', calc);
+        bEl.addEventListener('input', calc);
+        document.getElementById('pct-calc').addEventListener('click', calc);
+        document.getElementById('pct-clear').addEventListener('click', () => {
+          aEl.value = ''; bEl.value = ''; errEl.classList.add('hidden');
+          resEl.textContent = '-'; subEl.textContent = '已清除所有欄位';
+        });
+        document.getElementById('pct-copy').addEventListener('click', () => copyText(resEl.textContent));
+      }
+
+      // 2. 折扣計算器
+      else if (slug === 'discount-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">商品原價（元）</label>
+                <input id="disc-price" type="number" min="0" step="any" placeholder="例如：1280" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">台灣折數（例如 8 折填 8，85 折填 85）</label>
+                <input id="disc-rate" type="number" min="0.1" max="99.9" step="any" placeholder="例如：85" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">額外折價券（選填，元）</label>
+                <input id="disc-coupon" type="number" min="0" step="any" value="0" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs text-slate-500 self-center">快速套用：</span>
+              ${[9, 85, 8, 75, 7, 5].map(d => `<button type="button" onclick="applyDiscountPreset(${d})" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-navy-800 hover:border-emerald-500 border border-transparent text-xs font-bold cursor-pointer">${d} 折</button>`).join('')}
+            </div>
+            <div id="disc-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="disc-calc" type="button" class="${btnPrimaryCls}">計算折後價</button>
+              <button id="disc-clear" type="button" class="${btnSecondaryCls}">清除</button>
+              <button id="disc-copy" type="button" class="${btnSecondaryCls}">📋 複製結果</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">折扣後實付金額</div>
+                <div id="disc-final" class="text-3xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">總共現省金額</div>
+                <div id="disc-saved" class="text-3xl font-black text-amber-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const pEl = document.getElementById('disc-price');
+        const rEl = document.getElementById('disc-rate');
+        const cEl = document.getElementById('disc-coupon');
+        const errEl = document.getElementById('disc-err');
+
+        function calc() {
+          errEl.classList.add('hidden');
+          const price = parseFloat(pEl.value);
+          const rate = parseFloat(rEl.value);
+          const coupon = parseFloat(cEl.value) || 0;
+          if (isNaN(price) || isNaN(rate)) return;
+          if (price < 0 || rate <= 0 || rate >= 100) {
+            errEl.textContent = '⚠️ 請輸入大於 0 的原價，以及介於 1～99 之間的折數（如 8 折或 85 折）。';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const multiplier = rate < 10 ? rate / 10 : rate / 100;
+          const finalPrice = Math.max(0, price * multiplier - coupon);
+          const saved = price - finalPrice;
+          document.getElementById('disc-final').textContent = `${finalPrice.toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 元`;
+          document.getElementById('disc-saved').textContent = `${saved.toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 元`;
+        }
+        window.applyDiscountPreset = (d) => {
+          rEl.value = d;
+          calc();
+        };
+        [pEl, rEl, cEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('disc-calc').addEventListener('click', calc);
+        document.getElementById('disc-clear').addEventListener('click', () => {
+          pEl.value = ''; rEl.value = ''; cEl.value = '0'; errEl.classList.add('hidden');
+          document.getElementById('disc-final').textContent = '-';
+          document.getElementById('disc-saved').textContent = '-';
+        });
+        document.getElementById('disc-copy').addEventListener('click', () => {
+          copyText(`折後實付：${document.getElementById('disc-final').textContent}（現省 ${document.getElementById('disc-saved').textContent}）`);
+        });
+      }
+
+      // 3. BMI 計算器
+      else if (slug === 'bmi-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">身高（公分 cm）</label>
+                <input id="bmi-h" type="number" min="50" max="260" step="any" placeholder="例如：172" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">體重（公斤 kg）</label>
+                <input id="bmi-w" type="number" min="10" max="400" step="any" placeholder="例如：65" class="${inputCls}" />
+              </div>
+            </div>
+            <div id="bmi-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="bmi-calc" type="button" class="${btnPrimaryCls}">計算 BMI</button>
+              <button id="bmi-clear" type="button" class="${btnSecondaryCls}">清除</button>
+              <button id="bmi-copy" type="button" class="${btnSecondaryCls}">📋 複製結果</button>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-500">您的 BMI 指數</span>
+                <span id="bmi-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 dark:bg-navy-800">等待輸入</span>
+              </div>
+              <div id="bmi-res" class="text-4xl font-black text-emerald-500">-</div>
+              <div id="bmi-ideal" class="text-sm text-slate-600 dark:text-slate-400">台灣衛福部健康體重範圍：輸入身高後自動顯示</div>
+            </div>
+          </div>
+        `;
+        const hEl = document.getElementById('bmi-h');
+        const wEl = document.getElementById('bmi-w');
+        const errEl = document.getElementById('bmi-err');
+
+        function calc() {
+          errEl.classList.add('hidden');
+          const h = parseFloat(hEl.value);
+          const w = parseFloat(wEl.value);
+          if (isNaN(h) || isNaN(w)) return;
+          if (h < 50 || h > 260 || w < 10 || w > 400) {
+            errEl.textContent = '⚠️ 請輸入合理的身高（50～260 cm）與體重（10～400 kg）';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const hm = h / 100;
+          const bmi = w / (hm * hm);
+          const minW = (18.5 * hm * hm).toFixed(1);
+          const maxW = (24 * hm * hm).toFixed(1);
+          let status = '健康體位';
+          let color = 'bg-emerald-500/15 text-emerald-500';
+          if (bmi < 18.5) { status = '體重過輕'; color = 'bg-sky-500/15 text-sky-500'; }
+          else if (bmi >= 24 && bmi < 27) { status = '過重'; color = 'bg-amber-500/15 text-amber-500'; }
+          else if (bmi >= 27) { status = '肥胖範圍'; color = 'bg-rose-500/15 text-rose-500'; }
+
+          document.getElementById('bmi-res').textContent = bmi.toFixed(1);
+          const badge = document.getElementById('bmi-badge');
+          badge.textContent = status;
+          badge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${color}`;
+          document.getElementById('bmi-ideal').textContent = `身高 ${h} cm 的健康體重範圍為：${minW} kg ～ ${maxW} kg`;
+        }
+        [hEl, wEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('bmi-calc').addEventListener('click', calc);
+        document.getElementById('bmi-clear').addEventListener('click', () => {
+          hEl.value = ''; wEl.value = ''; errEl.classList.add('hidden');
+          document.getElementById('bmi-res').textContent = '-';
+          const badge = document.getElementById('bmi-badge');
+          badge.textContent = '等待輸入';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 dark:bg-navy-800';
+          document.getElementById('bmi-ideal').textContent = '台灣衛福部健康體重範圍：輸入身高後自動顯示';
+        });
+        document.getElementById('bmi-copy').addEventListener('click', () => {
+          copyText(`BMI：${document.getElementById('bmi-res').textContent}（${document.getElementById('bmi-badge').textContent}）`);
+        });
+      }
+
+      // 4. 成績平均計算器
+      else if (slug === 'gpa-average-calculator') {
+        let rows = [
+          { name: '國文', score: '85', credit: '3' },
+          { name: '英文', score: '90', credit: '3' },
+          { name: '微積分 / 數學', score: '78', credit: '4' }
+        ];
+        function renderRows() {
+          ws.innerHTML = `
+            <div class="space-y-5">
+              <div class="space-y-2.5">
+                <div class="hidden sm:grid grid-cols-12 gap-2 text-xs font-bold text-slate-500 px-1">
+                  <div class="col-span-5">科目名稱（選填）</div>
+                  <div class="col-span-3">分數（0～100）</div>
+                  <div class="col-span-3">學分 / 權重</div>
+                  <div class="col-span-1 text-center">刪除</div>
+                </div>
+                ${rows.map((r, i) => `
+                  <div class="grid grid-cols-12 gap-2 items-center">
+                    <input data-idx="${i}" data-field="name" type="text" value="${escapeHtmlAttr(r.name)}" placeholder="科目名稱" class="col-span-12 sm:col-span-5 ${inputCls}" />
+                    <input data-idx="${i}" data-field="score" type="number" min="0" max="150" step="any" value="${escapeHtmlAttr(r.score)}" placeholder="分數" class="col-span-5 sm:col-span-3 ${inputCls}" />
+                    <input data-idx="${i}" data-field="credit" type="number" min="0.5" step="any" value="${escapeHtmlAttr(r.credit)}" placeholder="學分" class="col-span-5 sm:col-span-3 ${inputCls}" />
+                    <button type="button" onclick="removeGpaRow(${i})" class="col-span-2 sm:col-span-1 py-3 rounded-xl bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 font-bold cursor-pointer">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" id="gpa-add" class="${btnSecondaryCls}">＋ 新增科目</button>
+                <button type="button" id="gpa-clear" class="${btnSecondaryCls}">清空分數</button>
+                <button type="button" id="gpa-copy" class="${btnPrimaryCls}">📋 複製平均結果</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                  <div class="text-xs text-slate-500 mb-1">學分加權平均</div>
+                  <div id="gpa-weighted" class="text-2xl font-black text-emerald-500">-</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                  <div class="text-xs text-slate-500 mb-1">一般算術平均</div>
+                  <div id="gpa-simple" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                  <div class="text-xs text-slate-500 mb-1">有效採計總學分</div>
+                  <div id="gpa-credits" class="text-2xl font-black text-sky-500">-</div>
+                </div>
+              </div>
+            </div>
+          `;
+          ws.querySelectorAll('input').forEach(inp => {
+            inp.addEventListener('input', (e) => {
+              const idx = Number(e.target.dataset.idx);
+              const field = e.target.dataset.field;
+              rows[idx][field] = e.target.value;
+              calcGpa();
+            });
+          });
+          document.getElementById('gpa-add').addEventListener('click', () => {
+            rows.push({ name: `科目 ${rows.length + 1}`, score: '', credit: '2' });
+            renderRows();
+          });
+          document.getElementById('gpa-clear').addEventListener('click', () => {
+            rows = rows.map(r => ({ ...r, score: '' }));
+            renderRows();
+          });
+          document.getElementById('gpa-copy').addEventListener('click', () => {
+            copyText(`學分加權平均：${document.getElementById('gpa-weighted').textContent}｜算術平均：${document.getElementById('gpa-simple').textContent}`);
+          });
+          calcGpa();
+        }
+        window.removeGpaRow = (idx) => {
+          if (rows.length <= 1) { showToast('至少需保留 1 個科目'); return; }
+          rows.splice(idx, 1);
+          renderRows();
+        };
+        function calcGpa() {
+          let totalWeighted = 0, totalCredits = 0, totalScore = 0, validCount = 0;
+          rows.forEach(r => {
+            const s = parseFloat(r.score);
+            const c = parseFloat(r.credit) || 1;
+            if (!isNaN(s) && c > 0) {
+              totalWeighted += s * c;
+              totalCredits += c;
+              totalScore += s;
+              validCount++;
+            }
+          });
+          document.getElementById('gpa-weighted').textContent = totalCredits > 0 ? (totalWeighted / totalCredits).toFixed(2) : '-';
+          document.getElementById('gpa-simple').textContent = validCount > 0 ? (totalScore / validCount).toFixed(2) : '-';
+          document.getElementById('gpa-credits').textContent = totalCredits > 0 ? `${totalCredits} 學分` : '-';
+        }
+        renderRows();
+      }
+
+      // 5. 考試倒數計算器
+      else if (slug === 'exam-countdown') {
+        const nextExam = new Date();
+        nextExam.setDate(nextExam.getDate() + 45);
+        const defaultDate = formatLocalDate(nextExam);
+
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">考試 / 目標名稱</label>
+                <input id="exam-name" type="text" value="重要大考衝刺" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">考試日期</label>
+                <input id="exam-date" type="date" value="${defaultDate}" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="exam-copy" type="button" class="${btnPrimaryCls}">📋 複製倒數宣言</button>
+              <button id="exam-clear" type="button" class="${btnSecondaryCls}">重設為 30 天後</button>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+              <div id="exam-title-out" class="text-sm font-bold text-emerald-500">距離「重要大考衝刺」還剩下</div>
+              <div id="exam-days" class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white">45 天</div>
+              <div id="exam-detail" class="text-sm text-slate-500">約 6 週又 3 天</div>
+            </div>
+          </div>
+        `;
+        const nameEl = document.getElementById('exam-name');
+        const dateEl = document.getElementById('exam-date');
+
+        function calc() {
+          const name = nameEl.value.trim() || '目標考試';
+          if (!dateEl.value) {
+            document.getElementById('exam-days').textContent = '-';
+            document.getElementById('exam-detail').textContent = '請選擇考試日期';
+            return;
+          }
+          const target = new Date(dateEl.value + 'T00:00:00');
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          if (isNaN(target.getTime())) return;
+          const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+          document.getElementById('exam-title-out').textContent = `距離「${name}」（${dateEl.value}）`;
+          if (diffDays > 0) {
+            const weeks = Math.floor(diffDays / 7);
+            const remDays = diffDays % 7;
+            document.getElementById('exam-days').textContent = `還剩 ${diffDays} 天`;
+            document.getElementById('exam-detail').textContent = `換算約 ${weeks} 週又 ${remDays} 天（約 ${diffDays * 24} 小時）`;
+          } else if (diffDays === 0) {
+            document.getElementById('exam-days').textContent = '就是今天！加油！';
+            document.getElementById('exam-detail').textContent = '保持平常心，發揮最佳實力！';
+          } else {
+            document.getElementById('exam-days').textContent = `已結束 ${Math.abs(diffDays)} 天`;
+            document.getElementById('exam-detail').textContent = '該考試日期已過，可設定下一個新目標！';
+          }
+        }
+        [nameEl, dateEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('exam-clear').addEventListener('click', () => {
+          const d = new Date(); d.setDate(d.getDate() + 30);
+          dateEl.value = formatLocalDate(d);
+          calc();
+        });
+        document.getElementById('exam-copy').addEventListener('click', () => {
+          copyText(`${document.getElementById('exam-title-out').textContent} ${document.getElementById('exam-days').textContent}！`);
+        });
+        calc();
+      }
+
+      // 6. 學習時間計算器
+      else if (slug === 'study-time-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">目標總學習時數（小時）</label>
+                <input id="st-total" type="number" min="1" value="100" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">每日預計讀書（小時）</label>
+                <input id="st-daily" type="number" min="0.5" max="24" step="0.5" value="2.5" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">每週讀書天數（天）</label>
+                <input id="st-daysweek" type="number" min="1" max="7" value="6" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="st-copy" type="button" class="${btnPrimaryCls}">📋 複製讀書計畫</button>
+              <button id="st-clear" type="button" class="${btnSecondaryCls}">重設預設值</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">實際需要讀書天數</div>
+                <div id="st-need-days" class="text-2xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">預計達成目標日期</div>
+                <div id="st-finish-date" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">每日番茄鐘（25分專注）</div>
+                <div id="st-pomo" class="text-2xl font-black text-amber-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const tEl = document.getElementById('st-total');
+        const dEl = document.getElementById('st-daily');
+        const wEl = document.getElementById('st-daysweek');
+
+        function calc() {
+          const total = parseFloat(tEl.value);
+          const daily = parseFloat(dEl.value);
+          const dw = Math.min(7, Math.max(1, parseFloat(wEl.value) || 7));
+          if (isNaN(total) || isNaN(daily) || daily <= 0 || total <= 0) return;
+          const studyDays = Math.ceil(total / daily);
+          const calendarDays = Math.ceil((studyDays / dw) * 7);
+          const finish = new Date();
+          finish.setDate(finish.getDate() + calendarDays);
+          const pomodoros = Math.round((daily * 60) / 25);
+
+          document.getElementById('st-need-days').textContent = `${studyDays} 個讀書日`;
+          document.getElementById('st-finish-date').textContent = formatLocalDate(finish);
+          document.getElementById('st-pomo').textContent = `約 ${pomodoros} 顆番茄鐘`;
+        }
+        [tEl, dEl, wEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('st-clear').addEventListener('click', () => {
+          tEl.value = '100'; dEl.value = '2.5'; wEl.value = '6'; calc();
+        });
+        document.getElementById('st-copy').addEventListener('click', () => {
+          copyText(`目標 ${tEl.value} 小時，每天讀 ${dEl.value} 小時，共需 ${document.getElementById('st-need-days').textContent}，預計 ${document.getElementById('st-finish-date').textContent} 完成！`);
+        });
+        calc();
+      }
+
+      // 7. 毛利率計算器
+      else if (slug === 'gross-margin-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">商品銷售價格（元）</label>
+                <input id="gm-price" type="number" min="0" step="any" placeholder="例如：590" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">商品進貨 / 製造成本（元）</label>
+                <input id="gm-cost" type="number" min="0" step="any" placeholder="例如：280" class="${inputCls}" />
+              </div>
+            </div>
+            <div id="gm-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="gm-calc" type="button" class="${btnPrimaryCls}">計算毛利率</button>
+              <button id="gm-clear" type="button" class="${btnSecondaryCls}">清除</button>
+              <button id="gm-copy" type="button" class="${btnSecondaryCls}">📋 複製結果</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">毛利率（Gross Margin）</div>
+                <div id="gm-rate" class="text-3xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">單件毛利金額</div>
+                <div id="gm-profit" class="text-3xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">成本加成率（Markup）</div>
+                <div id="gm-markup" class="text-3xl font-black text-sky-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const pEl = document.getElementById('gm-price');
+        const cEl = document.getElementById('gm-cost');
+        const errEl = document.getElementById('gm-err');
+
+        function calc() {
+          errEl.classList.add('hidden');
+          const price = parseFloat(pEl.value);
+          const cost = parseFloat(cEl.value);
+          if (isNaN(price) || isNaN(cost)) return;
+          if (price <= 0) {
+            errEl.textContent = '⚠️ 商品售價必須大於 0';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const profit = price - cost;
+          const margin = (profit / price) * 100;
+          const markup = cost > 0 ? (profit / cost) * 100 : 0;
+          document.getElementById('gm-rate').textContent = `${margin.toFixed(2)}%`;
+          document.getElementById('gm-profit').textContent = `${profit.toLocaleString('zh-TW')} 元`;
+          document.getElementById('gm-markup').textContent = cost > 0 ? `${markup.toFixed(2)}%` : '∞';
+        }
+        [pEl, cEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('gm-calc').addEventListener('click', calc);
+        document.getElementById('gm-clear').addEventListener('click', () => {
+          pEl.value = ''; cEl.value = ''; errEl.classList.add('hidden');
+          document.getElementById('gm-rate').textContent = '-';
+          document.getElementById('gm-profit').textContent = '-';
+          document.getElementById('gm-markup').textContent = '-';
+        });
+        document.getElementById('gm-copy').addEventListener('click', () => {
+          copyText(`毛利率：${document.getElementById('gm-rate').textContent}｜單件毛利：${document.getElementById('gm-profit').textContent}`);
+        });
+      }
+
+      // 8. 淨利計算器
+      else if (slug === 'net-profit-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">總營業收入（元）</label>
+                <input id="np-rev" type="number" min="0" placeholder="例如：100000" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">商品總進貨成本（元）</label>
+                <input id="np-cogs" type="number" min="0" placeholder="例如：42000" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">電商平台 / 金流抽成比例（%）</label>
+                <input id="np-fee-pct" type="number" min="0" max="100" step="any" value="8" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">廣告費、運費與其他管銷費用（元）</label>
+                <input id="np-opex" type="number" min="0" value="15000" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="np-calc" type="button" class="${btnPrimaryCls}">計算真實淨利</button>
+              <button id="np-clear" type="button" class="${btnSecondaryCls}">清除</button>
+              <button id="np-copy" type="button" class="${btnSecondaryCls}">📋 複製淨利報告</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">最終稅前淨利</div>
+                <div id="np-net" class="text-2xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">淨利率（Net Margin）</div>
+                <div id="np-margin" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">平台手續費支出</div>
+                <div id="np-fee-amt" class="text-2xl font-black text-amber-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const revEl = document.getElementById('np-rev');
+        const cogsEl = document.getElementById('np-cogs');
+        const feeEl = document.getElementById('np-fee-pct');
+        const opexEl = document.getElementById('np-opex');
+
+        function calc() {
+          const rev = parseFloat(revEl.value);
+          const cogs = parseFloat(cogsEl.value) || 0;
+          const feePct = parseFloat(feeEl.value) || 0;
+          const opex = parseFloat(opexEl.value) || 0;
+          if (isNaN(rev) || rev <= 0) return;
+          const feeAmt = (rev * feePct) / 100;
+          const net = rev - cogs - feeAmt - opex;
+          const margin = (net / rev) * 100;
+          document.getElementById('np-net').textContent = `${net.toLocaleString('zh-TW')} 元`;
+          document.getElementById('np-margin').textContent = `${margin.toFixed(2)}%`;
+          document.getElementById('np-fee-amt').textContent = `${feeAmt.toLocaleString('zh-TW')} 元`;
+        }
+        [revEl, cogsEl, feeEl, opexEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('np-calc').addEventListener('click', calc);
+        document.getElementById('np-clear').addEventListener('click', () => {
+          revEl.value = ''; cogsEl.value = ''; feeEl.value = '0'; opexEl.value = '0';
+          document.getElementById('np-net').textContent = '-';
+          document.getElementById('np-margin').textContent = '-';
+          document.getElementById('np-fee-amt').textContent = '-';
+        });
+        document.getElementById('np-copy').addEventListener('click', () => {
+          copyText(`實賺淨利：${document.getElementById('np-net').textContent}（淨利率 ${document.getElementById('np-margin').textContent}）`);
+        });
+      }
+
+      // 9. 營業額計算器
+      else if (slug === 'revenue-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">平均客單價（元）</label>
+                <input id="rev-aov" type="number" min="0" value="650" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">每日平均成交單數（筆）</label>
+                <input id="rev-orders" type="number" min="0" value="15" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">每月營業天數（天）</label>
+                <input id="rev-days" type="number" min="1" max="31" value="26" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="rev-copy" type="button" class="${btnPrimaryCls}">📋 複製營收預估</button>
+              <button id="rev-clear" type="button" class="${btnSecondaryCls}">清除</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">預估日營業額</div>
+                <div id="rev-daily" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">預估月營業額</div>
+                <div id="rev-monthly" class="text-2xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">預估年營業額（×12月）</div>
+                <div id="rev-yearly" class="text-2xl font-black text-sky-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const aovEl = document.getElementById('rev-aov');
+        const ordEl = document.getElementById('rev-orders');
+        const dayEl = document.getElementById('rev-days');
+
+        function calc() {
+          const aov = parseFloat(aovEl.value) || 0;
+          const ord = parseFloat(ordEl.value) || 0;
+          const days = parseFloat(dayEl.value) || 0;
+          const daily = aov * ord;
+          const monthly = daily * days;
+          const yearly = monthly * 12;
+          document.getElementById('rev-daily').textContent = `${daily.toLocaleString('zh-TW')} 元`;
+          document.getElementById('rev-monthly').textContent = `${monthly.toLocaleString('zh-TW')} 元`;
+          document.getElementById('rev-yearly').textContent = `${yearly.toLocaleString('zh-TW')} 元`;
+        }
+        [aovEl, ordEl, dayEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('rev-clear').addEventListener('click', () => {
+          aovEl.value = ''; ordEl.value = ''; dayEl.value = '30'; calc();
+        });
+        document.getElementById('rev-copy').addEventListener('click', () => {
+          copyText(`預估月營業額：${document.getElementById('rev-monthly').textContent}｜年營業額：${document.getElementById('rev-yearly').textContent}`);
+        });
+        calc();
+      }
+
+      // 10. 日期差距計算器
+      else if (slug === 'date-difference-calculator') {
+        const nowObj = new Date();
+        const todayStr = formatLocalDate(nowObj);
+        const futureObj = new Date(); futureObj.setDate(futureObj.getDate() + 14);
+        const futureStr = formatLocalDate(futureObj);
+
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">開始日期</label>
+                <input id="dd-start" type="date" value="${todayStr}" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">結束日期</label>
+                <input id="dd-end" type="date" value="${futureStr}" class="${inputCls}" />
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+              <input id="dd-inc" type="checkbox" class="w-4 h-4 accent-emerald-500" />
+              <span>包含結束當天（+1 天）</span>
+            </label>
+            <div class="flex flex-wrap gap-3">
+              <button id="dd-copy" type="button" class="${btnPrimaryCls}">📋 複製天數結果</button>
+              <button id="dd-clear" type="button" class="${btnSecondaryCls}">重設為今天</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">總相隔天數</div>
+                <div id="dd-total" class="text-3xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">工作日（週一至週五）</div>
+                <div id="dd-work" class="text-3xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">週數換算</div>
+                <div id="dd-weeks" class="text-2xl font-black text-sky-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const sEl = document.getElementById('dd-start');
+        const eEl = document.getElementById('dd-end');
+        const incEl = document.getElementById('dd-inc');
+
+        function calc() {
+          if (!sEl.value || !eEl.value) return;
+          const d1 = new Date(sEl.value + 'T00:00:00');
+          const d2 = new Date(eEl.value + 'T00:00:00');
+          if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return;
+          const start = d1 <= d2 ? d1 : d2;
+          const end = d1 <= d2 ? d2 : d1;
+          let diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+          if (incEl.checked) diff += 1;
+
+          let workdays = 0;
+          const cur = new Date(start);
+          const limit = new Date(end);
+          if (!incEl.checked) limit.setDate(limit.getDate() - 1);
+          while (cur <= limit) {
+            const day = cur.getDay();
+            if (day !== 0 && day !== 6) workdays++;
+            cur.setDate(cur.getDate() + 1);
+          }
+          document.getElementById('dd-total').textContent = `${diff} 天`;
+          document.getElementById('dd-work').textContent = `${workdays} 天`;
+          document.getElementById('dd-weeks').textContent = `${Math.floor(diff / 7)} 週 ${diff % 7} 天`;
+        }
+        [sEl, eEl, incEl].forEach(el => el.addEventListener('change', calc));
+        document.getElementById('dd-clear').addEventListener('click', () => {
+          sEl.value = todayStr; eEl.value = todayStr; incEl.checked = false; calc();
+        });
+        document.getElementById('dd-copy').addEventListener('click', () => {
+          copyText(`${sEl.value} 至 ${eEl.value} 共 ${document.getElementById('dd-total').textContent}（工作日 ${document.getElementById('dd-work').textContent}）`);
+        });
+        calc();
+      }
+
+      // 11. 年齡計算器
+      else if (slug === 'age-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-bold mb-1.5">請選擇西元出生年月日</label>
+              <input id="age-dob" type="date" value="2002-06-15" class="${inputCls} max-w-sm" />
+            </div>
+            <div id="age-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="age-copy" type="button" class="${btnPrimaryCls}">📋 複製年齡資訊</button>
+              <button id="age-clear" type="button" class="${btnSecondaryCls}">清除</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">精確足歲（實歲）</div>
+                <div id="age-exact" class="text-2xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">台灣傳統虛歲 / 生肖</div>
+                <div id="age-zodiac" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">下次生日倒數</div>
+                <div id="age-next" class="text-2xl font-black text-amber-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const dobEl = document.getElementById('age-dob');
+        const errEl = document.getElementById('age-err');
+        const zodiacs = ['猴', '雞', '狗', '豬', '鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊'];
+
+        function calc() {
+          errEl.classList.add('hidden');
+          if (!dobEl.value) return;
+          const dob = new Date(dobEl.value + 'T00:00:00');
+          const now = new Date();
+          now.setHours(0, 0, 0, 0);
+          if (isNaN(dob.getTime())) return;
+          if (dob > now) {
+            errEl.textContent = '⚠️ 出生日期不可晚於今天';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          let years = now.getFullYear() - dob.getFullYear();
+          let months = now.getMonth() - dob.getMonth();
+          let days = now.getDate() - dob.getDate();
+          if (days < 0) {
+            months--;
+            const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+            days += prevMonth.getDate();
+          }
+          if (months < 0) {
+            years--;
+            months += 12;
+          }
+          const nominal = now.getFullYear() - dob.getFullYear() + 1;
+          const zodiac = zodiacs[dob.getFullYear() % 12];
+
+          let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+          if (nextBday < now) nextBday.setFullYear(now.getFullYear() + 1);
+          const toNext = Math.round((nextBday - now) / (1000 * 60 * 60 * 24));
+
+          document.getElementById('age-exact').textContent = `${years} 歲 ${months} 個月 ${days} 天`;
+          document.getElementById('age-zodiac').textContent = `虛歲 ${nominal} 歲 · 屬${zodiac}`;
+          document.getElementById('age-next').textContent = toNext === 0 ? '今天生日快樂！🎂' : `還有 ${toNext} 天`;
+        }
+        dobEl.addEventListener('change', calc);
+        document.getElementById('age-clear').addEventListener('click', () => {
+          dobEl.value = '';
+          errEl.classList.add('hidden');
+          document.getElementById('age-exact').textContent = '-';
+          document.getElementById('age-zodiac').textContent = '-';
+          document.getElementById('age-next').textContent = '-';
+        });
+        document.getElementById('age-copy').addEventListener('click', () => {
+          copyText(`實歲：${document.getElementById('age-exact').textContent}（${document.getElementById('age-zodiac').textContent}）`);
+        });
+        calc();
+      }
+
+      // 12. 時間單位轉換器
+      else if (slug === 'time-unit-converter') {
+        const units = [
+          { id: 'ms', name: '毫秒 (ms)', factor: 0.001 },
+          { id: 'sec', name: '秒 (sec)', factor: 1 },
+          { id: 'min', name: '分鐘 (min)', factor: 60 },
+          { id: 'hr', name: '小時 (hr)', factor: 3600 },
+          { id: 'day', name: '天 (day)', factor: 86400 },
+          { id: 'week', name: '週 (week)', factor: 604800 },
+          { id: 'year', name: '年 (365天)', factor: 31536000 }
+        ];
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">輸入時間數值</label>
+                <input id="tu-val" type="number" step="any" value="120" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">選擇原始單位</label>
+                <select id="tu-unit" class="${inputCls}">
+                  ${units.map(u => `<option value="${u.id}" ${u.id === 'min' ? 'selected' : ''}>${u.name}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div id="tu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        `;
+        const valEl = document.getElementById('tu-val');
+        const unitEl = document.getElementById('tu-unit');
+
+        function calc() {
+          const val = parseFloat(valEl.value);
+          const uObj = units.find(u => u.id === unitEl.value);
+          const grid = document.getElementById('tu-grid');
+          if (isNaN(val) || !uObj) {
+            grid.innerHTML = '';
+            return;
+          }
+          const totalSec = val * uObj.factor;
+          grid.innerHTML = units.map(u => {
+            const converted = totalSec / u.factor;
+            const formatted = Number.isInteger(converted) ? converted.toLocaleString('zh-TW') : converted.toLocaleString('zh-TW', { maximumFractionDigits: 6 });
+            return `
+              <button type="button" onclick="copyText('${formatted} ${u.name}')" title="點擊複製此單位數值" class="text-left cursor-pointer p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors">
+                <div class="text-xs text-slate-500 mb-1">${u.name}</div>
+                <div class="text-xl font-black text-slate-900 dark:text-white truncate">${formatted}</div>
+              </button>
+            `;
+          }).join('');
+        }
+        [valEl, unitEl].forEach(el => el.addEventListener('input', calc));
+        calc();
+      }
+
+      // 13. 字數統計器
+      else if (slug === 'word-counter') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <textarea id="wc-text" rows="7" placeholder="請在此輸入或貼上您的中文文章、英文報告、社群貼文..." class="${inputCls} leading-relaxed"></textarea>
+            <div class="flex flex-wrap gap-3">
+              <button id="wc-copy" type="button" class="${btnPrimaryCls}">📋 複製統計數據</button>
+              <button id="wc-clear" type="button" class="${btnSecondaryCls}">清空文字</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">總字元數（含空白）</div>
+                <div id="wc-total" class="text-2xl font-black text-emerald-500">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">總字元數（不含空白）</div>
+                <div id="wc-nospace" class="text-2xl font-black text-slate-900 dark:text-white">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">純中文字數</div>
+                <div id="wc-zh" class="text-2xl font-black text-sky-500">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">英文單字數（Words）</div>
+                <div id="wc-en" class="text-2xl font-black text-amber-500">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">段落 / 行數</div>
+                <div id="wc-lines" class="text-2xl font-black text-slate-900 dark:text-white">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">預估閱讀時間</div>
+                <div id="wc-read" class="text-2xl font-black text-slate-900 dark:text-white">0 秒</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const txtEl = document.getElementById('wc-text');
+        function calc() {
+          const text = txtEl.value;
+          const total = text.length;
+          const noSpace = text.replace(/\s/g, '').length;
+          const zhMatches = text.match(/[\u4e00-\u9fff]/g);
+          const zhCount = zhMatches ? zhMatches.length : 0;
+          const enMatches = text.match(/[a-zA-Z0-9]+(?:['’-][a-zA-Z0-9]+)*/g);
+          const enCount = enMatches ? enMatches.length : 0;
+          const lines = text.trim() === '' ? 0 : text.split(/\r\n|\r|\n/).filter(l => l.trim().length > 0).length;
+          const readSec = Math.ceil(((zhCount + enCount) / 350) * 60);
+
+          document.getElementById('wc-total').textContent = total.toLocaleString('zh-TW');
+          document.getElementById('wc-nospace').textContent = noSpace.toLocaleString('zh-TW');
+          document.getElementById('wc-zh').textContent = zhCount.toLocaleString('zh-TW');
+          document.getElementById('wc-en').textContent = enCount.toLocaleString('zh-TW');
+          document.getElementById('wc-lines').textContent = lines.toLocaleString('zh-TW');
+          document.getElementById('wc-read').textContent = readSec < 60 ? `${readSec} 秒` : `約 ${Math.ceil(readSec / 60)} 分鐘`;
+        }
+        txtEl.addEventListener('input', calc);
+        document.getElementById('wc-clear').addEventListener('click', () => { txtEl.value = ''; calc(); });
+        document.getElementById('wc-copy').addEventListener('click', () => {
+          copyText(`總字元（不含空白）：${document.getElementById('wc-nospace').textContent}｜中文字數：${document.getElementById('wc-zh').textContent}｜英文單字：${document.getElementById('wc-en').textContent}`);
+        });
+      }
+
+      // 14. 英文字母大小寫轉換器
+      else if (slug === 'case-converter') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <textarea id="cc-text" rows="6" placeholder="Paste your English text here... 例如：hello world! welcome to zerobox." class="${inputCls}"></textarea>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="convertCase('upper')" class="${btnPrimaryCls}">全部大寫 (UPPERCASE)</button>
+              <button type="button" onclick="convertCase('lower')" class="${btnSecondaryCls}">全部小寫 (lowercase)</button>
+              <button type="button" onclick="convertCase('title')" class="${btnSecondaryCls}">單字首字大寫 (Title Case)</button>
+              <button type="button" onclick="convertCase('sentence')" class="${btnSecondaryCls}">句首大寫 (Sentence case)</button>
+              <button type="button" onclick="copyText(document.getElementById('cc-text').value)" class="${btnSecondaryCls}">📋 複製文字</button>
+              <button type="button" onclick="document.getElementById('cc-text').value=''" class="${btnSecondaryCls}">清除</button>
+            </div>
+          </div>
+        `;
+        window.convertCase = (type) => {
+          const el = document.getElementById('cc-text');
+          const v = el.value;
+          if (!v.trim()) { showToast('⚠️ 請先輸入英文內容'); return; }
+          if (type === 'upper') el.value = v.toUpperCase();
+          else if (type === 'lower') el.value = v.toLowerCase();
+          else if (type === 'title') {
+            el.value = v.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+          } else if (type === 'sentence') {
+            el.value = v.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase());
+          }
+          showToast('已完成大小寫轉換！');
+        };
+      }
+
+      // 15. 空白與多餘換行清理器
+      else if (slug === 'text-cleaner') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <textarea id="tc-text" rows="7" placeholder="請貼上從 PDF、論文或網頁複製過來的雜亂文字..." class="${inputCls}"></textarea>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="cleanText('empty-lines')" class="${btnPrimaryCls}">清除多餘空行與前後空白</button>
+              <button type="button" onclick="cleanText('merge-lines')" class="${btnSecondaryCls}">合併所有斷行為同一段</button>
+              <button type="button" onclick="cleanText('extra-spaces')" class="${btnSecondaryCls}">合併重複空格為單一空白</button>
+              <button type="button" onclick="copyText(document.getElementById('tc-text').value)" class="${btnSecondaryCls}">📋 複製清理結果</button>
+              <button type="button" onclick="document.getElementById('tc-text').value=''" class="${btnSecondaryCls}">清除</button>
+            </div>
+          </div>
+        `;
+        window.cleanText = (mode) => {
+          const el = document.getElementById('tc-text');
+          let v = el.value;
+          if (!v.trim()) { showToast('⚠️ 請先貼上需要清理的文字'); return; }
+          if (mode === 'empty-lines') {
+            v = v.split(/\r?\n/).map(line => line.trim()).filter(line => line.length > 0).join('\n');
+          } else if (mode === 'merge-lines') {
+            v = v.replace(/\s*\r?\n\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+          } else if (mode === 'extra-spaces') {
+            v = v.split(/\r?\n/).map(line => line.replace(/[ \t]{2,}/g, ' ').trim()).join('\n');
+          }
+          el.value = v;
+          showToast('文字排版已清理乾淨！');
+        };
+      }
+    }
+
+    // ==========================================
+    // 9. 啟動初始化
+    // ==========================================
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    window.addEventListener('hashchange', renderRoute);
+
+    applyTheme(state.theme);
+    updateFavBadge();
+    renderRoute();
+  </script>
+</body>
+</html>
