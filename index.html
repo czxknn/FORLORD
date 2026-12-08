@@ -2302,7 +2302,7 @@
           const body = escapeHtmlAttr(document.getElementById('pdf-b').value || '');
           const win = window.open('', '_blank');
           if (!win) { showToast('⚠️ 瀏覽器阻擋了彈出視窗，請允許彈出視窗'); return; }
-          win.document.write(`<!DOCTYPE html><html><head><title>${title}</title><style>body{font-family:"Noto Sans TC",sans-serif;max-width:740px;margin:40px auto;padding:0 24px;line-height:1.8;color:#111}h1{border-bottom:2px solid #10b981;padding-bottom:10px;margin-bottom:20px}pre{white-space:pre-wrap;font-family:inherit;font-size:15px}</style></head><body><h1>${title}</h1><pre>${body}</pre><script>window.onload=function(){window.print();};<\/script></body></html>`);
+          win.document.write(`<!DOCTYPE html><html><head><title>${title}</title><style>body{font-family:"Noto Sans TC",sans-serif;max-width:740px;margin:40px auto;padding:0 24px;line-height:1.8;color:#111}h1{border-bottom:2px solid #10b981;padding-bottom:10px;margin-bottom:20px}pre{white-space:pre-wrap;font-family:inherit;font-size:15px}</style></head><body><h1>${title}</h1><pre>${body}</pre><script>window.addEventListener('load',function(){setTimeout(function(){window.print();},150);});<\/script></body></html>`);
           win.document.close();
         });
       }
