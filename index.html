@@ -1,1198 +1,2668 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-Hant" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FORLORD — EVERYTHING. MADE SIMPLE.</title>
-  <meta name="description" content="A WORLD OF FREE TOOLS, FOR EVERYONE. Fast, private, browser-based utilities across 15 categories." />
+  <title>FORLORD — EVERYTHING. MADE SIMPLE. | A WORLD OF FREE TOOLS, FOR EVERYONE.</title>
+  <meta name="description" content="EVERYTHING. MADE SIMPLE. — A WORLD OF FREE TOOLS, FOR EVERYONE. 需要什麼工具，FORLORD 免費幫你完成。提供百分比、折扣、BMI、成績平均、考試倒數、毛利率、淨利、日期差距、字數統計等 15 款免費繁體中文線上工具，免下載、免註冊即開即用。" />
   <meta property="og:title" content="FORLORD — EVERYTHING. MADE SIMPLE." />
-  <meta property="og:description" content="A WORLD OF FREE TOOLS, FOR EVERYONE. Free, client-side tools with zero sign-up." />
+  <meta property="og:description" content="A WORLD OF FREE TOOLS, FOR EVERYONE. 不需要下載、不需要註冊，打開 FORLORD，立即開始使用 15 項生活、學生、商業、時間與文字免費線上工具。" />
   <meta property="og:type" content="website" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111111'/%3E%3Cpath d='M9 8h14v3.5H13v3.5h8.5v3.5H13V24H9V8z' fill='%23ffffff'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2310b981'/%3E%3Cpath d='M9 8h14v3.5H13v3.5h8.5v3.5H13V24H9V8z' fill='%23060B19'/%3E%3C/svg%3E" />
+  <link rel="canonical" href="https://czxknn.github.io/" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#060B19',
+              900: '#0B132B',
+              800: '#131E3A',
+              700: '#1C2B4F',
+            },
+            emerald: {
+              400: '#34D399',
+              500: '#10B981',
+              600: '#059669',
+            }
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'system-ui', '-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
   <style>
-    :root {
-      --bg: #ffffff;
-      --surface: #fafafa;
-      --surface-hover: #f3f4f6;
-      --border: #e5e7eb;
-      --border-strong: #111111;
-      --text: #111111;
-      --text-muted: #52525b;
-      --text-subtle: #71717a;
-      --accent: #111111;
-      --accent-fg: #ffffff;
-      --radius: 8px;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Noto Sans TC", "Noto Sans SC", sans-serif;
-      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: var(--font-sans);
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-    }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font-family: inherit; font-size: 14px; }
-
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
-
-    /* Header */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-inner {
-      height: 64px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      font-size: 18px;
-    }
-    .brand svg { width: 28px; height: 28px; flex-shrink: 0; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .lang-select {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-    }
-    .lang-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-    /* Hero */
-    .hero {
-      padding: 56px 0 36px;
-      border-bottom: 1px solid var(--border);
-      background: var(--surface);
-    }
-    .hero-tag {
-      display: inline-block;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 4px 10px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      border-radius: 999px;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
-    .hero h1 {
-      font-size: clamp(32px, 5vw, 52px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.1;
-      margin-bottom: 12px;
-    }
-    .hero p {
-      font-size: 15px;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      font-weight: 500;
-      margin-bottom: 28px;
-    }
-    .search-wrap {
-      max-width: 640px;
-      position: relative;
-    }
-    .search-input {
-      width: 100%;
-      height: 48px;
-      padding: 0 44px 0 16px;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
-      background: var(--bg);
-      font-size: 15px;
-      color: var(--text);
-    }
-    .search-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .search-clear {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: transparent;
-      color: var(--text-subtle);
-      cursor: pointer;
-      padding: 6px;
-      display: none;
-    }
-
-    /* Sections */
-    .section { padding: 32px 0; border-bottom: 1px solid var(--border); }
-    .section-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-      gap: 12px;
-    }
-    .section-title {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-    .badge-count {
-      font-size: 12px;
-      font-family: var(--font-mono);
-      color: var(--text-subtle);
-    }
-
-    /* Category Pills */
-    .cat-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .cat-btn {
-      padding: 7px 13px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text-muted);
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background 0.15s, color 0.15s, border-color 0.15s;
-    }
-    .cat-btn:hover { background: var(--surface-hover); color: var(--text); }
-    .cat-btn.active {
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-color: var(--accent);
-    }
-
-    /* Grid & Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 14px;
-    }
-    .card {
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      background: var(--bg);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
-    }
-    .card:hover {
-      border-color: var(--border-strong);
-      background: var(--surface);
-    }
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .card-cat {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-subtle);
-      border: 1px solid var(--border);
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-    .card-badge {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      background: #111111;
-      color: #ffffff;
-      padding: 2px 6px;
-      border-radius: 4px;
-    }
-    .card h3 { font-size: 16px; font-weight: 700; margin-bottom: 4px; }
-    .card p { font-size: 13px; color: var(--text-muted); line-height: 1.45; }
-    .card-action {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Modal / Workspace */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 17, 17, 0.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-    .modal-backdrop.open { display: flex; }
-    .modal {
-      width: 100%;
-      max-width: 760px;
-      max-height: 90vh;
-      background: var(--bg);
-      border: 1px solid var(--border-strong);
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    .modal-head {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-    }
-    .modal-head h2 { font-size: 17px; font-weight: 700; }
-    .close-btn {
-      border: 1px solid var(--border);
-      background: var(--bg);
-      padding: 5px 10px;
-      border-radius: 6px;
-      cursor: pointer;
-      font-weight: 600;
-    }
-    .close-btn:hover { border-color: var(--border-strong); }
-    .modal-body {
-      padding: 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    /* Tool UI controls */
-    .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 12px; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
-    .input, .textarea, .select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--bg);
-      color: var(--text);
-    }
-    .textarea { min-height: 120px; font-family: var(--font-mono); font-size: 13px; resize: vertical; }
-    .input:focus, .textarea:focus, .select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-    .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .row > * { flex: 1; min-width: 140px; }
-    .btn {
-      padding: 9px 16px;
-      border: 1px solid var(--border-strong);
-      background: var(--accent);
-      color: var(--accent-fg);
-      border-radius: 6px;
-      font-weight: 600;
-      cursor: pointer;
-      text-align: center;
-    }
-    .btn.secondary {
-      background: var(--bg);
-      color: var(--text);
-      border-color: var(--border);
-    }
-    .btn.secondary:hover { border-color: var(--border-strong); }
-    .output-box {
-      padding: 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      background: var(--surface);
-      font-family: var(--font-mono);
-      font-size: 13px;
-      white-space: pre-wrap;
-      word-break: break-all;
-    }
-    .stat-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-      gap: 10px;
-    }
-    .stat-box {
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 12px;
-      background: var(--surface);
-    }
-    .stat-box .num { font-size: 20px; font-weight: 800; font-family: var(--font-mono); }
-    .stat-box .lbl { font-size: 11px; color: var(--text-muted); text-transform: uppercase; }
-
-    /* Footer */
-    footer {
-      padding: 36px 0;
-      background: var(--surface);
-      color: var(--text-muted);
-      font-size: 13px;
-    }
-    .footer-inner {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-    .footer-brand { font-weight: 800; color: var(--text); letter-spacing: 0.08em; }
-    .empty-state {
-      padding: 36px;
-      text-align: center;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius);
-      color: var(--text-muted);
-    }
+    body { font-family: 'Noto Sans TC', system-ui, sans-serif; }
+    .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+    .card-hover:hover { transform: translateY(-3px); }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
   </style>
+  <script id="schema-org" type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "FORLORD",
+    "alternateName": ["FORLORD", "FORLORD", "免費工具全能箱"],
+    "url": "https://czxknn.github.io/",
+    "description": "EVERYTHING. MADE SIMPLE. — A WORLD OF FREE TOOLS, FOR EVERYONE. 需要什麼工具，FORLORD 免費幫你完成。提供 15 款免下載、免註冊的繁體中文免費線上計算器與文字工具。",
+    "inLanguage": "zh-Hant"
+  }
+  </script>
 </head>
-<body>
-  <header>
-    <div class="container nav-inner">
-      <a href="#" class="brand" id="brandHome">
-        <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect width="32" height="32" rx="6" fill="#111111"/>
-          <path d="M9 8h14v3.5H13v3.5h8.5v3.5H13V24H9V8z" fill="#ffffff"/>
-        </svg>
-        <span>FORLORD</span>
+<body class="bg-slate-50 text-slate-900 dark:bg-navy-950 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- 頂部導覽列 -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-white/85 dark:bg-navy-950/85 border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- 品牌 LOGO -->
+      <a href="#/" class="flex items-center gap-2.5 group shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-400 to-emerald-600 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition-transform">
+          <svg class="w-5 h-5 text-navy-950" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+            <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+            <line x1="12" y1="22.08" x2="12" y2="12"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-black text-xl tracking-tight text-slate-900 dark:text-white">ZERO<span class="text-emerald-500">BOX</span></span>
+          <span class="hidden sm:inline-block ml-1.5 text-xs font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">免費工具全能箱</span>
+        </div>
       </a>
-      <div class="nav-actions">
-        <select id="langSelect" class="lang-select" aria-label="Language">
+
+      <!-- 桌面版導覽連結 -->
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+        <a href="#/" class="hover:text-emerald-500 transition-colors">首頁總覽</a>
+        <a href="#/?cat=all" onclick="scrollToSection('tools-section')" class="hover:text-emerald-500 transition-colors">全部 15 款工具</a>
+        <a href="#/?cat=favorites" onclick="scrollToSection('tools-section')" class="hover:text-emerald-500 transition-colors flex items-center gap-1">
+          我的收藏 <span id="nav-fav-count" class="text-xs px-1.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-bold">0</span>
+        </a>
+        <a href="#guide-section" onclick="scrollToSection('guide-section')" class="hover:text-emerald-500 transition-colors">使用教學</a>
+        <a href="#faq-section" onclick="scrollToSection('faq-section')" class="hover:text-emerald-500 transition-colors">常見問題</a>
+      </nav>
+
+      <!-- 右側功能按鈕 -->
+      <div class="flex items-center gap-2">
+        <select id="forlord-lang-select" aria-label="語言切換" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-navy-900 hover:border-emerald-500/50 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+          <option value="zh-Hant">繁體中文</option>
+          <option value="zh-Hans">简体中文</option>
           <option value="en">English</option>
-          <option value="zh-TW">繁體中文</option>
-          <option value="zh-CN">简体中文</option>
         </select>
+        <button id="theme-toggle" type="button" aria-label="切換深淺色模式" class="p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-navy-900 hover:border-emerald-500/50 text-slate-700 dark:text-slate-200 transition-colors cursor-pointer">
+          <span id="theme-icon-sun" class="hidden">☀️</span>
+          <span id="theme-icon-moon">🌙</span>
+        </button>
+        <button id="mobile-menu-btn" type="button" aria-label="開啟手機選單" class="md:hidden p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/70 dark:bg-navy-900 text-slate-700 dark:text-slate-200 cursor-pointer">
+          ☰
+        </button>
       </div>
+    </div>
+
+    <!-- 手機版展開選單 -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900 px-4 py-4 space-y-3">
+      <a href="#/" onclick="closeMobileMenu()" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">🏠 首頁總覽</a>
+      <a href="#/?cat=all" onclick="closeMobileMenu(); scrollToSection('tools-section')" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">🧰 全部 15 款工具</a>
+      <a href="#/?cat=favorites" onclick="closeMobileMenu(); scrollToSection('tools-section')" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">❤️ 我的收藏工具</a>
+      <a href="#guide-section" onclick="closeMobileMenu(); scrollToSection('guide-section')" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">📖 使用教學</a>
+      <a href="#faq-section" onclick="closeMobileMenu(); scrollToSection('faq-section')" class="block py-2 px-3 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 font-medium">❓ 常見問題</a>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <div class="hero-tag" data-i18n="positioning">A WORLD OF FREE TOOLS, FOR EVERYONE.</div>
-      <h1>EVERYTHING. MADE SIMPLE.</h1>
-      <p data-i18n="heroSub">15 CATEGORIES · 100% CLIENT-SIDE · ZERO SIGN-UP</p>
-      <div class="search-wrap">
-        <input type="search" id="searchInput" class="search-input" placeholder="Search tools by name, keyword, or category..." />
-        <button type="button" id="searchClear" class="search-clear" aria-label="Clear">✕</button>
-      </div>
-    </div>
-  </section>
+  <!-- 主內容動態容器 -->
+  <main id="app-root" class="flex-1"></main>
 
-  <main class="container">
-    <!-- Recent Tools -->
-    <section class="section" id="recentSection" style="display:none;">
-      <div class="section-header">
-        <span class="section-title" data-i18n="recentTitle">RECENTLY USED</span>
-        <button type="button" id="clearRecentBtn" class="close-btn" style="font-size:11px;padding:3px 8px;" data-i18n="clear">CLEAR</button>
-      </div>
-      <div class="grid" id="recentGrid"></div>
-    </section>
+  <!-- 複製成功浮動提示 -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-emerald-500 text-navy-950 font-bold px-4 py-3 rounded-xl shadow-xl flex items-center gap-2">
+    <span>✅</span>
+    <span id="toast-msg">已成功複製結果到剪貼簿！</span>
+  </div>
 
-    <!-- Categories -->
-    <section class="section">
-      <div class="section-header">
-        <span class="section-title" data-i18n="categoriesTitle">CATEGORIES</span>
-        <span class="badge-count" id="toolCounter">0 TOOLS</span>
+  <!-- 頁尾資訊 -->
+  <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-navy-900/60 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2">
+            <span class="font-black text-xl text-slate-900 dark:text-white">ZERO<span class="text-emerald-500">BOX</span></span>
+            <span class="text-xs px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-500 font-medium">免費工具全能箱</span>
+          </div>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+            EVERYTHING. MADE SIMPLE. — A WORLD OF FREE TOOLS, FOR EVERYONE. 需要什麼工具，FORLORD 免費幫你完成。專為學生、上班族、創業者打造的純前端繁體中文工具平台，無需註冊、不儲存個人隱私資料，所有運算皆在你的瀏覽器本機瞬間完成。
+          </p>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-3">工具分類快速入口</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="#/?cat=life" onclick="scrollToSection('tools-section')" class="hover:text-emerald-500">生活計算（百分比 / 折扣 / BMI）</a></li>
+            <li><a href="#/?cat=student" onclick="scrollToSection('tools-section')" class="hover:text-emerald-500">學生工具（成績平均 / 考試倒數）</a></li>
+            <li><a href="#/?cat=business" onclick="scrollToSection('tools-section')" class="hover:text-emerald-500">商業工具（毛利率 / 淨利 / 營業額）</a></li>
+            <li><a href="#/?cat=time" onclick="scrollToSection('tools-section')" class="hover:text-emerald-500">時間工具（日期差距 / 年齡 / 單位）</a></li>
+            <li><a href="#/?cat=text" onclick="scrollToSection('tools-section')" class="hover:text-emerald-500">文字工具（字數統計 / 大小寫 / 清理）</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-bold text-sm uppercase tracking-wider text-slate-900 dark:text-white mb-3">商業合作與平台資訊</h3>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="#monetization-section" onclick="scrollToSection('monetization-section')" class="hover:text-emerald-500">聯名合作與工具嵌入申請</a></li>
+            <li><a href="#monetization-section" onclick="scrollToSection('monetization-section')" class="hover:text-emerald-500">聯盟行銷與推薦夥伴計畫</a></li>
+            <li><a href="#monetization-section" onclick="scrollToSection('monetization-section')" class="hover:text-emerald-500">FORLORD Pro 進階版預告</a></li>
+            <li><span class="text-xs text-slate-500">隱私聲明：本網站採純本機運算，不上傳任何輸入數值。</span></li>
+          </ul>
+        </div>
       </div>
-      <div class="cat-bar" id="catBar"></div>
-    </section>
-
-    <!-- Featured & Popular -->
-    <section class="section" id="featuredSection">
-      <div class="section-header">
-        <span class="section-title" data-i18n="featuredTitle">FEATURED &amp; POPULAR</span>
+      <div class="border-t border-slate-200 dark:border-slate-800 mt-8 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>© 2026 FORLORD. All rights reserved.</p>
+        <p>繁體中文純前端零元創業架構 · 支援手機、平板與電腦</p>
       </div>
-      <div class="grid" id="featuredGrid"></div>
-    </section>
-
-    <!-- All / Filtered Tools -->
-    <section class="section" style="border-bottom:none;">
-      <div class="section-header">
-        <span class="section-title" id="allToolsHeading" data-i18n="allToolsTitle">ALL TOOLS</span>
-      </div>
-      <div class="grid" id="toolsGrid"></div>
-      <div class="empty-state" id="emptyState" style="display:none;" data-i18n="noResults">No matching tools found.</div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <div>
-        <div class="footer-brand">FORLORD</div>
-        <div style="margin-top:4px;">EVERYTHING. MADE SIMPLE. — A WORLD OF FREE TOOLS, FOR EVERYONE.</div>
-      </div>
-      <div data-i18n="footerNote">All processing runs locally in your browser. No data is uploaded.</div>
     </div>
   </footer>
 
-  <!-- Tool Modal -->
-  <div class="modal-backdrop" id="toolModal" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-head">
-        <div>
-          <span class="card-cat" id="modalCat">CATEGORY</span>
-          <h2 id="modalTitle" style="margin-top:4px;">Tool Title</h2>
-        </div>
-        <button type="button" class="close-btn" id="closeModalBtn">ESC / ✕</button>
-      </div>
-      <div class="modal-body" id="modalBody"></div>
-    </div>
-  </div>
-
   <script>
-    const I18N = {
-      en: {
-        positioning: "A WORLD OF FREE TOOLS, FOR EVERYONE.",
-        heroSub: "15 CATEGORIES · 100% CLIENT-SIDE · ZERO SIGN-UP",
-        searchPlaceholder: "Search tools by name, keyword, or category...",
-        recentTitle: "RECENTLY USED",
-        clear: "CLEAR",
-        categoriesTitle: "CATEGORIES",
-        featuredTitle: "FEATURED & POPULAR",
-        allToolsTitle: "ALL TOOLS",
-        noResults: "No matching tools found.",
-        footerNote: "All processing runs locally in your browser. No data is uploaded.",
-        openTool: "OPEN TOOL →",
-        allCat: "ALL",
-        popular: "POPULAR",
-        featured: "FEATURED"
-      },
-      "zh-TW": {
-        positioning: "A WORLD OF FREE TOOLS, FOR EVERYONE.",
-        heroSub: "15 大分類 · 100% 瀏覽器本機運算 · 免註冊免費使用",
-        searchPlaceholder: "搜尋工具名稱、關鍵字或分類...",
-        recentTitle: "最近使用",
-        clear: "清除",
-        categoriesTitle: "工具分類",
-        featuredTitle: "熱門與精選工具",
-        allToolsTitle: "全部工具",
-        noResults: "找不到符合條件的工具。",
-        footerNote: "所有資料皆於您的瀏覽器本機處理，不會上傳至伺服器。",
-        openTool: "開啟工具 →",
-        allCat: "全部",
-        popular: "熱門",
-        featured: "精選"
-      },
-      "zh-CN": {
-        positioning: "A WORLD OF FREE TOOLS, FOR EVERYONE.",
-        heroSub: "15 大分类 · 100% 浏览器本地运行 · 免注册免费使用",
-        searchPlaceholder: "搜索工具名称、关键词或分类...",
-        recentTitle: "最近使用",
-        clear: "清除",
-        categoriesTitle: "工具分类",
-        featuredTitle: "热门与精选工具",
-        allToolsTitle: "全部工具",
-        noResults: "未找到匹配的工具。",
-        footerNote: "所有数据均在浏览器本地处理，不会上传至服务器。",
-        openTool: "打开工具 →",
-        allCat: "全部",
-        popular: "热门",
-        featured: "精选"
-      }
-    };
-
+    // ==========================================
+    // 1. 完整 15 項工具資料庫與獨立 SEO Metadata
+    // ==========================================
     const CATEGORIES = [
-      { id: "IMAGE", en: "IMAGE", "zh-TW": "圖片工具", "zh-CN": "图片工具" },
-      { id: "PDF", en: "PDF", "zh-TW": "文件工具", "zh-CN": "文件工具" },
-      { id: "TEXT", en: "TEXT", "zh-TW": "文字工具", "zh-CN": "文字工具" },
-      { id: "CALCULATOR", en: "CALCULATOR", "zh-TW": "計算工具", "zh-CN": "计算工具" },
-      { id: "DEVELOPER", en: "DEVELOPER", "zh-TW": "開發者工具", "zh-CN": "开发者工具" },
-      { id: "AI TOOLS", en: "AI TOOLS", "zh-TW": "人工智慧工具", "zh-CN": "人工智能工具" },
-      { id: "STUDY", en: "STUDY", "zh-TW": "學習工具", "zh-CN": "学习工具" },
-      { id: "BUSINESS", en: "BUSINESS", "zh-TW": "商業工具", "zh-CN": "商业工具" },
-      { id: "MEDIA", en: "MEDIA", "zh-TW": "影音工具", "zh-CN": "影音工具" },
-      { id: "NETWORK", en: "NETWORK", "zh-TW": "網路工具", "zh-CN": "网络工具" },
-      { id: "TIME", en: "TIME", "zh-TW": "時間工具", "zh-CN": "时间工具" },
-      { id: "DESIGN", en: "DESIGN", "zh-TW": "設計工具", "zh-CN": "设计工具" },
-      { id: "SECURITY", en: "SECURITY", "zh-TW": "安全工具", "zh-CN": "安全工具" },
-      { id: "DATA", en: "DATA", "zh-TW": "資料處理", "zh-CN": "数据处理" },
-      { id: "DAILY", en: "DAILY", "zh-TW": "日常工具", "zh-CN": "日常工具" }
+      { id: 'all', name: '全部工具', icon: '🧰', desc: '瀏覽全部免費工具' },
+      { id: 'IMAGE', name: 'IMAGE · 圖片工具', icon: '🖼️', desc: '圖片壓縮、尺寸調整、格式轉換與 Base64' },
+      { id: 'PDF', name: 'PDF · 文件工具', icon: '📄', desc: '純淨文件排版與一鍵匯出 PDF' },
+      { id: 'TEXT', name: 'TEXT · 文字工具', icon: '✍️', desc: '字數統計、大小寫轉換、排版清理與重複行移除' },
+      { id: 'CALCULATOR', name: 'CALCULATOR · 計算工具', icon: '🧮', desc: '百分比、折扣、BMI、複利與單位換算' },
+      { id: 'DEVELOPER', name: 'DEVELOPER · 開發者工具', icon: '💻', desc: 'JSON 格式化、UUID 產生器與 Base64/URL 編解碼' },
+      { id: 'AI TOOLS', name: 'AI TOOLS · 人工智慧工具', icon: '🤖', desc: '結構化 AI 提示詞產生器與字數成本估算' },
+      { id: 'STUDY', name: 'STUDY · 學習工具', icon: '🎓', desc: '成績平均、考試倒數、學習計畫與番茄鐘' },
+      { id: 'BUSINESS', name: 'BUSINESS · 商業工具', icon: '💼', desc: '毛利率、淨利、營業額與損益兩平試算' },
+      { id: 'MEDIA', name: 'MEDIA · 影音工具', icon: '🎬', desc: '本機影音檔案資訊與解析度檢測' },
+      { id: 'NETWORK', name: 'NETWORK · 網路工具', icon: '🌐', desc: '瀏覽器連線狀態、螢幕與環境診斷' },
+      { id: 'TIME', name: 'TIME · 時間工具', icon: '⏳', desc: '日期差距、年齡、時間單位與 Unix 時間戳' },
+      { id: 'DESIGN', name: 'DESIGN · 設計工具', icon: '🎨', desc: 'HEX/RGB 色碼轉換與 WCAG 無障礙對比度檢查' },
+      { id: 'SECURITY', name: 'SECURITY · 安全工具', icon: '🔐', desc: '高強度密碼產生器與 SHA-256 雜湊計算' },
+      { id: 'DATA', name: 'DATA · 資料處理', icon: '📊', desc: 'CSV 與 JSON 雙向資料轉換器' },
+      { id: 'DAILY', name: 'DAILY · 日常工具', icon: '⚡', desc: '隨機數字抽籤、折扣與日常實用小工具' },
+      { id: 'favorites', name: '我的收藏', icon: '❤️', desc: '儲存在瀏覽器的常用工具清單' }
     ];
 
     const TOOLS = [
       {
-        id: "img-compress",
-        cat: "IMAGE",
-        tag: "popular",
-        name: { en: "Image Compressor & Converter", "zh-TW": "圖片壓縮與格式轉換", "zh-CN": "图片压缩与格式转换" },
-        desc: { en: "Resize and convert PNG, JPEG, or WebP locally via Canvas.", "zh-TW": "本機調整尺寸並轉換 PNG / JPEG / WebP 格式與畫質。", "zh-CN": "本地调整尺寸并转换 PNG / JPEG / WebP 格式与画质。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="field"><label>Select Image</label><input type="file" id="imgFile" accept="image/*" class="input" /></div>
-            <div class="row">
-              <div class="field"><label>Format</label><select id="imgFmt" class="select"><option value="image/webp">WebP</option><option value="image/jpeg">JPEG</option><option value="image/png">PNG</option></select></div>
-              <div class="field"><label>Quality (0.1 - 1.0)</label><input type="number" id="imgQual" class="input" value="0.82" min="0.1" max="1" step="0.05" /></div>
-              <div class="field"><label>Max Width (px, 0=keep)</label><input type="number" id="imgMaxW" class="input" value="0" min="0" /></div>
-            </div>
-            <button class="btn" id="imgRun">Convert & Download</button>
-            <div class="output-box" id="imgInfo">Waiting for image...</div>
-          `;
-          el.querySelector("#imgRun").onclick = () => {
-            const file = el.querySelector("#imgFile").files[0];
-            if (!file) return;
-            const fmt = el.querySelector("#imgFmt").value;
-            const qual = parseFloat(el.querySelector("#imgQual").value) || 0.82;
-            const maxW = parseInt(el.querySelector("#imgMaxW").value, 10) || 0;
-            const img = new Image();
-            img.onload = () => {
-              let w = img.width, h = img.height;
-              if (maxW > 0 && w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
-              const canvas = document.createElement("canvas");
-              canvas.width = w; canvas.height = h;
-              canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-              canvas.toBlob(blob => {
-                const ext = fmt.split("/")[1];
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url; a.download = `forlord-${Date.now()}.${ext}`; a.click();
-                el.querySelector("#imgInfo").textContent = `Original: ${(file.size/1024).toFixed(1)} KB → Output: ${(blob.size/1024).toFixed(1)} KB (${w}×${h})`;
-              }, fmt, qual);
-            };
-            img.src = URL.createObjectURL(file);
-          };
-        }
+        slug: 'percentage-calculator',
+        name: '百分比計算器',
+        category: 'CALCULATOR',
+        categoryName: 'CALCULATOR · 計算工具',
+        icon: '％',
+        popular: true,
+        isNew: false,
+        shortDesc: '快速計算「A 的 B% 是多少」、「A 佔 B 的幾%」以及「數值增減百分比」。',
+        seoTitle: '線上百分比計算器（％數換算、成長率計算）| FORLORD',
+        seoDesc: '免費繁體中文線上百分比計算器，支援三種最常用百分比換算公式：計算某數的百分之幾、兩數佔比與漲跌幅度百分比，一鍵複製結果。',
+        guide: '選擇你需要的計算情境（例如：計算折扣金額或業績成長幅度），輸入兩個數字後系統會自動在瀏覽器本機算出精準百分比與數值。'
       },
       {
-        id: "pdf-print",
-        cat: "PDF",
-        tag: "featured",
-        name: { en: "Clean Text / Markdown to PDF", "zh-TW": "純淨文字 / 文件轉 PDF", "zh-CN": "纯净文字 / 文档转 PDF" },
-        desc: { en: "Format clean typography and export directly to PDF via browser print.", "zh-TW": "自動排版標題與內文，透過瀏覽器直接匯出乾淨 PDF 文件。", "zh-CN": "自动排版标题与正文，通过浏览器直接导出干净 PDF 文档。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="field"><label>Document Title</label><input id="pdfTitle" class="input" value="FORLORD Document" /></div>
-            <div class="field"><label>Body Content</label><textarea id="pdfBody" class="textarea" placeholder="Write or paste your document content here..."></textarea></div>
-            <button class="btn" id="pdfPrintBtn">Generate & Save as PDF</button>
-          `;
-          el.querySelector("#pdfPrintBtn").onclick = () => {
-            const title = el.querySelector("#pdfTitle").value || "Document";
-            const body = el.querySelector("#pdfBody").value.replace(/</g, "&lt;");
-            const win = window.open("", "_blank");
-            win.document.write(`<!DOCTYPE html><html><head><title>${title}</title><style>body{font-family:sans-serif;max-width:720px;margin:40px auto;line-height:1.7;color:#111;padding:0 20px}h1{border-bottom:2px solid #111;padding-bottom:8px}pre{white-space:pre-wrap;font-family:inherit}</style></head><body><h1>${title}</h1><pre>${body}</pre><script>window.onload=()=>{window.print();}<\/script></body></html>`);
-            win.document.close();
-          };
-        }
+        slug: 'discount-calculator',
+        name: '折扣計算器',
+        category: 'DAILY',
+        categoryName: 'DAILY · 日常工具',
+        icon: '🏷️',
+        popular: true,
+        isNew: false,
+        shortDesc: '支援台灣習慣的「幾折（如 85 折）」與「折抵幾 %」，立即算出折後價與省下金額。',
+        seoTitle: '線上折扣計算器（台灣幾折換算、週年慶打折試算）| FORLORD',
+        seoDesc: '逛街購物必備！輸入原價與台灣習慣的折數（例如 8 折、75 折、88 折），立即算出折扣後實付金額與總共省下多少錢。',
+        guide: '輸入商品原價，再輸入台灣常見的折數（例如打 8 折請輸入 8，打 85 折請輸入 85），也能額外疊加折價券金額。'
       },
       {
-        id: "text-counter",
-        cat: "TEXT",
-        tag: "popular",
-        name: { en: "Word, Character & Case Studio", "zh-TW": "字數統計與大小寫轉換", "zh-CN": "字数统计与大小写转换" },
-        desc: { en: "Count words, CJK characters, lines, and transform text casing.", "zh-TW": "即時統計中英文字數、行數、閱讀時間，並支援大小寫與空白清理。", "zh-CN": "实时统计中英文字数、行数、阅读时间，并支持大小写与空格清理。" },
-        render(el) {
-          el.innerHTML = `
-            <textarea id="txtIn" class="textarea" placeholder="Type or paste text..."></textarea>
-            <div class="stat-grid">
-              <div class="stat-box"><div class="num" id="stChars">0</div><div class="lbl">Characters</div></div>
-              <div class="stat-box"><div class="num" id="stWords">0</div><div class="lbl">Words / CJK</div></div>
-              <div class="stat-box"><div class="num" id="stLines">0</div><div class="lbl">Lines</div></div>
-            </div>
-            <div class="row">
-              <button class="btn secondary" data-op="upper">UPPERCASE</button>
-              <button class="btn secondary" data-op="lower">lowercase</button>
-              <button class="btn secondary" data-op="trim">Trim Spaces</button>
-            </div>
-          `;
-          const ta = el.querySelector("#txtIn");
-          const update = () => {
-            const v = ta.value;
-            el.querySelector("#stChars").textContent = v.length;
-            const matches = v.match(/[\u4e00-\u9fa5]|[a-zA-Z0-9_]+/g);
-            el.querySelector("#stWords").textContent = matches ? matches.length : 0;
-            el.querySelector("#stLines").textContent = v ? v.split(/\r?\n/).length : 0;
-          };
-          ta.oninput = update;
-          el.querySelectorAll("[data-op]").forEach(b => b.onclick = () => {
-            const op = b.dataset.op;
-            if (op === "upper") ta.value = ta.value.toUpperCase();
-            if (op === "lower") ta.value = ta.value.toLowerCase();
-            if (op === "trim") ta.value = ta.value.replace(/[ \t]+/g, " ").replace(/^\s+|\s+$/gm, "");
-            update();
-          });
-        }
+        slug: 'bmi-calculator',
+        name: 'BMI 計算器',
+        category: 'CALCULATOR',
+        categoryName: 'CALCULATOR · 計算工具',
+        icon: '⚖️',
+        popular: true,
+        isNew: false,
+        shortDesc: '依據台灣衛福部成人標準，輸入身高與體重立即評估 BMI 指數與理想體重範圍。',
+        seoTitle: '線上 BMI 計算器（台灣衛福部標準、理想體重範圍查詢）| FORLORD',
+        seoDesc: '採用台灣衛生福利部國民健康署 BMI 標準，輸入身高（公分）與體重（公斤），免費計算身體質量指數與健康體重建議區間。',
+        guide: '請輸入身高（公分 cm）與體重（公斤 kg），系統將依據台灣衛福部標準（18.5 ≤ BMI < 24 為健康體位）提供判讀與理想體重區間。'
       },
       {
-        id: "calc-percent",
-        cat: "CALCULATOR",
-        tag: "popular",
-        name: { en: "Percentage & Margin Calculator", "zh-TW": "百分比與變化率計算機", "zh-CN": "百分比与变化率计算器" },
-        desc: { en: "Calculate percentage of a number, percentage change, and ratios.", "zh-TW": "快速計算數值百分比、增減幅度與佔比。", "zh-CN": "快速计算数值百分比、增减幅度与占比。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="row">
-              <div class="field"><label>Base Value (A)</label><input type="number" id="cA" class="input" value="200" /></div>
-              <div class="field"><label>Second Value / % (B)</label><input type="number" id="cB" class="input" value="15" /></div>
-            </div>
-            <div class="output-box" id="cOut"></div>
-          `;
-          const calc = () => {
-            const a = parseFloat(el.querySelector("#cA").value) || 0;
-            const b = parseFloat(el.querySelector("#cB").value) || 0;
-            const pOf = (a * b) / 100;
-            const isWhatP = b !== 0 ? (a / b) * 100 : 0;
-            const diff = a !== 0 ? ((b - a) / Math.abs(a)) * 100 : 0;
-            el.querySelector("#cOut").textContent =
-              `${b}% of ${a} = ${pOf.toFixed(4)}\n` +
-              `${a} is ${isWhatP.toFixed(2)}% of ${b}\n` +
-              `Change from ${a} to ${b} = ${diff >= 0 ? "+" : ""}${diff.toFixed(2)}%`;
-          };
-          el.querySelector("#cA").oninput = calc;
-          el.querySelector("#cB").oninput = calc;
-          calc();
-        }
+        slug: 'gpa-average-calculator',
+        name: '成績平均計算器',
+        category: 'STUDY',
+        categoryName: 'STUDY · 學習工具',
+        icon: '📊',
+        popular: true,
+        isNew: false,
+        shortDesc: '同時支援「一般算術平均」與「大學學分加權平均」，可自由增減科目列數。',
+        seoTitle: '線上成績平均計算器（支援學分加權平均、段考平均計算）| FORLORD',
+        seoDesc: '免費學生成績平均計算器，可輸入各科分數與學分數，自動計算算術平均分數、學分加權平均與總修習學分，支援一鍵複製。',
+        guide: '輸入各科分數與對應學分數（若計算國高中段考一般平均，學分欄位全部維持 1 即可），點擊「新增科目」可無限擴充。'
       },
       {
-        id: "dev-json",
-        cat: "DEVELOPER",
-        tag: "featured",
-        name: { en: "JSON Formatter & Validator", "zh-TW": "JSON 格式化與驗證器", "zh-CN": "JSON 格式化与验证器" },
-        desc: { en: "Beautify, minify, and validate JSON syntax with error detection.", "zh-TW": "美化縮排、壓縮 JSON 並即時檢查語法錯誤。", "zh-CN": "美化缩进、压缩 JSON 并实时检查语法错误。" },
-        render(el) {
-          el.innerHTML = `
-            <textarea id="jsonIn" class="textarea" placeholder='{"brand":"FORLORD","simple":true}'></textarea>
-            <div class="row">
-              <button class="btn" id="jsonFmt">Beautify (2 Spaces)</button>
-              <button class="btn secondary" id="jsonMin">Minify</button>
-            </div>
-            <div class="output-box" id="jsonStatus">Ready</div>
-          `;
-          const ta = el.querySelector("#jsonIn");
-          const st = el.querySelector("#jsonStatus");
-          el.querySelector("#jsonFmt").onclick = () => {
-            try { ta.value = JSON.stringify(JSON.parse(ta.value), null, 2); st.textContent = "Valid JSON ✓"; }
-            catch (e) { st.textContent = "Error: " + e.message; }
-          };
-          el.querySelector("#jsonMin").onclick = () => {
-            try { ta.value = JSON.stringify(JSON.parse(ta.value)); st.textContent = "Minified ✓"; }
-            catch (e) { st.textContent = "Error: " + e.message; }
-          };
-        }
+        slug: 'exam-countdown',
+        name: '考試倒數計算器',
+        category: 'STUDY',
+        categoryName: 'STUDY · 學習工具',
+        icon: '⏰',
+        popular: false,
+        isNew: true,
+        shortDesc: '輸入大考或證照考試日期，即時顯示剩餘天數、小時數與每週讀書衝刺配額。',
+        seoTitle: '線上考試倒數計算器（學測、分科測驗、國考倒數計時）| FORLORD',
+        seoDesc: '設定你的目標考試名稱與日期，即時倒數剩餘天數、小時與分鐘，並自動換算剩餘週末天數，幫助學生規劃衝刺進度。',
+        guide: '輸入考試名稱（如：116 學測、多益考試）並選擇考試日期，系統會即時計算距離考試還剩幾天與幾個週末。'
       },
       {
-        id: "dev-base64",
-        cat: "DEVELOPER",
-        name: { en: "Base64 & URL Encoder", "zh-TW": "Base64 與 URL 編解碼", "zh-CN": "Base64 与 URL 编解码" },
-        desc: { en: "UTF-8 safe Base64 and URI component encoding/decoding.", "zh-TW": "支援完整 UTF-8 中文的 Base64 與網址參數編碼解碼。", "zh-CN": "支持完整 UTF-8 中文的 Base64 与网址参数编码解码。" },
-        render(el) {
-          el.innerHTML = `
-            <textarea id="b64In" class="textarea" placeholder="Enter text or encoded string..."></textarea>
-            <div class="row">
-              <button class="btn" id="b64Enc">Base64 Encode</button>
-              <button class="btn secondary" id="b64Dec">Base64 Decode</button>
-              <button class="btn secondary" id="urlEnc">URL Encode</button>
-              <button class="btn secondary" id="urlDec">URL Decode</button>
-            </div>
-            <div class="output-box" id="b64Out"></div>
-          `;
-          const inp = el.querySelector("#b64In");
-          const out = el.querySelector("#b64Out");
-          el.querySelector("#b64Enc").onclick = () => { out.textContent = btoa(unescape(encodeURIComponent(inp.value))); };
-          el.querySelector("#b64Dec").onclick = () => { try { out.textContent = decodeURIComponent(escape(atob(inp.value.trim()))); } catch(e) { out.textContent = "Invalid Base64"; } };
-          el.querySelector("#urlEnc").onclick = () => { out.textContent = encodeURIComponent(inp.value); };
-          el.querySelector("#urlDec").onclick = () => { try { out.textContent = decodeURIComponent(inp.value); } catch(e) { out.textContent = "Invalid URI"; } };
-        }
+        slug: 'study-time-calculator',
+        name: '學習時間計算器',
+        category: 'STUDY',
+        categoryName: 'STUDY · 學習工具',
+        icon: '📚',
+        popular: false,
+        isNew: true,
+        shortDesc: '規劃每日讀書時數與休息番茄鐘比例，計算累積總學習時數與目標達成天數。',
+        seoTitle: '線上學習時間計算器（讀書計畫總時數與番茄鐘分配）| FORLORD',
+        seoDesc: '免費學習時間規劃工具，輸入每日預計讀書時間、每週讀書天數與總目標時數，自動計算預計完成日期與專注休息比例。',
+        guide: '設定你希望累積的總學習時數（例如準備證照需要 120 小時）與每天能投入的時間，幫你算出需要幾天完成。'
       },
       {
-        id: "ai-prompt",
-        cat: "AI TOOLS",
-        tag: "featured",
-        name: { en: "Structured AI Prompt Builder", "zh-TW": "結構化 AI 提示詞產生器", "zh-CN": "结构化 AI 提示词生成器" },
-        desc: { en: "Assemble clear Role-Context-Task-Format prompts for any LLM.", "zh-TW": "免 API，透過標準化角色、背景、任務與格式框架生成高品質 Prompt。", "zh-CN": "免 API，通过标准化角色、背景、任务与格式框架生成高质量 Prompt。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="row">
-              <div class="field"><label>Role</label><input id="aiRole" class="input" placeholder="e.g. Senior Systems Architect" /></div>
-              <div class="field"><label>Output Format</label><input id="aiFmt" class="input" placeholder="e.g. Markdown table + bullet summary" /></div>
-            </div>
-            <div class="field"><label>Task & Context</label><textarea id="aiTask" class="textarea" placeholder="Describe what you want the AI to accomplish..."></textarea></div>
-            <button class="btn" id="aiGen">Build & Copy Prompt</button>
-            <div class="output-box" id="aiOut"></div>
-          `;
-          el.querySelector("#aiGen").onclick = () => {
-            const r = el.querySelector("#aiRole").value.trim() || "Expert Assistant";
-            const f = el.querySelector("#aiFmt").value.trim() || "Clear, structured response";
-            const t = el.querySelector("#aiTask").value.trim() || "[Insert task]";
-            const prompt = `### ROLE\nAct as a ${r}.\n\n### TASK\n${t}\n\n### OUTPUT FORMAT\n${f}\n\n### CONSTRAINTS\n- Be concise, accurate, and actionable.\n- Avoid filler text.`;
-            el.querySelector("#aiOut").textContent = prompt;
-            navigator.clipboard?.writeText(prompt);
-          };
-        }
+        slug: 'gross-margin-calculator',
+        name: '毛利率計算器',
+        category: 'BUSINESS',
+        categoryName: 'BUSINESS · 商業工具',
+        icon: '📈',
+        popular: true,
+        isNew: false,
+        shortDesc: '電商賣家與創業者必備！輸入商品售價與進貨成本，秒算毛利金額、毛利率與成本加成率。',
+        seoTitle: '線上毛利率計算器（電商定價、毛利與加成率試算）| FORLORD',
+        seoDesc: '免費商業毛利率計算器，輸入商品銷售價格與進貨成本，立即算出單件毛利、毛利率（Gross Margin）與成本加成率（Markup）。',
+        guide: '輸入商品最終售價與進貨（或製造成本），系統會清楚區分「毛利率（毛利÷售價）」與「加成率（毛利÷成本）」，避免定價虧損。'
       },
       {
-        id: "study-pomodoro",
-        cat: "STUDY",
-        tag: "popular",
-        name: { en: "Focus Pomodoro Timer", "zh-TW": "專注番茄鐘計時器", "zh-CN": "专注番茄钟计时器" },
-        desc: { en: "Distraction-free 25/5 focus timer with live tab title countdown.", "zh-TW": "極簡 25 分鐘專注 / 5 分鐘休息計時器，支援分頁標題同步倒數。", "zh-CN": "极简 25 分钟专注 / 5 分钟休息计时器，支持标签页标题同步倒数。" },
-        render(el) {
-          let secs = 25 * 60, timer = null;
-          el.innerHTML = `
-            <div class="stat-box" style="text-align:center;padding:28px;">
-              <div class="num" id="pomoDisp" style="font-size:42px;">25:00</div>
-              <div class="lbl" id="pomoMode">FOCUS SESSION</div>
-            </div>
-            <div class="row">
-              <button class="btn" id="pomoStart">Start</button>
-              <button class="btn secondary" id="pomoPause">Pause</button>
-              <button class="btn secondary" id="pomo25">25m Focus</button>
-              <button class="btn secondary" id="pomo5">5m Break</button>
-            </div>
-          `;
-          const fmt = () => {
-            const m = String(Math.floor(secs / 60)).padStart(2, "0");
-            const s = String(secs % 60).padStart(2, "0");
-            el.querySelector("#pomoDisp").textContent = `${m}:${s}`;
-            document.title = `${m}:${s} — FORLORD`;
-          };
-          el.querySelector("#pomoStart").onclick = () => {
-            if (timer) return;
-            timer = setInterval(() => { if (secs > 0) { secs--; fmt(); } else { clearInterval(timer); timer = null; } }, 1000);
-          };
-          el.querySelector("#pomoPause").onclick = () => { clearInterval(timer); timer = null; };
-          el.querySelector("#pomo25").onclick = () => { clearInterval(timer); timer = null; secs = 25 * 60; el.querySelector("#pomoMode").textContent = "FOCUS SESSION"; fmt(); };
-          el.querySelector("#pomo5").onclick = () => { clearInterval(timer); timer = null; secs = 5 * 60; el.querySelector("#pomoMode").textContent = "SHORT BREAK"; fmt(); };
-        }
+        slug: 'net-profit-calculator',
+        name: '淨利計算器',
+        category: 'BUSINESS',
+        categoryName: 'BUSINESS · 商業工具',
+        icon: '💰',
+        popular: false,
+        isNew: false,
+        shortDesc: '完整計入進貨成本、平台抽成手續費、運費與廣告費，算出真正放進口袋的淨利潤。',
+        seoTitle: '線上淨利計算器（扣除平台手續費、運費與廣告費實賺試算）| FORLORD',
+        seoDesc: '專為網拍賣家與小型創業者設計的淨利計算器，輸入總營收、商品成本、平台抽成比例與營運管銷費用，精準算出稅前淨利與淨利率。',
+        guide: '除了商品成本外，別忘了填入蝦皮/電商平台成交手續費百分比、包材運費與廣告費，才能算出真實淨利率。'
       },
       {
-        id: "biz-breakeven",
-        cat: "BUSINESS",
-        name: { en: "Break-Even & Profit Margin", "zh-TW": "損益兩平與毛利率計算", "zh-CN": "盈亏平衡与毛利率计算" },
-        desc: { en: "Compute unit contribution margin, gross margin %, and break-even units.", "zh-TW": "輸入固定成本、單位售價與變動成本，即時算出損益兩平銷售量與毛利率。", "zh-CN": "输入固定成本、单位售价与变动成本，实时算出盈亏平衡销量与毛利率。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="row">
-              <div class="field"><label>Fixed Costs</label><input type="number" id="bFix" class="input" value="10000" /></div>
-              <div class="field"><label>Unit Price</label><input type="number" id="bPrice" class="input" value="50" /></div>
-              <div class="field"><label>Unit Variable Cost</label><input type="number" id="bVar" class="input" value="20" /></div>
-            </div>
-            <div class="output-box" id="bOut"></div>
-          `;
-          const run = () => {
-            const fix = parseFloat(el.querySelector("#bFix").value) || 0;
-            const price = parseFloat(el.querySelector("#bPrice").value) || 0;
-            const vc = parseFloat(el.querySelector("#bVar").value) || 0;
-            const cm = price - vc;
-            const margin = price > 0 ? (cm / price) * 100 : 0;
-            const units = cm > 0 ? Math.ceil(fix / cm) : Infinity;
-            el.querySelector("#bOut").textContent =
-              `Contribution Margin / Unit: ${cm.toFixed(2)}\n` +
-              `Gross Margin: ${margin.toFixed(2)}%\n` +
-              `Break-Even Units: ${isFinite(units) ? units + " units (Revenue: " + (units * price).toFixed(2) + ")" : "N/A (Price must exceed cost)"}`;
-          };
-          el.querySelectorAll("input").forEach(i => i.oninput = run);
-          run();
-        }
+        slug: 'revenue-calculator',
+        name: '營業額計算器',
+        category: 'BUSINESS',
+        categoryName: 'BUSINESS · 商業工具',
+        icon: '🏪',
+        popular: false,
+        isNew: true,
+        shortDesc: '透過「客單價 × 每日成交單數 × 營業天數」推估月營收與年營收，反推業績目標。',
+        seoTitle: '線上營業額計算器（客單價、日營收與月業績目標推算）| FORLORD',
+        seoDesc: '免費創業營業額試算工具，輸入平均客單價、每日成交筆數與每月營業天數，快速預估月營業額與年營業額規模。',
+        guide: '輸入預估的平均客單價（AOV）、每天成交訂單數以及每月營業天數，即可快速模擬不同營運規模的月營收與年營收。'
       },
       {
-        id: "media-inspector",
-        cat: "MEDIA",
-        name: { en: "Local Audio / Video Inspector", "zh-TW": "本機影音檔案資訊檢測", "zh-CN": "本地音视频文件信息检测" },
-        desc: { en: "Inspect duration, resolution, MIME type, and preview local media files.", "zh-TW": "免上傳，直接在瀏覽器讀取影片解析度、長度、檔案大小並預覽。", "zh-CN": "免上传，直接在浏览器读取视频分辨率、时长、文件大小并预览。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="field"><label>Select Audio or Video File</label><input type="file" id="medFile" accept="video/*,audio/*" class="input" /></div>
-            <div class="output-box" id="medInfo">No file selected.</div>
-            <video id="medVid" controls style="width:100%;max-height:280px;display:none;background:#000;border-radius:6px;"></video>
-          `;
-          el.querySelector("#medFile").onchange = e => {
-            const f = e.target.files[0];
-            if (!f) return;
-            const url = URL.createObjectURL(f);
-            const vid = el.querySelector("#medVid");
-            vid.style.display = "block";
-            vid.src = url;
-            vid.onloadedmetadata = () => {
-              el.querySelector("#medInfo").textContent =
-                `File: ${f.name}\nType: ${f.type || "Unknown"}\nSize: ${(f.size / (1024*1024)).toFixed(2)} MB\nDuration: ${vid.duration.toFixed(2)}s\nResolution: ${vid.videoWidth || 0} × ${vid.videoHeight || 0}`;
-            };
-          };
-        }
+        slug: 'date-difference-calculator',
+        name: '日期差距計算器',
+        category: 'TIME',
+        categoryName: 'TIME · 時間工具',
+        icon: '📅',
+        popular: true,
+        isNew: false,
+        shortDesc: '精準計算兩個日期之間相隔幾天、幾週、幾個月，並自動統計包含幾個工作日與週末。',
+        seoTitle: '線上日期差距計算器（兩個日期相隔天數、工作日計算）| FORLORD',
+        seoDesc: '免費線上日期天數計算器，選擇開始日期與結束日期，立即算出總相隔天數、週數、工作日天數（排除六日）與週末天數。',
+        guide: '選擇「開始日期」與「結束日期」，可自由勾選是否包含結束當天，系統會同步列出總天數與週一至週五的工作日天數。'
       },
       {
-        id: "net-diag",
-        cat: "NETWORK",
-        name: { en: "Browser & Connection Diagnostics", "zh-TW": "瀏覽器與網路連線檢測", "zh-CN": "浏览器与网络连接检测" },
-        desc: { en: "Check online status, connection downlink estimate, screen & User-Agent.", "zh-TW": "檢視目前連線狀態、頻寬估算、語系、時區與 User-Agent 資訊。", "zh-CN": "查看当前连接状态、带宽估算、语言、时区与 User-Agent 信息。" },
-        render(el) {
-          const conn = navigator.connection || {};
-          el.innerHTML = `
-            <div class="output-box">${[
-              `Online Status: ${navigator.onLine ? "ONLINE" : "OFFLINE"}`,
-              `Effective Type: ${conn.effectiveType || "N/A"}`,
-              `Downlink Est.: ${conn.downlink ? conn.downlink + " Mbps" : "N/A"}`,
-              `Language: ${navigator.language}`,
-              `Timezone: ${Intl.DateTimeFormat().resolvedOptions().timeZone}`,
-              `Screen: ${window.screen.width}×${window.screen.height} (${window.devicePixelRatio}x DPR)`,
-              `User-Agent: ${navigator.userAgent}`
-            ].join("\n")}</div>
-          `;
-        }
+        slug: 'age-calculator',
+        name: '年齡計算器',
+        category: 'TIME',
+        categoryName: 'TIME · 時間工具',
+        icon: '🎂',
+        popular: false,
+        isNew: false,
+        shortDesc: '輸入西元出生年月日，精準算出實歲（幾歲幾個月幾天）、虛歲、生肖與下次生日倒數。',
+        seoTitle: '線上年齡計算器（實歲、虛歲換算、生肖與出生天數查詢）| FORLORD',
+        seoDesc: '免費繁體中文年齡計算器，輸入出生年月日，立即計算精確足歲（年/月/日）、台灣傳統虛歲、十二生肖以及距離下次生日還有幾天。',
+        guide: '選擇你的西元出生年月日，系統會自動比對今天日期，精確計算足歲、虛歲、已出生總天數與下次生日倒數。'
       },
       {
-        id: "time-unix",
-        cat: "TIME",
-        name: { en: "Unix Timestamp & World Clock", "zh-TW": "Unix 時間戳與世界時鐘", "zh-CN": "Unix 时间戳与世界时钟" },
-        desc: { en: "Convert Epoch timestamps to ISO/Local dates and view live UTC/Asia time.", "zh-TW": "即時顯示當前 Unix 時間戳、UTC/台北/紐約時間，並支援時間戳雙向轉換。", "zh-CN": "实时显示当前 Unix 时间戳、UTC/北京/纽约时间，并支持时间戳双向转换。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="output-box" id="timeLive"></div>
-            <div class="row">
-              <input type="number" id="tsIn" class="input" placeholder="Unix timestamp (seconds or ms)" />
-              <button class="btn" id="tsConv">Convert Timestamp</button>
-            </div>
-            <div class="output-box" id="tsOut">Enter a timestamp above.</div>
-          `;
-          const tick = () => {
-            const now = new Date();
-            el.querySelector("#timeLive").textContent =
-              `Current Unix (s): ${Math.floor(now.getTime() / 1000)}\n` +
-              `UTC: ${now.toISOString()}\n` +
-              `Taipei (UTC+8): ${now.toLocaleString("en-CA", { timeZone: "Asia/Taipei", hour12: false })}\n` +
-              `New York: ${now.toLocaleString("en-CA", { timeZone: "America/New_York", hour12: false })}`;
-          };
-          tick();
-          const iv = setInterval(() => { if (!document.body.contains(el)) return clearInterval(iv); tick(); }, 1000);
-          el.querySelector("#tsConv").onclick = () => {
-            let v = Number(el.querySelector("#tsIn").value);
-            if (!v) return;
-            if (v < 1e12) v *= 1000;
-            const d = new Date(v);
-            el.querySelector("#tsOut").textContent = isNaN(d) ? "Invalid timestamp" : `ISO: ${d.toISOString()}\nLocal: ${d.toString()}`;
-          };
-        }
+        slug: 'time-unit-converter',
+        name: '時間單位轉換器',
+        category: 'TIME',
+        categoryName: 'TIME · 時間工具',
+        icon: '⏱️',
+        popular: false,
+        isNew: false,
+        shortDesc: '毫秒、秒、分鐘、小時、天、週、月、年一鍵雙向換算，剪片與專案排程超方便。',
+        seoTitle: '線上時間單位轉換器（秒、分鐘、小時、天數即時換算）| FORLORD',
+        seoDesc: '免費線上時間換算工具，輸入任意數值與單位（毫秒、秒、分鐘、小時、天、週、年），即時轉換為所有常見時間單位。',
+        guide: '輸入數字並選擇原始時間單位（例如將 450 分鐘換算成小時，或將 100,000 秒換算成天數），下方會立即列出所有單位換算結果。'
       },
       {
-        id: "design-color",
-        cat: "DESIGN",
-        name: { en: "HEX / RGB & Contrast Checker", "zh-TW": "HEX / RGB 色碼與對比度檢查", "zh-CN": "HEX / RGB 色值与对比度检查" },
-        desc: { en: "Convert colors and verify WCAG AA/AAA text readability contrast.", "zh-TW": "即時轉換 HEX 與 RGB 色碼，並計算前景與背景色的 WCAG 無障礙對比度。", "zh-CN": "实时转换 HEX 与 RGB 色值，并计算前景色与背景色的 WCAG 无障碍对比度。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="row">
-              <div class="field"><label>Foreground</label><input type="color" id="colFg" class="input" value="#111111" style="height:42px;" /></div>
-              <div class="field"><label>Background</label><input type="color" id="colBg" class="input" value="#ffffff" style="height:42px;" /></div>
-            </div>
-            <div id="colPreview" style="padding:20px;border:1px solid var(--border);border-radius:6px;font-weight:700;text-align:center;">
-              FORLORD — EVERYTHING. MADE SIMPLE.
-            </div>
-            <div class="output-box" id="colOut"></div>
-          `;
-          const lum = hex => {
-            const rgb = [1,3,5].map(i => parseInt(hex.slice(i, i+2), 16) / 255)
-              .map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
-            return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
-          };
-          const update = () => {
-            const fg = el.querySelector("#colFg").value;
-            const bg = el.querySelector("#colBg").value;
-            const prev = el.querySelector("#colPreview");
-            prev.style.color = fg; prev.style.background = bg;
-            const l1 = lum(fg), l2 = lum(bg);
-            const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
-            el.querySelector("#colOut").textContent =
-              `FG: ${fg.toUpperCase()} | BG: ${bg.toUpperCase()}\nContrast Ratio: ${ratio.toFixed(2)}:1 (${ratio >= 7 ? "WCAG AAA PASS" : ratio >= 4.5 ? "WCAG AA PASS" : "LOW CONTRAST"})`;
-          };
-          el.querySelector("#colFg").oninput = update;
-          el.querySelector("#colBg").oninput = update;
-          update();
-        }
+        slug: 'word-counter',
+        name: '字數統計器',
+        category: 'TEXT',
+        categoryName: 'TEXT · 文字工具',
+        icon: '📝',
+        popular: true,
+        isNew: false,
+        shortDesc: '即時統計中文字數、英文單字數、含空白總字元、不含空白字數、段落數與閱讀時間。',
+        seoTitle: '線上字數統計器（中文字數、英文單字、不含空白字元計算）| FORLORD',
+        seoDesc: '寫報告、寫貼文、寫履歷必備！免費繁體中文線上字數統計器，即時區分中文字數、英文單字數、標點符號、行數與預估閱讀時間。',
+        guide: '將文章貼入下方文字框，系統會即時在瀏覽器本機統計中文字數、英文單字數、含空白/不含空白字元數，絕不會上傳你的文章內容。'
       },
       {
-        id: "sec-pass",
-        cat: "SECURITY",
-        tag: "popular",
-        name: { en: "Cryptographic Password & Hash", "zh-TW": "高強度密碼與 SHA-256 雜湊", "zh-CN": "高强度密码与 SHA-256 哈希" },
-        desc: { en: "Generate Web Crypto CSPRNG passwords and compute SHA-256 digests.", "zh-TW": "使用瀏覽器加密級亂數生成安全密碼，並支援文字 SHA-256 雜湊計算。", "zh-CN": "使用浏览器加密级随机数生成安全密码，并支持文本 SHA-256 哈希计算。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="row">
-              <div class="field"><label>Length</label><input type="number" id="pwLen" class="input" value="20" min="8" max="64" /></div>
-              <button class="btn" id="pwGen" style="margin-top:20px;">Generate Password</button>
-            </div>
-            <div class="output-box" id="pwOut"></div>
-            <div class="field"><label>SHA-256 Hash Input</label><input type="text" id="hashIn" class="input" placeholder="Type text to hash..." /></div>
-            <div class="output-box" id="hashOut">SHA-256 output...</div>
-          `;
-          const gen = () => {
-            const len = Math.min(64, Math.max(8, parseInt(el.querySelector("#pwLen").value, 10) || 20));
-            const chars = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=";
-            const arr = new Uint32Array(len);
-            crypto.getRandomValues(arr);
-            el.querySelector("#pwOut").textContent = Array.from(arr, x => chars[x % chars.length]).join("");
-          };
-          el.querySelector("#pwGen").onclick = gen;
-          el.querySelector("#hashIn").oninput = async e => {
-            const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(e.target.value));
-            el.querySelector("#hashOut").textContent = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-          };
-          gen();
-        }
+        slug: 'case-converter',
+        name: '英文字母大小寫轉換器',
+        category: 'TEXT',
+        categoryName: 'TEXT · 文字工具',
+        icon: 'Aa',
+        popular: false,
+        isNew: false,
+        shortDesc: '支援全大寫（UPPERCASE）、全小寫（lowercase）、首字大寫（Title Case）與句首大寫。',
+        seoTitle: '線上英文字母大小寫轉換器（全大寫、全小寫、標題首字大寫）| FORLORD',
+        seoDesc: '免費英文大小寫轉換工具，一鍵將英文段落轉換為全部大寫、全部小寫、每個單字首字母大寫（Title Case）或句子開頭大寫，並支援一鍵複製。',
+        guide: '貼上英文內容後，點擊下方任一轉換模式按鈕即可瞬間完成格式轉換，適合整理英文報告標題、程式變數或社群貼文。'
       },
       {
-        id: "data-csvjson",
-        cat: "DATA",
-        name: { en: "CSV ↔ JSON Converter", "zh-TW": "CSV 與 JSON 雙向轉換", "zh-CN": "CSV 与 JSON 双向转换" },
-        desc: { en: "Convert tabular CSV data into structured JSON arrays and back.", "zh-TW": "在瀏覽器本機快速將 CSV 表格資料轉為 JSON 陣列，或將 JSON 匯出為 CSV。", "zh-CN": "在浏览器本地快速将 CSV 表格数据转为 JSON 数组，或将 JSON 导出为 CSV。" },
-        render(el) {
-          el.innerHTML = `
-            <textarea id="csvIn" class="textarea" placeholder="name,role,score&#10;Alice,Lead,98&#10;Bob,Dev,94"></textarea>
-            <div class="row">
-              <button class="btn" id="toJson">CSV → JSON</button>
-              <button class="btn secondary" id="toCsv">JSON → CSV</button>
-            </div>
-            <div class="output-box" id="csvOut"></div>
-          `;
-          el.querySelector("#toJson").onclick = () => {
-            const lines = el.querySelector("#csvIn").value.trim().split(/\r?\n/);
-            if (lines.length < 2) return;
-            const headers = lines[0].split(",").map(h => h.trim());
-            const rows = lines.slice(1).map(l => {
-              const cols = l.split(",");
-              return Object.fromEntries(headers.map((h, i) => [h, (cols[i] || "").trim()]));
-            });
-            el.querySelector("#csvOut").textContent = JSON.stringify(rows, null, 2);
-          };
-          el.querySelector("#toCsv").onclick = () => {
-            try {
-              const arr = JSON.parse(el.querySelector("#csvIn").value);
-              if (!Array.isArray(arr) || !arr.length) return;
-              const keys = Object.keys(arr[0]);
-              const csv = [keys.join(","), ...arr.map(r => keys.map(k => JSON.stringify(r[k] ?? "")).join(","))].join("\n");
-              el.querySelector("#csvOut").textContent = csv;
-            } catch (e) { el.querySelector("#csvOut").textContent = "Invalid JSON array"; }
-          };
-        }
+        slug: 'text-cleaner',
+        name: '空白與多餘換行清理器',
+        category: 'TEXT',
+        categoryName: 'TEXT · 文字工具',
+        icon: '🧹',
+        popular: false,
+        isNew: true,
+        shortDesc: '從 PDF 或網頁複製文字總是亂斷行？一鍵清除多餘空行、重複空白與前後縮排。',
+        seoTitle: '線上文字排版清理器（刪除多餘換行、清除多餘空白工具）| FORLORD',
+        seoDesc: '解決從 PDF、論文或網頁複製文字時產生大量斷行與多餘空白的困擾！提供一鍵合併斷行、移除空行、清理多餘空格等實用功能。',
+        guide: '將從 PDF 或網頁複製來的雜亂文字貼入框內，選擇「清除多餘空行」或「合併所有換行為單一段落」，一鍵還原乾淨排版。'
+      }
+  ,
+      {
+        slug: 'image-compressor-converter',
+        name: '圖片壓縮與格式轉換器',
+        category: 'IMAGE',
+        categoryName: 'IMAGE · 圖片工具',
+        icon: '🖼️',
+        popular: true,
+        isNew: true,
+        shortDesc: '純瀏覽器本機壓縮圖片、調整最大寬度並轉換 WebP / JPEG / PNG 格式。',
+        seoTitle: '線上圖片壓縮與格式轉換器（WebP / JPEG / PNG）| FORLORD',
+        seoDesc: '免費純前端圖片壓縮與格式轉換工具，免上傳伺服器，支援自訂畫質、寬度縮放與 WebP/JPEG/PNG 轉換。',
+        guide: '選擇本機圖片後設定輸出格式、畫質（0.1～1.0）與最大寬度，點擊「壓縮並下載」即可在本機完成處理。'
       },
       {
-        id: "daily-unit",
-        cat: "DAILY",
-        name: { en: "Universal Unit Converter", "zh-TW": "日常單位換算器", "zh-CN": "日常单位换算器" },
-        desc: { en: "Convert length, weight, and temperature units instantaneously.", "zh-TW": "支援長度（公里/英里/公分/英吋）、重量（公斤/磅）與溫度（攝氏/華氏）換算。", "zh-CN": "支持长度（公里/英里/厘米/英寸）、重量（公斤/磅）与温度（摄氏/华氏）换算。" },
-        render(el) {
-          el.innerHTML = `
-            <div class="row">
-              <div class="field"><label>Value</label><input type="number" id="uVal" class="input" value="100" /></div>
-              <div class="field"><label>Type</label>
-                <select id="uType" class="select">
-                  <option value="len">Length (km ↔ mi / cm ↔ in)</option>
-                  <option value="wt">Weight (kg ↔ lb)</option>
-                  <option value="tmp">Temperature (°C ↔ °F)</option>
-                </select>
-              </div>
-            </div>
-            <div class="output-box" id="uOut"></div>
-          `;
-          const calc = () => {
-            const v = parseFloat(el.querySelector("#uVal").value) || 0;
-            const t = el.querySelector("#uType").value;
-            let res = "";
-            if (t === "len") res = `${v} km = ${(v * 0.621371).toFixed(4)} mi\n${v} mi = ${(v * 1.60934).toFixed(4)} km\n${v} cm = ${(v / 2.54).toFixed(4)} in\n${v} in = ${(v * 2.54).toFixed(4)} cm`;
-            if (t === "wt") res = `${v} kg = ${(v * 2.20462).toFixed(4)} lb\n${v} lb = ${(v / 2.20462).toFixed(4)} kg`;
-            if (t === "tmp") res = `${v} °C = ${((v * 9/5) + 32).toFixed(2)} °F\n${v} °F = ${(((v - 32) * 5)/9).toFixed(2)} °C`;
-            el.querySelector("#uOut").textContent = res;
-          };
-          el.querySelector("#uVal").oninput = calc;
-          el.querySelector("#uType").onchange = calc;
-          calc();
-        }
+        slug: 'clean-document-to-pdf',
+        name: '純淨文件轉 PDF 工具',
+        category: 'PDF',
+        categoryName: 'PDF · 文件工具',
+        icon: '📄',
+        popular: false,
+        isNew: true,
+        shortDesc: '輸入標題與正文內容，自動套用乾淨排版並透過瀏覽器匯出 PDF。',
+        seoTitle: '線上純淨文件轉 PDF 工具 | FORLORD',
+        seoDesc: '免費線上文字排版與 PDF 匯出工具，免註冊免上傳，快速產生乾淨易讀的 PDF 文件。',
+        guide: '填寫文件標題與內容後點擊「產生並列印 / 儲存為 PDF」，即可在瀏覽器對話框選擇另存為 PDF。'
+      },
+      {
+        slug: 'json-formatter-validator',
+        name: 'JSON 格式化與驗證器',
+        category: 'DEVELOPER',
+        categoryName: 'DEVELOPER · 開發者工具',
+        icon: '{ }',
+        popular: true,
+        isNew: true,
+        shortDesc: '一鍵美化縮排、壓縮 JSON 字串並即時檢查語法錯誤位置。',
+        seoTitle: '線上 JSON 格式化與語法驗證器 | FORLORD',
+        seoDesc: '免費開發者 JSON 格式化與驗證工具，支援 2 空格美化、單行壓縮與即時錯誤提示，純本機執行。',
+        guide: '貼上 JSON 資料後點擊「美化排版」或「壓縮」，下方狀態列會顯示是否為合法 JSON。'
+      },
+      {
+        slug: 'uuid-base64-codec',
+        name: 'UUID 產生器與 Base64/URL 編解碼',
+        category: 'DEVELOPER',
+        categoryName: 'DEVELOPER · 開發者工具',
+        icon: '🔑',
+        popular: false,
+        isNew: true,
+        shortDesc: '生成標準 UUID v4 識別碼，並支援 UTF-8 中文安全的 Base64 與 URL 編解碼。',
+        seoTitle: '線上 UUID 產生器與 Base64 / URL 編解碼工具 | FORLORD',
+        seoDesc: '免費開發者工具，一鍵產生 UUID v4 並進行 Base64 編碼解碼、URL 編碼解碼，支援完整中文。',
+        guide: '點擊「產生 UUID v4」可取得隨機識別碼；在文字框輸入內容後可進行 Base64 或 URL 編解碼。'
+      },
+      {
+        slug: 'ai-prompt-builder',
+        name: '結構化 AI 提示詞產生器',
+        category: 'AI TOOLS',
+        categoryName: 'AI TOOLS · 人工智慧工具',
+        icon: '🤖',
+        popular: false,
+        isNew: true,
+        shortDesc: '整合角色設定、任務目標、輸出格式與限制條件，快速組裝高品質 Prompt。',
+        seoTitle: '線上結構化 AI 提示詞產生器 | FORLORD',
+        seoDesc: '免費 AI 提示詞框架產生器，免 API 金鑰，一鍵組裝 Role / Task / Format 結構化 Prompt 並複製。',
+        guide: '填入期望的 AI 角色、輸出格式與任務需求後點擊「組裝並複製」，即可貼至任何 AI 對話工具使用。'
+      },
+      {
+        slug: 'focus-pomodoro-timer',
+        name: '專注番茄鐘計時器',
+        category: 'STUDY',
+        categoryName: 'STUDY · 學習工具',
+        icon: '🍅',
+        popular: true,
+        isNew: true,
+        shortDesc: '提供 25 分鐘專注與 5 分鐘休息計時，並同步顯示於瀏覽器分頁標題。',
+        seoTitle: '線上專注番茄鐘計時器（25/5 分鐘）| FORLORD',
+        seoDesc: '免費線上番茄鐘計時器，支援開始、暫停、重設與 25 分鐘專注 / 5 分鐘休息切換。',
+        guide: '點擊「開始」啟動倒數計時，分頁標題也會同步顯示剩餘時間；可隨時切換 25 分鐘專注或 5 分鐘休息。'
+      },
+      {
+        slug: 'local-media-inspector',
+        name: '本機影音檔案資訊檢測器',
+        category: 'MEDIA',
+        categoryName: 'MEDIA · 影音工具',
+        icon: '🎬',
+        popular: false,
+        isNew: true,
+        shortDesc: '免上傳，直接在瀏覽器讀取影片或音訊檔案的長度、解析度、大小與預覽畫面。',
+        seoTitle: '線上本機影音檔案資訊檢測器 | FORLORD',
+        seoDesc: '免費本機影音檢測工具，不需上傳檔案即可檢視影片解析度、播放長度、檔案大小與即時預覽。',
+        guide: '選擇本機的影片或音訊檔案後，系統會自動讀取媒體中繼資料並提供預覽播放器。'
+      },
+      {
+        slug: 'browser-network-diagnostics',
+        name: '瀏覽器與網路環境診斷',
+        category: 'NETWORK',
+        categoryName: 'NETWORK · 網路工具',
+        icon: '🌐',
+        popular: false,
+        isNew: true,
+        shortDesc: '快速檢視連線狀態、網路頻寬估算、語系、時區、螢幕解析度與 User-Agent。',
+        seoTitle: '線上瀏覽器與網路環境診斷工具 | FORLORD',
+        seoDesc: '免費瀏覽器與連線資訊檢測工具，即時顯示連線狀態、時區、螢幕尺寸與裝置環境資訊。',
+        guide: '開啟工具即可檢視目前瀏覽器與網路連線的各項環境參數，方便除錯與回報問題。'
+      },
+      {
+        slug: 'color-contrast-checker',
+        name: '色碼轉換與 WCAG 對比度檢查',
+        category: 'DESIGN',
+        categoryName: 'DESIGN · 設計工具',
+        icon: '🎨',
+        popular: false,
+        isNew: true,
+        shortDesc: '即時預覽前景與背景色搭配，並計算 WCAG AA / AAA 文字可讀性對比度。',
+        seoTitle: '線上色碼與 WCAG 無障礙對比度檢查器 | FORLORD',
+        seoDesc: '免費設計配色對比度檢查工具，即時計算前景色與背景色的 WCAG 對比度，確保文字清晰易讀。',
+        guide: '選擇前景文字顏色與背景顏色，系統會即時預覽效果並顯示 WCAG AA / AAA 對比度判定。'
+      },
+      {
+        slug: 'password-sha256-generator',
+        name: '高強度密碼與 SHA-256 雜湊',
+        category: 'SECURITY',
+        categoryName: 'SECURITY · 安全工具',
+        icon: '🔐',
+        popular: false,
+        isNew: true,
+        shortDesc: '採用瀏覽器加密級亂數產生安全密碼，並支援本機 SHA-256 雜湊計算。',
+        seoTitle: '線上高強度密碼產生器與 SHA-256 雜湊工具 | FORLORD',
+        seoDesc: '免費安全工具，使用 Web Crypto 加密級亂數生成強密碼，並在本機計算 SHA-256 雜湊值。',
+        guide: '設定密碼長度（8～64 字元）即可生成隨機強密碼；在下方輸入文字可即時產生 SHA-256 雜湊。'
+      },
+      {
+        slug: 'csv-json-converter',
+        name: 'CSV 與 JSON 雙向轉換器',
+        category: 'DATA',
+        categoryName: 'DATA · 資料處理',
+        icon: '📊',
+        popular: false,
+        isNew: true,
+        shortDesc: '在瀏覽器本機快速將 CSV 表格資料轉為 JSON 陣列，或將 JSON 陣列轉為 CSV。',
+        seoTitle: '線上 CSV 與 JSON 雙向轉換器 | FORLORD',
+        seoDesc: '免費資料格式轉換工具，支援 CSV 轉 JSON 與 JSON 轉 CSV，免上傳資料，本機即時轉換。',
+        guide: '貼上 CSV 或 JSON 陣列資料後，點擊「CSV → JSON」或「JSON → CSV」即可取得轉換結果。'
+      },
+      {
+        slug: 'random-number-picker',
+        name: '隨機數字與抽籤產生器',
+        category: 'DAILY',
+        categoryName: 'DAILY · 日常工具',
+        icon: '🎲',
+        popular: false,
+        isNew: true,
+        shortDesc: '設定最小值與最大值，使用加密級亂數產生不重複或可重複的隨機數字。',
+        seoTitle: '線上隨機數字與抽籤產生器 | FORLORD',
+        seoDesc: '免費隨機數字產生器，自訂數值範圍與抽出數量，適合抽獎、分組與日常決策。',
+        guide: '輸入最小值、最大值與抽出個數後點擊「立即產生」，即可取得隨機數字結果。'
       }
     ];
 
+    // ==========================================
+    // 2. 本地日期與安全跳脫輔助函式
+    // ==========================================
+    function formatLocalDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function escapeHtmlAttr(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // ==========================================
+    // 3. 狀態管理（深淺色模式、收藏、最近使用）
+    // ==========================================
+    const STORAGE_FAV_KEY = 'forlord_favorites_v1';
+    const STORAGE_RECENT_KEY = 'forlord_recent_v1';
+    const STORAGE_THEME_KEY = 'forlord_theme_v1';
+
+    function safeLoadArray(key) {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(key) || '[]');
+        return Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
     let state = {
-      lang: localStorage.getItem("forlord_lang") || "en",
-      cat: "ALL",
-      query: "",
-      recent: JSON.parse(localStorage.getItem("forlord_recent") || "[]")
+      searchQuery: '',
+      selectedCategory: 'all',
+      favorites: safeLoadArray(STORAGE_FAV_KEY),
+      recent: safeLoadArray(STORAGE_RECENT_KEY),
+      theme: localStorage.getItem(STORAGE_THEME_KEY) === 'light' ? 'light' : 'dark'
     };
 
-    const $ = id => document.getElementById(id);
-
-    function t(key) {
-      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    function applyTheme(theme) {
+      state.theme = theme === 'light' ? 'light' : 'dark';
+      try { localStorage.setItem(STORAGE_THEME_KEY, state.theme); } catch (e) {}
+      const html = document.documentElement;
+      const sun = document.getElementById('theme-icon-sun');
+      const moon = document.getElementById('theme-icon-moon');
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        if (sun) sun.classList.remove('hidden');
+        if (moon) moon.classList.add('hidden');
+      } else {
+        html.classList.remove('dark');
+        if (sun) sun.classList.add('hidden');
+        if (moon) moon.classList.remove('hidden');
+      }
     }
 
-    function catLabel(catId) {
-      if (catId === "ALL") return t("allCat");
-      const c = CATEGORIES.find(x => x.id === catId);
-      return c ? (c[state.lang] || c.en) : catId;
+    function updateFavBadge() {
+      const badge = document.getElementById('nav-fav-count');
+      if (badge) badge.textContent = state.favorites.length;
     }
 
-    function applyI18n() {
-      document.documentElement.lang = state.lang;
-      $("langSelect").value = state.lang;
-      $("searchInput").placeholder = t("searchPlaceholder");
-      document.querySelectorAll("[data-i18n]").forEach(el => {
-        el.textContent = t(el.dataset.i18n);
-      });
+    function toggleFavorite(slug, event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
+      const idx = state.favorites.indexOf(slug);
+      if (idx > -1) {
+        state.favorites.splice(idx, 1);
+        showToast('已從收藏清單移除');
+      } else {
+        state.favorites.unshift(slug);
+        showToast('已加入「我的收藏」❤️');
+      }
+      try { localStorage.setItem(STORAGE_FAV_KEY, JSON.stringify(state.favorites)); } catch (e) {}
+      updateFavBadge();
+      renderRoute();
     }
 
-    function renderCategories() {
-      const bar = $("catBar");
-      const allCats = [{ id: "ALL" }, ...CATEGORIES];
-      bar.innerHTML = allCats.map(c => `
-        <button type="button" class="cat-btn ${state.cat === c.id ? "active" : ""}" data-cat="${c.id}">
-          ${c.id === "ALL" ? t("allCat") : `${c.id} · ${catLabel(c.id)}`}
-        </button>
-      `).join("");
-      bar.querySelectorAll(".cat-btn").forEach(btn => {
-        btn.onclick = () => {
-          state.cat = btn.dataset.cat;
-          renderCategories();
-          renderTools();
-        };
-      });
+    function recordRecentTool(slug) {
+      state.recent = [slug, ...state.recent.filter(s => s !== slug)].slice(0, 6);
+      try { localStorage.setItem(STORAGE_RECENT_KEY, JSON.stringify(state.recent)); } catch (e) {}
     }
 
-    function cardHTML(tool) {
-      const name = tool.name[state.lang] || tool.name.en;
-      const desc = tool.desc[state.lang] || tool.desc.en;
-      const badge = tool.tag ? `<span class="card-badge">${t(tool.tag)}</span>` : "";
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+      if (!toast || !toastMsg) return;
+      toastMsg.textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2400);
+    }
+
+    function copyText(text) {
+      const str = String(text ?? '');
+      if (!str || str === '-' || str.includes('請輸入') || str.includes('已清除')) {
+        showToast('⚠️ 目前沒有可複製的有效結果');
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(str).then(() => {
+          showToast('已複製結果：' + str.slice(0, 28) + (str.length > 28 ? '...' : ''));
+        }).catch(() => fallbackCopy(str));
+      } else {
+        fallbackCopy(str);
+      }
+    }
+
+    function fallbackCopy(str) {
+      const ta = document.createElement('textarea');
+      ta.value = str;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製結果到剪貼簿！');
+      } catch (e) {
+        showToast('⚠️ 複製失敗，請手動選取複製');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function scrollToSection(id) {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      }, 80);
+    }
+
+    function closeMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    // ==========================================
+    // 4. 動態 SEO Metadata 更新
+    // ==========================================
+    function updateSEO(title, desc, toolObj = null) {
+      document.title = title;
+      const metaDesc = document.querySelector('meta[name="description"]');
+      if (metaDesc) metaDesc.setAttribute('content', desc);
+      const ogTitle = document.querySelector('meta[property="og:title"]');
+      if (ogTitle) ogTitle.setAttribute('content', title);
+      const ogDesc = document.querySelector('meta[property="og:description"]');
+      if (ogDesc) ogDesc.setAttribute('content', desc);
+
+      const schemaEl = document.getElementById('schema-org');
+      if (schemaEl) {
+        if (toolObj) {
+          schemaEl.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebApplication",
+            "name": toolObj.name + " - FORLORD",
+            "description": toolObj.seoDesc,
+            "applicationCategory": "UtilitiesApplication",
+            "operatingSystem": "All",
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "TWD" },
+            "inLanguage": "zh-Hant"
+          });
+        } else {
+          schemaEl.textContent = JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            "name": "FORLORD",
+            "alternateName": ["FORLORD", "FORLORD", "免費工具全能箱"],
+            "url": "https://czxknn.github.io/",
+            "description": "EVERYTHING. MADE SIMPLE. — A WORLD OF FREE TOOLS, FOR EVERYONE. 需要什麼工具，FORLORD 免費幫你完成。提供 15 款免下載、免註冊的繁體中文免費線上計算器與文字工具。",
+            "inLanguage": "zh-Hant"
+          });
+        }
+      }
+    }
+
+    // ==========================================
+    // 5. 路由解析與頁面渲染引擎
+    // ==========================================
+    function parseHash() {
+      const rawHash = window.location.hash || '#/';
+      const cleaned = rawHash.startsWith('#') ? rawHash.slice(1) : rawHash;
+      const [pathPart, queryPart] = cleaned.split('?');
+      const params = new URLSearchParams(queryPart || '');
+      return { path: pathPart || '/', params };
+    }
+
+    function renderRoute() {
+      const { path, params } = parseHash();
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (params.has('cat')) {
+        state.selectedCategory = params.get('cat');
+      }
+
+      if (path === '/' || path === '') {
+        updateSEO(
+          'FORLORD — EVERYTHING. MADE SIMPLE. | A WORLD OF FREE TOOLS, FOR EVERYONE.',
+          'EVERYTHING. MADE SIMPLE. — A WORLD OF FREE TOOLS, FOR EVERYONE. 需要什麼工具，FORLORD 免費幫你完成。提供百分比、折扣、BMI、成績平均、考試倒數、毛利率、淨利、日期差距、字數統計等 15 款免費繁體中文線上工具。'
+        );
+        root.innerHTML = renderHomePage();
+        bindHomeEvents();
+      } else if (path.startsWith('/tool/')) {
+        const slug = path.replace('/tool/', '');
+        const tool = TOOLS.find(t => t.slug === slug);
+        if (tool) {
+          recordRecentTool(tool.slug);
+          updateSEO(tool.seoTitle, tool.seoDesc, tool);
+          root.innerHTML = renderToolPage(tool);
+          initToolLogic(tool.slug);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          updateSEO('找不到頁面 (404) | FORLORD', '您造訪的工具頁面不存在，請返回 FORLORD 首頁瀏覽全部 15 款免費工具。');
+          root.innerHTML = render404Page();
+        }
+      } else {
+        updateSEO('找不到頁面 (404) | FORLORD', '您造訪的頁面不存在，請返回 FORLORD 首頁。');
+        root.innerHTML = render404Page();
+      }
+    }
+
+    // ==========================================
+    // 6. 首頁渲染
+    // ==========================================
+    function renderToolCard(tool) {
+      const isFav = state.favorites.includes(tool.slug);
       return `
-        <article class="card" data-tool="${tool.id}" tabindex="0" role="button">
+        <div class="card-hover group relative flex flex-col justify-between p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60 shadow-sm hover:shadow-xl hover:shadow-emerald-500/5">
           <div>
-            <div class="card-top">
-              <span class="card-cat">${tool.cat}</span>
-              ${badge}
+            <div class="flex items-start justify-between gap-3 mb-3">
+              <a href="#/tool/${tool.slug}" class="w-11 h-11 rounded-xl bg-slate-100 dark:bg-navy-800 group-hover:bg-emerald-500/15 flex items-center justify-center text-xl font-bold text-emerald-600 dark:text-emerald-400 transition-colors shrink-0">
+                ${tool.icon}
+              </a>
+              <div class="flex items-center gap-1.5">
+                ${tool.popular ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400">🔥 熱門</span>' : ''}
+                ${tool.isNew ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">✨ 最新</span>' : ''}
+                <button type="button" onclick="toggleFavorite('${tool.slug}', event)" title="${isFav ? '取消收藏' : '加入收藏'}" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-navy-800 transition-colors text-base cursor-pointer">
+                  ${isFav ? '❤️' : '🤍'}
+                </button>
+              </div>
             </div>
-            <h3 style="margin-top:10px;">${name}</h3>
-            <p>${desc}</p>
+            <div class="text-xs font-medium text-emerald-600 dark:text-emerald-400 mb-1">${tool.categoryName}</div>
+            <a href="#/tool/${tool.slug}" class="block text-lg font-bold text-slate-900 dark:text-white group-hover:text-emerald-500 transition-colors mb-2">${tool.name}</a>
+            <p class="text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">${tool.shortDesc}</p>
           </div>
-          <div class="card-action">
-            <span>${catLabel(tool.cat)}</span>
-            <span>${t("openTool")}</span>
+          <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800/80">
+            <a href="#/tool/${tool.slug}" class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 group-hover:text-emerald-500">
+              <span>立即免費開啟</span>
+              <span class="transform group-hover:translate-x-1 transition-transform">→</span>
+            </a>
           </div>
-        </article>
+        </div>
       `;
     }
 
-    function bindCards(container) {
-      container.querySelectorAll("[data-tool]").forEach(card => {
-        const open = () => openTool(card.dataset.tool);
-        card.onclick = open;
-        card.onkeydown = e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(); } };
-      });
-    }
-
-    function renderRecent() {
-      const sec = $("recentSection");
-      const items = state.recent.map(id => TOOLS.find(x => x.id === id)).filter(Boolean);
-      if (!items.length) { sec.style.display = "none"; return; }
-      sec.style.display = "block";
-      $("recentGrid").innerHTML = items.map(cardHTML).join("");
-      bindCards($("recentGrid"));
-    }
-
-    function renderTools() {
-      const q = state.query.trim().toLowerCase();
-      const filtered = TOOLS.filter(tool => {
-        const matchCat = state.cat === "ALL" || tool.cat === state.cat;
-        if (!matchCat) return false;
-        if (!q) return true;
-        const hay = [
-          tool.id, tool.cat,
-          tool.name.en, tool.name["zh-TW"], tool.name["zh-CN"],
-          tool.desc.en, tool.desc["zh-TW"], tool.desc["zh-CN"]
-        ].join(" ").toLowerCase();
-        return hay.includes(q);
+    function renderHomePage() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const filteredTools = TOOLS.filter(tool => {
+        const matchCat =
+          state.selectedCategory === 'all' ? true :
+          state.selectedCategory === 'favorites' ? state.favorites.includes(tool.slug) :
+          tool.category === state.selectedCategory;
+        const matchSearch = !q ||
+          tool.name.toLowerCase().includes(q) ||
+          tool.shortDesc.toLowerCase().includes(q) ||
+          tool.categoryName.toLowerCase().includes(q);
+        return matchCat && matchSearch;
       });
 
-      $("toolCounter").textContent = `${filtered.length} / ${TOOLS.length} TOOLS`;
-      $("featuredSection").style.display = (state.cat === "ALL" && !q) ? "block" : "none";
-      $("featuredGrid").innerHTML = TOOLS.filter(x => x.tag).map(cardHTML).join("");
-      bindCards($("featuredGrid"));
+      const popularTools = TOOLS.filter(t => t.popular);
+      const latestTools = TOOLS.filter(t => t.isNew);
+      const recentTools = state.recent.map(slug => TOOLS.find(t => t.slug === slug)).filter(Boolean);
 
-      $("toolsGrid").innerHTML = filtered.map(cardHTML).join("");
-      bindCards($("toolsGrid"));
-      $("emptyState").style.display = filtered.length ? "none" : "block";
-      $("allToolsHeading").textContent = state.cat === "ALL" ? t("allToolsTitle") : `${state.cat} — ${catLabel(state.cat)}`;
+      return `
+        <section class="relative overflow-hidden border-b border-slate-200 dark:border-slate-800/80 bg-gradient-to-b from-white via-slate-50 to-slate-100/70 dark:from-navy-900 dark:via-navy-950 dark:to-navy-950">
+          <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-14 pb-16 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs sm:text-sm font-semibold mb-6">
+              <span>⚡ 需要什麼工具，FORLORD 免費幫你完成</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-tight mb-5">
+              你需要的免費工具，<span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">都在這裡。</span>
+            </h1>
+            <p class="text-base sm:text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto mb-8 leading-relaxed">
+              A WORLD OF FREE TOOLS, FOR EVERYONE. 不需要下載、不需要註冊，打開 FORLORD，立即開始使用。
+            </p>
+
+            <div class="max-w-2xl mx-auto relative">
+              <div class="relative flex items-center">
+                <span class="absolute left-4 text-slate-400 text-lg">🔍</span>
+                <input
+                  id="home-search-input"
+                  type="text"
+                  value="${escapeHtmlAttr(state.searchQuery)}"
+                  placeholder="搜尋你需要的工具（例如：折扣、BMI、學分平均、毛利率、字數統計...）"
+                  class="w-full pl-12 pr-24 py-4 rounded-2xl bg-white dark:bg-navy-900 border-2 border-slate-200 dark:border-slate-700 focus:border-emerald-500 focus:outline-none text-slate-900 dark:text-white shadow-lg shadow-slate-900/5 dark:shadow-black/30 text-sm sm:text-base"
+                />
+                ${state.searchQuery ? `
+                  <button id="clear-search-btn" type="button" class="absolute right-4 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:text-emerald-500 cursor-pointer">
+                    清除
+                  </button>
+                ` : ''}
+              </div>
+              <div class="flex flex-wrap items-center justify-center gap-2 mt-3 text-xs text-slate-500 dark:text-slate-400">
+                <span>熱門搜尋：</span>
+                <button type="button" onclick="quickSearch('折扣')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">折扣計算</button>
+                <button type="button" onclick="quickSearch('BMI')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">BMI 計算</button>
+                <button type="button" onclick="quickSearch('平均')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">成績平均</button>
+                <button type="button" onclick="quickSearch('毛利率')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">電商毛利率</button>
+                <button type="button" onclick="quickSearch('字數')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors cursor-pointer">字數統計</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16 pt-12">
+
+          ${recentTools.length > 0 ? `
+            <section>
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="text-lg font-bold flex items-center gap-2 text-slate-900 dark:text-white">
+                  <span>🕒</span> 最近使用工具
+                </h2>
+                <button type="button" onclick="clearRecentTools()" class="text-xs text-slate-500 hover:text-emerald-500 cursor-pointer">清除紀錄</button>
+              </div>
+              <div class="flex flex-wrap gap-2.5">
+                ${recentTools.map(t => `
+                  <a href="#/tool/${t.slug}" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 text-sm font-medium transition-colors">
+                    <span>${t.icon}</span>
+                    <span>${t.name}</span>
+                  </a>
+                `).join('')}
+              </div>
+            </section>
+          ` : ''}
+
+          <section id="tools-section" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+              <div>
+                <h2 class="text-2xl font-black text-slate-900 dark:text-white">工具分類與全站工具庫</h2>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">點擊分類篩選，或點愛心將常用工具加入個人收藏</p>
+              </div>
+              <span class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-200/70 dark:bg-navy-900 text-slate-700 dark:text-slate-300 self-start">
+                目前顯示 ${filteredTools.length} / ${TOOLS.length} 項工具
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5 mb-8">
+              ${CATEGORIES.map(cat => {
+                const active = state.selectedCategory === cat.id;
+                return `
+                  <button
+                    type="button"
+                    onclick="selectCategory('${cat.id}')"
+                    class="flex flex-col items-start p-3.5 rounded-2xl border text-left transition-all cursor-pointer ${
+                      active
+                        ? 'bg-emerald-500 text-navy-950 border-emerald-400 shadow-lg shadow-emerald-500/20 font-bold'
+                        : 'bg-white dark:bg-navy-900 border-slate-200 dark:border-slate-800 hover:border-emerald-500/50 text-slate-800 dark:text-slate-200'
+                    }"
+                  >
+                    <span class="text-xl mb-1">${cat.icon}</span>
+                    <span class="text-sm font-bold">${cat.name}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            ${filteredTools.length > 0 ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                ${filteredTools.map(renderToolCard).join('')}
+              </div>
+            ` : `
+              <div class="text-center py-14 px-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <div class="text-4xl mb-3">🔍</div>
+                <h3 class="text-lg font-bold mb-1">找不到符合條件的工具</h3>
+                <p class="text-sm text-slate-500 mb-4">${state.selectedCategory === 'favorites' ? '你目前還沒有收藏任何工具，點擊卡片右上角的愛心即可加入收藏！' : '請嘗試更換搜尋關鍵字或切換回「全部工具」。'}</p>
+                <button type="button" onclick="resetFilters()" class="px-4 py-2 rounded-xl bg-emerald-500 text-navy-950 font-bold text-sm hover:bg-emerald-400 transition-colors cursor-pointer">
+                  顯示全部 15 款工具
+                </button>
+              </div>
+            `}
+          </section>
+
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div class="lg:col-span-2">
+              <div class="flex items-center gap-2 mb-5">
+                <span class="text-xl">🔥</span>
+                <h2 class="text-xl font-black text-slate-900 dark:text-white">最受歡迎熱門工具</h2>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${popularTools.slice(0, 4).map(renderToolCard).join('')}
+              </div>
+            </div>
+
+            <div>
+              <div class="flex items-center gap-2 mb-5">
+                <span class="text-xl">✨</span>
+                <h2 class="text-xl font-black text-slate-900 dark:text-white">最新上架工具</h2>
+              </div>
+              <div class="space-y-4">
+                ${latestTools.map(t => `
+                  <a href="#/tool/${t.slug}" class="card-hover block p-4 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 hover:border-emerald-500/60">
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="text-xs font-bold text-emerald-500">${t.categoryName}</span>
+                      <span class="text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-500 font-bold">NEW</span>
+                    </div>
+                    <div class="font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+                      <span>${t.icon}</span>
+                      <span>${t.name}</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1.5 line-clamp-2">${t.shortDesc}</p>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section id="monetization-section" class="space-y-6 scroll-mt-20">
+            <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 bg-slate-100/60 dark:bg-navy-900/40 p-5 text-center">
+              <div class="text-[11px] uppercase tracking-widest text-slate-400 font-semibold mb-1">贊助商廣告版位 · Google AdSense 預留區</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400">此區塊預留給未來通過 Google AdSense 審核後自動展示相關學習、軟體與商業服務廣告（目前未串接廣告代碼）。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+              <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-500/10 text-blue-500 mb-3">精選效率推薦（聯盟行銷預留區）</span>
+                <h3 class="font-bold text-lg mb-2">創業者與學生數位工具箱</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                  未來將精選適合電商賣家的雲端發票、開店平台，以及適合學生的筆記與線上課程資源（所有聯盟分潤連結皆會明確揭露）。
+                </p>
+                <span class="text-xs font-semibold text-slate-400">合作夥伴審核建置中</span>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-500 mb-3">品牌聯名與工具嵌入合作</span>
+                <h3 class="font-bold text-lg mb-2">客製化計算器聯名計畫</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                  歡迎教育創作者、補習班、電商顧問與部落客申請專屬聯名工具或免費將 FORLORD 計算器嵌入您的網站。
+                </p>
+                <a href="#faq-section" onclick="scrollToSection('faq-section')" class="text-xs font-bold text-emerald-500 hover:underline">了解聯名合作方式 →</a>
+              </div>
+
+              <div class="p-6 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 text-white border border-emerald-500/30">
+                <span class="inline-block text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500 text-navy-950 mb-3">FORLORD Pro 未來規劃</span>
+                <h3 class="font-bold text-lg mb-2">進階批次報表與無廣告體驗</h3>
+                <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                  現有 15 項核心工具承諾永久免費開放。未來將針對企業用戶推出 Excel 批次匯入試算、自訂稅率模板與純淨無廣告版。
+                </p>
+                <span class="text-xs font-semibold text-emerald-400">第一階段免費版營運中</span>
+              </div>
+            </div>
+          </section>
+
+          <section id="guide-section" class="scroll-mt-20 rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-10">
+            <div class="max-w-2xl mb-8">
+              <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-2">三步驟開始使用 FORLORD</h2>
+              <p class="text-sm text-slate-600 dark:text-slate-400">沒有繁瑣流程，打開網頁就能解決工作與學習上的計算難題。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500 text-navy-950 font-black flex items-center justify-center mb-4">1</div>
+                <h3 class="font-bold text-base mb-1.5">搜尋或點選分類</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">在首頁搜尋框輸入關鍵字，或依照「生活、學生、商業、時間、文字」五大分類找到對應工具。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500 text-navy-950 font-black flex items-center justify-center mb-4">2</div>
+                <h3 class="font-bold text-base mb-1.5">輸入數值即時運算</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">所有計算直接在你的手機或電腦瀏覽器內完成，免註冊帳號，資料絕不外流。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950/70 border border-slate-200/70 dark:border-slate-800">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500 text-navy-950 font-black flex items-center justify-center mb-4">3</div>
+                <h3 class="font-bold text-base mb-1.5">一鍵複製與收藏常用</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400">點擊「複製結果」直接貼到 LINE 或報告中，按下愛心即可將工具保存在你的瀏覽器裡。</p>
+              </div>
+            </div>
+          </section>
+
+          <section id="faq-section" class="scroll-mt-20">
+            <h2 class="text-2xl font-black text-slate-900 dark:text-white mb-6">常見問題（FAQ）</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-base mb-2 text-slate-900 dark:text-white">Q1：使用 FORLORD 需要付費或註冊帳號嗎？</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">完全不需要。FORLORD 目前提供的 15 項工具皆為 100% 免費，不需要填寫 Email、不需要註冊密碼，打開網頁就能直接使用。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-base mb-2 text-slate-900 dark:text-white">Q2：我輸入的營業額、成績或文章會被網站記錄嗎？</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">不會。本網站採用純前端本機運算架構，你的所有輸入數值與文字都只留在你自己的裝置記憶體中，不會傳送到任何遠端伺服器。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-base mb-2 text-slate-900 dark:text-white">Q3：我的「收藏工具」儲存在哪裡？</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">收藏清單與最近使用紀錄是透過瀏覽器的 LocalStorage 技術儲存在你的手機或電腦本機中，只要不清除瀏覽器快取資料，下次打開依然保留。</p>
+              </div>
+              <div class="p-5 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800">
+                <h3 class="font-bold text-base mb-2 text-slate-900 dark:text-white">Q4：手機版可以使用嗎？</h3>
+                <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">可以！FORLORD 採用全響應式介面設計（RWD），無論使用 iPhone、Android 手機、iPad 平板或桌上型電腦都能流暢操作。</p>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      `;
     }
 
-    function openTool(id) {
-      const tool = TOOLS.find(x => x.id === id);
-      if (!tool) return;
-      state.recent = [id, ...state.recent.filter(x => x !== id)].slice(0, 4);
-      localStorage.setItem("forlord_recent", JSON.stringify(state.recent));
-      renderRecent();
-
-      $("modalCat").textContent = `${tool.cat} · ${catLabel(tool.cat)}`;
-      $("modalTitle").textContent = tool.name[state.lang] || tool.name.en;
-      const body = $("modalBody");
-      body.innerHTML = "";
-      tool.render(body);
-      $("toolModal").classList.add("open");
+    function bindHomeEvents() {
+      const searchInput = document.getElementById('home-search-input');
+      if (searchInput) {
+        searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          const cursor = e.target.selectionStart ?? state.searchQuery.length;
+          renderRoute();
+          const newInput = document.getElementById('home-search-input');
+          if (newInput) {
+            newInput.focus();
+            try { newInput.setSelectionRange(cursor, cursor); } catch (err) {}
+          }
+        });
+      }
+      const clearBtn = document.getElementById('clear-search-btn');
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          renderRoute();
+        });
+      }
     }
 
-    function closeModal() {
-      $("toolModal").classList.remove("open");
-      document.title = "FORLORD — EVERYTHING. MADE SIMPLE.";
+    function quickSearch(keyword) {
+      state.searchQuery = keyword;
+      state.selectedCategory = 'all';
+      renderRoute();
+      scrollToSection('tools-section');
     }
 
-    $("langSelect").onchange = e => {
-      state.lang = e.target.value;
-      localStorage.setItem("forlord_lang", state.lang);
-      applyI18n();
-      renderCategories();
-      renderRecent();
-      renderTools();
-    };
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderRoute();
+    }
 
-    $("searchInput").oninput = e => {
-      state.query = e.target.value;
-      $("searchClear").style.display = state.query ? "block" : "none";
-      renderTools();
-    };
+    function resetFilters() {
+      state.searchQuery = '';
+      state.selectedCategory = 'all';
+      renderRoute();
+    }
 
-    $("searchClear").onclick = () => {
-      state.query = "";
-      $("searchInput").value = "";
-      $("searchClear").style.display = "none";
-      renderTools();
-    };
-
-    $("clearRecentBtn").onclick = () => {
+    function clearRecentTools() {
       state.recent = [];
-      localStorage.removeItem("forlord_recent");
-      renderRecent();
-    };
+      try { localStorage.removeItem(STORAGE_RECENT_KEY); } catch (e) {}
+      renderRoute();
+      showToast('已清除最近使用紀錄');
+    }
 
-    $("closeModalBtn").onclick = closeModal;
-    $("toolModal").onclick = e => { if (e.target === $("toolModal")) closeModal(); };
-    document.onkeydown = e => { if (e.key === "Escape") closeModal(); };
+    // ==========================================
+    // 7. 獨立工具頁面外框 + 404 頁面
+    // ==========================================
+    function renderToolPage(tool) {
+      const isFav = state.favorites.includes(tool.slug);
+      const relatedTools = TOOLS.filter(t => t.category === tool.category && t.slug !== tool.slug);
 
-    applyI18n();
-    renderCategories();
-    renderRecent();
-    renderTools();
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12">
+          <nav class="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-slate-500 dark:text-slate-400 mb-6">
+            <a href="#/" class="hover:text-emerald-500">首頁</a>
+            <span>/</span>
+            <a href="#/?cat=${tool.category}" class="hover:text-emerald-500">${tool.categoryName}</a>
+            <span>/</span>
+            <span class="text-slate-900 dark:text-white font-semibold">${tool.name}</span>
+          </nav>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3.5">
+              <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-2xl font-black text-emerald-600 dark:text-emerald-400 shrink-0">
+                ${tool.icon}
+              </div>
+              <div>
+                <span class="text-xs font-bold text-emerald-500">${tool.categoryName} · 免費線上工具</span>
+                <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">${tool.name}</h1>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="toggleFavorite('${tool.slug}', event)" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-navy-900 hover:border-emerald-500 text-sm font-semibold flex items-center gap-1.5 cursor-pointer">
+                <span>${isFav ? '❤️' : '🤍'}</span>
+                <span>${isFav ? '已收藏' : '收藏工具'}</span>
+              </button>
+              <a href="#/" class="px-3.5 py-2 rounded-xl bg-slate-200/70 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-sm font-semibold">
+                ← 返回全部工具
+              </a>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 shadow-xl shadow-slate-900/5 dark:shadow-black/30 p-5 sm:p-8 mb-8">
+            <div id="tool-workspace"></div>
+          </div>
+
+          <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-slate-800 p-6 mb-8 space-y-3">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+              <span>📘</span> ${tool.name} 使用說明與注意事項
+            </h2>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${tool.guide}</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400">提示：所有計算皆在您的瀏覽器本機執行，點擊「清除」可快速重設所有輸入欄位。</p>
+          </div>
+
+          <div class="rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-4 text-center mb-8">
+            <span class="text-[11px] text-slate-400">廣告預留版位（Google AdSense / 相關工具推薦）</span>
+          </div>
+
+          ${relatedTools.length > 0 ? `
+            <div>
+              <h2 class="text-lg font-bold mb-4 text-slate-900 dark:text-white">同分類其他免費工具（${tool.categoryName}）</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                ${relatedTools.map(renderToolCard).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    function render404Page() {
+      return `
+        <div class="max-w-xl mx-auto px-4 py-24 text-center">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-emerald-500/10 text-emerald-500 text-4xl font-black mb-6">404</div>
+          <h1 class="text-3xl font-black mb-3 text-slate-900 dark:text-white">找不到這個工具頁面</h1>
+          <p class="text-slate-600 dark:text-slate-400 mb-8 leading-relaxed">
+            您輸入的網址可能有誤，或該工具已移動位置。別擔心，FORLORD 首頁還有 15 款免費工具隨時為您服務！
+          </p>
+          <a href="#/" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold shadow-lg shadow-emerald-500/20 transition-all">
+            <span>🏠 回到 FORLORD 首頁</span>
+          </a>
+        </div>
+      `;
+    }
+
+    // ==========================================
+    // 8. 全部 15 項工具完整真實計算邏輯
+    // ==========================================
+    const inputCls = "w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-300 dark:border-slate-700 focus:border-emerald-500 focus:outline-none text-slate-900 dark:text-white font-medium";
+    const btnPrimaryCls = "px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-bold transition-colors cursor-pointer";
+    const btnSecondaryCls = "px-5 py-3 rounded-xl bg-slate-200/80 dark:bg-navy-800 hover:bg-slate-300 dark:hover:bg-navy-700 text-slate-800 dark:text-slate-200 font-semibold transition-colors cursor-pointer";
+
+    function initToolLogic(slug) {
+      const ws = document.getElementById('tool-workspace');
+      if (!ws) return;
+
+      // 1. 百分比計算器
+      if (slug === 'percentage-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-bold mb-2">選擇計算模式</label>
+              <select id="pct-mode" class="${inputCls}">
+                <option value="of">模式一：計算「數值 A」的「B %」是多少？</option>
+                <option value="ratio">模式二：計算「數值 A」佔「數值 B」的百分之幾？</option>
+                <option value="change">模式三：從「原數值 A」變成「新數值 B」的漲跌百分比（％）</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label id="pct-label-a" class="block text-sm font-bold mb-1.5">數值 A（基數）</label>
+                <input id="pct-a" type="number" step="any" placeholder="例如：2000" class="${inputCls}" />
+              </div>
+              <div>
+                <label id="pct-label-b" class="block text-sm font-bold mb-1.5">百分比 B（%）</label>
+                <input id="pct-b" type="number" step="any" placeholder="例如：15" class="${inputCls}" />
+              </div>
+            </div>
+            <div id="pct-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="pct-calc" type="button" class="${btnPrimaryCls}">立即計算</button>
+              <button id="pct-clear" type="button" class="${btnSecondaryCls}">清除重設</button>
+              <button id="pct-copy" type="button" class="${btnSecondaryCls}">📋 複製結果</button>
+            </div>
+            <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+              <div class="text-xs text-slate-500 mb-1">計算結果</div>
+              <div id="pct-res" class="text-2xl sm:text-3xl font-black text-emerald-500">-</div>
+              <div id="pct-sub" class="text-sm text-slate-500 mt-1">請輸入上方數值進行計算</div>
+            </div>
+          </div>
+        `;
+        const modeEl = document.getElementById('pct-mode');
+        const aEl = document.getElementById('pct-a');
+        const bEl = document.getElementById('pct-b');
+        const errEl = document.getElementById('pct-err');
+        const resEl = document.getElementById('pct-res');
+        const subEl = document.getElementById('pct-sub');
+
+        modeEl.addEventListener('change', () => {
+          const m = modeEl.value;
+          document.getElementById('pct-label-a').textContent = m === 'change' ? '原始數值 A' : '數值 A';
+          document.getElementById('pct-label-b').textContent = m === 'of' ? '百分比 B（%）' : (m === 'change' ? '新數值 B' : '總數值 B');
+          calc();
+        });
+
+        function calc() {
+          errEl.classList.add('hidden');
+          const a = parseFloat(aEl.value);
+          const b = parseFloat(bEl.value);
+          if (isNaN(a) || isNaN(b)) {
+            resEl.textContent = '-';
+            subEl.textContent = '請輸入完整數值';
+            return;
+          }
+          const m = modeEl.value;
+          if (m === 'of') {
+            const ans = (a * b) / 100;
+            resEl.textContent = ans.toLocaleString('zh-TW', { maximumFractionDigits: 4 });
+            subEl.textContent = `${a} 的 ${b}% 等於 ${ans}`;
+          } else if (m === 'ratio') {
+            if (b === 0) {
+              errEl.textContent = '⚠️ 分母（數值 B）不可為 0';
+              errEl.classList.remove('hidden');
+              resEl.textContent = '-';
+              return;
+            }
+            const ans = (a / b) * 100;
+            resEl.textContent = ans.toFixed(2) + '%';
+            subEl.textContent = `${a} 佔 ${b} 的比例為 ${ans.toFixed(2)}%`;
+          } else {
+            if (a === 0) {
+              errEl.textContent = '⚠️ 原始數值 A 不可為 0';
+              errEl.classList.remove('hidden');
+              resEl.textContent = '-';
+              return;
+            }
+            const diff = b - a;
+            const ans = (diff / Math.abs(a)) * 100;
+            const sign = ans > 0 ? '+' : '';
+            resEl.textContent = `${sign}${ans.toFixed(2)}%`;
+            subEl.textContent = `數值變化量為 ${diff > 0 ? '+' : ''}${diff}`;
+          }
+        }
+        aEl.addEventListener('input', calc);
+        bEl.addEventListener('input', calc);
+        document.getElementById('pct-calc').addEventListener('click', calc);
+        document.getElementById('pct-clear').addEventListener('click', () => {
+          aEl.value = ''; bEl.value = ''; errEl.classList.add('hidden');
+          resEl.textContent = '-'; subEl.textContent = '已清除所有欄位';
+        });
+        document.getElementById('pct-copy').addEventListener('click', () => copyText(resEl.textContent));
+      }
+
+      // 2. 折扣計算器
+      else if (slug === 'discount-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">商品原價（元）</label>
+                <input id="disc-price" type="number" min="0" step="any" placeholder="例如：1280" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">台灣折數（例如 8 折填 8，85 折填 85）</label>
+                <input id="disc-rate" type="number" min="0.1" max="99.9" step="any" placeholder="例如：85" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">額外折價券（選填，元）</label>
+                <input id="disc-coupon" type="number" min="0" step="any" value="0" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <span class="text-xs text-slate-500 self-center">快速套用：</span>
+              ${[9, 85, 8, 75, 7, 5].map(d => `<button type="button" onclick="applyDiscountPreset(${d})" class="px-3 py-1 rounded-lg bg-slate-100 dark:bg-navy-800 hover:border-emerald-500 border border-transparent text-xs font-bold cursor-pointer">${d} 折</button>`).join('')}
+            </div>
+            <div id="disc-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="disc-calc" type="button" class="${btnPrimaryCls}">計算折後價</button>
+              <button id="disc-clear" type="button" class="${btnSecondaryCls}">清除</button>
+              <button id="disc-copy" type="button" class="${btnSecondaryCls}">📋 複製結果</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">折扣後實付金額</div>
+                <div id="disc-final" class="text-3xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">總共現省金額</div>
+                <div id="disc-saved" class="text-3xl font-black text-amber-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const pEl = document.getElementById('disc-price');
+        const rEl = document.getElementById('disc-rate');
+        const cEl = document.getElementById('disc-coupon');
+        const errEl = document.getElementById('disc-err');
+
+        function calc() {
+          errEl.classList.add('hidden');
+          const price = parseFloat(pEl.value);
+          const rate = parseFloat(rEl.value);
+          const coupon = parseFloat(cEl.value) || 0;
+          if (isNaN(price) || isNaN(rate)) return;
+          if (price < 0 || rate <= 0 || rate >= 100) {
+            errEl.textContent = '⚠️ 請輸入大於 0 的原價，以及介於 1～99 之間的折數（如 8 折或 85 折）。';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const multiplier = rate < 10 ? rate / 10 : rate / 100;
+          const finalPrice = Math.max(0, price * multiplier - coupon);
+          const saved = price - finalPrice;
+          document.getElementById('disc-final').textContent = `${finalPrice.toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 元`;
+          document.getElementById('disc-saved').textContent = `${saved.toLocaleString('zh-TW', { maximumFractionDigits: 1 })} 元`;
+        }
+        window.applyDiscountPreset = (d) => {
+          rEl.value = d;
+          calc();
+        };
+        [pEl, rEl, cEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('disc-calc').addEventListener('click', calc);
+        document.getElementById('disc-clear').addEventListener('click', () => {
+          pEl.value = ''; rEl.value = ''; cEl.value = '0'; errEl.classList.add('hidden');
+          document.getElementById('disc-final').textContent = '-';
+          document.getElementById('disc-saved').textContent = '-';
+        });
+        document.getElementById('disc-copy').addEventListener('click', () => {
+          copyText(`折後實付：${document.getElementById('disc-final').textContent}（現省 ${document.getElementById('disc-saved').textContent}）`);
+        });
+      }
+
+      // 3. BMI 計算器
+      else if (slug === 'bmi-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">身高（公分 cm）</label>
+                <input id="bmi-h" type="number" min="50" max="260" step="any" placeholder="例如：172" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">體重（公斤 kg）</label>
+                <input id="bmi-w" type="number" min="10" max="400" step="any" placeholder="例如：65" class="${inputCls}" />
+              </div>
+            </div>
+            <div id="bmi-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="bmi-calc" type="button" class="${btnPrimaryCls}">計算 BMI</button>
+              <button id="bmi-clear" type="button" class="${btnSecondaryCls}">清除</button>
+              <button id="bmi-copy" type="button" class="${btnSecondaryCls}">📋 複製結果</button>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-500">您的 BMI 指數</span>
+                <span id="bmi-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 dark:bg-navy-800">等待輸入</span>
+              </div>
+              <div id="bmi-res" class="text-4xl font-black text-emerald-500">-</div>
+              <div id="bmi-ideal" class="text-sm text-slate-600 dark:text-slate-400">台灣衛福部健康體重範圍：輸入身高後自動顯示</div>
+            </div>
+          </div>
+        `;
+        const hEl = document.getElementById('bmi-h');
+        const wEl = document.getElementById('bmi-w');
+        const errEl = document.getElementById('bmi-err');
+
+        function calc() {
+          errEl.classList.add('hidden');
+          const h = parseFloat(hEl.value);
+          const w = parseFloat(wEl.value);
+          if (isNaN(h) || isNaN(w)) return;
+          if (h < 50 || h > 260 || w < 10 || w > 400) {
+            errEl.textContent = '⚠️ 請輸入合理的身高（50～260 cm）與體重（10～400 kg）';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const hm = h / 100;
+          const bmi = w / (hm * hm);
+          const minW = (18.5 * hm * hm).toFixed(1);
+          const maxW = (24 * hm * hm).toFixed(1);
+          let status = '健康體位';
+          let color = 'bg-emerald-500/15 text-emerald-500';
+          if (bmi < 18.5) { status = '體重過輕'; color = 'bg-sky-500/15 text-sky-500'; }
+          else if (bmi >= 24 && bmi < 27) { status = '過重'; color = 'bg-amber-500/15 text-amber-500'; }
+          else if (bmi >= 27) { status = '肥胖範圍'; color = 'bg-rose-500/15 text-rose-500'; }
+
+          document.getElementById('bmi-res').textContent = bmi.toFixed(1);
+          const badge = document.getElementById('bmi-badge');
+          badge.textContent = status;
+          badge.className = `text-xs font-bold px-2.5 py-1 rounded-full ${color}`;
+          document.getElementById('bmi-ideal').textContent = `身高 ${h} cm 的健康體重範圍為：${minW} kg ～ ${maxW} kg`;
+        }
+        [hEl, wEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('bmi-calc').addEventListener('click', calc);
+        document.getElementById('bmi-clear').addEventListener('click', () => {
+          hEl.value = ''; wEl.value = ''; errEl.classList.add('hidden');
+          document.getElementById('bmi-res').textContent = '-';
+          const badge = document.getElementById('bmi-badge');
+          badge.textContent = '等待輸入';
+          badge.className = 'text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 dark:bg-navy-800';
+          document.getElementById('bmi-ideal').textContent = '台灣衛福部健康體重範圍：輸入身高後自動顯示';
+        });
+        document.getElementById('bmi-copy').addEventListener('click', () => {
+          copyText(`BMI：${document.getElementById('bmi-res').textContent}（${document.getElementById('bmi-badge').textContent}）`);
+        });
+      }
+
+      // 4. 成績平均計算器
+      else if (slug === 'gpa-average-calculator') {
+        let rows = [
+          { name: '國文', score: '85', credit: '3' },
+          { name: '英文', score: '90', credit: '3' },
+          { name: '微積分 / 數學', score: '78', credit: '4' }
+        ];
+        function renderRows() {
+          ws.innerHTML = `
+            <div class="space-y-5">
+              <div class="space-y-2.5">
+                <div class="hidden sm:grid grid-cols-12 gap-2 text-xs font-bold text-slate-500 px-1">
+                  <div class="col-span-5">科目名稱（選填）</div>
+                  <div class="col-span-3">分數（0～100）</div>
+                  <div class="col-span-3">學分 / 權重</div>
+                  <div class="col-span-1 text-center">刪除</div>
+                </div>
+                ${rows.map((r, i) => `
+                  <div class="grid grid-cols-12 gap-2 items-center">
+                    <input data-idx="${i}" data-field="name" type="text" value="${escapeHtmlAttr(r.name)}" placeholder="科目名稱" class="col-span-12 sm:col-span-5 ${inputCls}" />
+                    <input data-idx="${i}" data-field="score" type="number" min="0" max="150" step="any" value="${escapeHtmlAttr(r.score)}" placeholder="分數" class="col-span-5 sm:col-span-3 ${inputCls}" />
+                    <input data-idx="${i}" data-field="credit" type="number" min="0.5" step="any" value="${escapeHtmlAttr(r.credit)}" placeholder="學分" class="col-span-5 sm:col-span-3 ${inputCls}" />
+                    <button type="button" onclick="removeGpaRow(${i})" class="col-span-2 sm:col-span-1 py-3 rounded-xl bg-rose-500/10 text-rose-500 hover:bg-rose-500/20 font-bold cursor-pointer">✕</button>
+                  </div>
+                `).join('')}
+              </div>
+              <div class="flex flex-wrap gap-3">
+                <button type="button" id="gpa-add" class="${btnSecondaryCls}">＋ 新增科目</button>
+                <button type="button" id="gpa-clear" class="${btnSecondaryCls}">清空分數</button>
+                <button type="button" id="gpa-copy" class="${btnPrimaryCls}">📋 複製平均結果</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                  <div class="text-xs text-slate-500 mb-1">學分加權平均</div>
+                  <div id="gpa-weighted" class="text-2xl font-black text-emerald-500">-</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                  <div class="text-xs text-slate-500 mb-1">一般算術平均</div>
+                  <div id="gpa-simple" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+                </div>
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                  <div class="text-xs text-slate-500 mb-1">有效採計總學分</div>
+                  <div id="gpa-credits" class="text-2xl font-black text-sky-500">-</div>
+                </div>
+              </div>
+            </div>
+          `;
+          ws.querySelectorAll('input').forEach(inp => {
+            inp.addEventListener('input', (e) => {
+              const idx = Number(e.target.dataset.idx);
+              const field = e.target.dataset.field;
+              rows[idx][field] = e.target.value;
+              calcGpa();
+            });
+          });
+          document.getElementById('gpa-add').addEventListener('click', () => {
+            rows.push({ name: `科目 ${rows.length + 1}`, score: '', credit: '2' });
+            renderRows();
+          });
+          document.getElementById('gpa-clear').addEventListener('click', () => {
+            rows = rows.map(r => ({ ...r, score: '' }));
+            renderRows();
+          });
+          document.getElementById('gpa-copy').addEventListener('click', () => {
+            copyText(`學分加權平均：${document.getElementById('gpa-weighted').textContent}｜算術平均：${document.getElementById('gpa-simple').textContent}`);
+          });
+          calcGpa();
+        }
+        window.removeGpaRow = (idx) => {
+          if (rows.length <= 1) { showToast('至少需保留 1 個科目'); return; }
+          rows.splice(idx, 1);
+          renderRows();
+        };
+        function calcGpa() {
+          let totalWeighted = 0, totalCredits = 0, totalScore = 0, validCount = 0;
+          rows.forEach(r => {
+            const s = parseFloat(r.score);
+            const c = parseFloat(r.credit) || 1;
+            if (!isNaN(s) && c > 0) {
+              totalWeighted += s * c;
+              totalCredits += c;
+              totalScore += s;
+              validCount++;
+            }
+          });
+          document.getElementById('gpa-weighted').textContent = totalCredits > 0 ? (totalWeighted / totalCredits).toFixed(2) : '-';
+          document.getElementById('gpa-simple').textContent = validCount > 0 ? (totalScore / validCount).toFixed(2) : '-';
+          document.getElementById('gpa-credits').textContent = totalCredits > 0 ? `${totalCredits} 學分` : '-';
+        }
+        renderRows();
+      }
+
+      // 5. 考試倒數計算器
+      else if (slug === 'exam-countdown') {
+        const nextExam = new Date();
+        nextExam.setDate(nextExam.getDate() + 45);
+        const defaultDate = formatLocalDate(nextExam);
+
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">考試 / 目標名稱</label>
+                <input id="exam-name" type="text" value="重要大考衝刺" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">考試日期</label>
+                <input id="exam-date" type="date" value="${defaultDate}" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="exam-copy" type="button" class="${btnPrimaryCls}">📋 複製倒數宣言</button>
+              <button id="exam-clear" type="button" class="${btnSecondaryCls}">重設為 30 天後</button>
+            </div>
+            <div class="p-6 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-center space-y-2">
+              <div id="exam-title-out" class="text-sm font-bold text-emerald-500">距離「重要大考衝刺」還剩下</div>
+              <div id="exam-days" class="text-4xl sm:text-5xl font-black text-slate-900 dark:text-white">45 天</div>
+              <div id="exam-detail" class="text-sm text-slate-500">約 6 週又 3 天</div>
+            </div>
+          </div>
+        `;
+        const nameEl = document.getElementById('exam-name');
+        const dateEl = document.getElementById('exam-date');
+
+        function calc() {
+          const name = nameEl.value.trim() || '目標考試';
+          if (!dateEl.value) {
+            document.getElementById('exam-days').textContent = '-';
+            document.getElementById('exam-detail').textContent = '請選擇考試日期';
+            return;
+          }
+          const target = new Date(dateEl.value + 'T00:00:00');
+          const today = new Date();
+          today.setHours(0, 0, 0, 0);
+          if (isNaN(target.getTime())) return;
+          const diffDays = Math.round((target - today) / (1000 * 60 * 60 * 24));
+          document.getElementById('exam-title-out').textContent = `距離「${name}」（${dateEl.value}）`;
+          if (diffDays > 0) {
+            const weeks = Math.floor(diffDays / 7);
+            const remDays = diffDays % 7;
+            document.getElementById('exam-days').textContent = `還剩 ${diffDays} 天`;
+            document.getElementById('exam-detail').textContent = `換算約 ${weeks} 週又 ${remDays} 天（約 ${diffDays * 24} 小時）`;
+          } else if (diffDays === 0) {
+            document.getElementById('exam-days').textContent = '就是今天！加油！';
+            document.getElementById('exam-detail').textContent = '保持平常心，發揮最佳實力！';
+          } else {
+            document.getElementById('exam-days').textContent = `已結束 ${Math.abs(diffDays)} 天`;
+            document.getElementById('exam-detail').textContent = '該考試日期已過，可設定下一個新目標！';
+          }
+        }
+        [nameEl, dateEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('exam-clear').addEventListener('click', () => {
+          const d = new Date(); d.setDate(d.getDate() + 30);
+          dateEl.value = formatLocalDate(d);
+          calc();
+        });
+        document.getElementById('exam-copy').addEventListener('click', () => {
+          copyText(`${document.getElementById('exam-title-out').textContent} ${document.getElementById('exam-days').textContent}！`);
+        });
+        calc();
+      }
+
+      // 6. 學習時間計算器
+      else if (slug === 'study-time-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">目標總學習時數（小時）</label>
+                <input id="st-total" type="number" min="1" value="100" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">每日預計讀書（小時）</label>
+                <input id="st-daily" type="number" min="0.5" max="24" step="0.5" value="2.5" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">每週讀書天數（天）</label>
+                <input id="st-daysweek" type="number" min="1" max="7" value="6" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="st-copy" type="button" class="${btnPrimaryCls}">📋 複製讀書計畫</button>
+              <button id="st-clear" type="button" class="${btnSecondaryCls}">重設預設值</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">實際需要讀書天數</div>
+                <div id="st-need-days" class="text-2xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">預計達成目標日期</div>
+                <div id="st-finish-date" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">每日番茄鐘（25分專注）</div>
+                <div id="st-pomo" class="text-2xl font-black text-amber-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const tEl = document.getElementById('st-total');
+        const dEl = document.getElementById('st-daily');
+        const wEl = document.getElementById('st-daysweek');
+
+        function calc() {
+          const total = parseFloat(tEl.value);
+          const daily = parseFloat(dEl.value);
+          const dw = Math.min(7, Math.max(1, parseFloat(wEl.value) || 7));
+          if (isNaN(total) || isNaN(daily) || daily <= 0 || total <= 0) return;
+          const studyDays = Math.ceil(total / daily);
+          const calendarDays = Math.ceil((studyDays / dw) * 7);
+          const finish = new Date();
+          finish.setDate(finish.getDate() + calendarDays);
+          const pomodoros = Math.round((daily * 60) / 25);
+
+          document.getElementById('st-need-days').textContent = `${studyDays} 個讀書日`;
+          document.getElementById('st-finish-date').textContent = formatLocalDate(finish);
+          document.getElementById('st-pomo').textContent = `約 ${pomodoros} 顆番茄鐘`;
+        }
+        [tEl, dEl, wEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('st-clear').addEventListener('click', () => {
+          tEl.value = '100'; dEl.value = '2.5'; wEl.value = '6'; calc();
+        });
+        document.getElementById('st-copy').addEventListener('click', () => {
+          copyText(`目標 ${tEl.value} 小時，每天讀 ${dEl.value} 小時，共需 ${document.getElementById('st-need-days').textContent}，預計 ${document.getElementById('st-finish-date').textContent} 完成！`);
+        });
+        calc();
+      }
+
+      // 7. 毛利率計算器
+      else if (slug === 'gross-margin-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">商品銷售價格（元）</label>
+                <input id="gm-price" type="number" min="0" step="any" placeholder="例如：590" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">商品進貨 / 製造成本（元）</label>
+                <input id="gm-cost" type="number" min="0" step="any" placeholder="例如：280" class="${inputCls}" />
+              </div>
+            </div>
+            <div id="gm-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="gm-calc" type="button" class="${btnPrimaryCls}">計算毛利率</button>
+              <button id="gm-clear" type="button" class="${btnSecondaryCls}">清除</button>
+              <button id="gm-copy" type="button" class="${btnSecondaryCls}">📋 複製結果</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">毛利率（Gross Margin）</div>
+                <div id="gm-rate" class="text-3xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">單件毛利金額</div>
+                <div id="gm-profit" class="text-3xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">成本加成率（Markup）</div>
+                <div id="gm-markup" class="text-3xl font-black text-sky-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const pEl = document.getElementById('gm-price');
+        const cEl = document.getElementById('gm-cost');
+        const errEl = document.getElementById('gm-err');
+
+        function calc() {
+          errEl.classList.add('hidden');
+          const price = parseFloat(pEl.value);
+          const cost = parseFloat(cEl.value);
+          if (isNaN(price) || isNaN(cost)) return;
+          if (price <= 0) {
+            errEl.textContent = '⚠️ 商品售價必須大於 0';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          const profit = price - cost;
+          const margin = (profit / price) * 100;
+          const markup = cost > 0 ? (profit / cost) * 100 : 0;
+          document.getElementById('gm-rate').textContent = `${margin.toFixed(2)}%`;
+          document.getElementById('gm-profit').textContent = `${profit.toLocaleString('zh-TW')} 元`;
+          document.getElementById('gm-markup').textContent = cost > 0 ? `${markup.toFixed(2)}%` : '∞';
+        }
+        [pEl, cEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('gm-calc').addEventListener('click', calc);
+        document.getElementById('gm-clear').addEventListener('click', () => {
+          pEl.value = ''; cEl.value = ''; errEl.classList.add('hidden');
+          document.getElementById('gm-rate').textContent = '-';
+          document.getElementById('gm-profit').textContent = '-';
+          document.getElementById('gm-markup').textContent = '-';
+        });
+        document.getElementById('gm-copy').addEventListener('click', () => {
+          copyText(`毛利率：${document.getElementById('gm-rate').textContent}｜單件毛利：${document.getElementById('gm-profit').textContent}`);
+        });
+      }
+
+      // 8. 淨利計算器
+      else if (slug === 'net-profit-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">總營業收入（元）</label>
+                <input id="np-rev" type="number" min="0" placeholder="例如：100000" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">商品總進貨成本（元）</label>
+                <input id="np-cogs" type="number" min="0" placeholder="例如：42000" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">電商平台 / 金流抽成比例（%）</label>
+                <input id="np-fee-pct" type="number" min="0" max="100" step="any" value="8" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">廣告費、運費與其他管銷費用（元）</label>
+                <input id="np-opex" type="number" min="0" value="15000" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="np-calc" type="button" class="${btnPrimaryCls}">計算真實淨利</button>
+              <button id="np-clear" type="button" class="${btnSecondaryCls}">清除</button>
+              <button id="np-copy" type="button" class="${btnSecondaryCls}">📋 複製淨利報告</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">最終稅前淨利</div>
+                <div id="np-net" class="text-2xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">淨利率（Net Margin）</div>
+                <div id="np-margin" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">平台手續費支出</div>
+                <div id="np-fee-amt" class="text-2xl font-black text-amber-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const revEl = document.getElementById('np-rev');
+        const cogsEl = document.getElementById('np-cogs');
+        const feeEl = document.getElementById('np-fee-pct');
+        const opexEl = document.getElementById('np-opex');
+
+        function calc() {
+          const rev = parseFloat(revEl.value);
+          const cogs = parseFloat(cogsEl.value) || 0;
+          const feePct = parseFloat(feeEl.value) || 0;
+          const opex = parseFloat(opexEl.value) || 0;
+          if (isNaN(rev) || rev <= 0) return;
+          const feeAmt = (rev * feePct) / 100;
+          const net = rev - cogs - feeAmt - opex;
+          const margin = (net / rev) * 100;
+          document.getElementById('np-net').textContent = `${net.toLocaleString('zh-TW')} 元`;
+          document.getElementById('np-margin').textContent = `${margin.toFixed(2)}%`;
+          document.getElementById('np-fee-amt').textContent = `${feeAmt.toLocaleString('zh-TW')} 元`;
+        }
+        [revEl, cogsEl, feeEl, opexEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('np-calc').addEventListener('click', calc);
+        document.getElementById('np-clear').addEventListener('click', () => {
+          revEl.value = ''; cogsEl.value = ''; feeEl.value = '0'; opexEl.value = '0';
+          document.getElementById('np-net').textContent = '-';
+          document.getElementById('np-margin').textContent = '-';
+          document.getElementById('np-fee-amt').textContent = '-';
+        });
+        document.getElementById('np-copy').addEventListener('click', () => {
+          copyText(`實賺淨利：${document.getElementById('np-net').textContent}（淨利率 ${document.getElementById('np-margin').textContent}）`);
+        });
+      }
+
+      // 9. 營業額計算器
+      else if (slug === 'revenue-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">平均客單價（元）</label>
+                <input id="rev-aov" type="number" min="0" value="650" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">每日平均成交單數（筆）</label>
+                <input id="rev-orders" type="number" min="0" value="15" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">每月營業天數（天）</label>
+                <input id="rev-days" type="number" min="1" max="31" value="26" class="${inputCls}" />
+              </div>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button id="rev-copy" type="button" class="${btnPrimaryCls}">📋 複製營收預估</button>
+              <button id="rev-clear" type="button" class="${btnSecondaryCls}">清除</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">預估日營業額</div>
+                <div id="rev-daily" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">預估月營業額</div>
+                <div id="rev-monthly" class="text-2xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">預估年營業額（×12月）</div>
+                <div id="rev-yearly" class="text-2xl font-black text-sky-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const aovEl = document.getElementById('rev-aov');
+        const ordEl = document.getElementById('rev-orders');
+        const dayEl = document.getElementById('rev-days');
+
+        function calc() {
+          const aov = parseFloat(aovEl.value) || 0;
+          const ord = parseFloat(ordEl.value) || 0;
+          const days = parseFloat(dayEl.value) || 0;
+          const daily = aov * ord;
+          const monthly = daily * days;
+          const yearly = monthly * 12;
+          document.getElementById('rev-daily').textContent = `${daily.toLocaleString('zh-TW')} 元`;
+          document.getElementById('rev-monthly').textContent = `${monthly.toLocaleString('zh-TW')} 元`;
+          document.getElementById('rev-yearly').textContent = `${yearly.toLocaleString('zh-TW')} 元`;
+        }
+        [aovEl, ordEl, dayEl].forEach(el => el.addEventListener('input', calc));
+        document.getElementById('rev-clear').addEventListener('click', () => {
+          aovEl.value = ''; ordEl.value = ''; dayEl.value = '30'; calc();
+        });
+        document.getElementById('rev-copy').addEventListener('click', () => {
+          copyText(`預估月營業額：${document.getElementById('rev-monthly').textContent}｜年營業額：${document.getElementById('rev-yearly').textContent}`);
+        });
+        calc();
+      }
+
+      // 10. 日期差距計算器
+      else if (slug === 'date-difference-calculator') {
+        const nowObj = new Date();
+        const todayStr = formatLocalDate(nowObj);
+        const futureObj = new Date(); futureObj.setDate(futureObj.getDate() + 14);
+        const futureStr = formatLocalDate(futureObj);
+
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">開始日期</label>
+                <input id="dd-start" type="date" value="${todayStr}" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">結束日期</label>
+                <input id="dd-end" type="date" value="${futureStr}" class="${inputCls}" />
+              </div>
+            </div>
+            <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+              <input id="dd-inc" type="checkbox" class="w-4 h-4 accent-emerald-500" />
+              <span>包含結束當天（+1 天）</span>
+            </label>
+            <div class="flex flex-wrap gap-3">
+              <button id="dd-copy" type="button" class="${btnPrimaryCls}">📋 複製天數結果</button>
+              <button id="dd-clear" type="button" class="${btnSecondaryCls}">重設為今天</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">總相隔天數</div>
+                <div id="dd-total" class="text-3xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">工作日（週一至週五）</div>
+                <div id="dd-work" class="text-3xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">週數換算</div>
+                <div id="dd-weeks" class="text-2xl font-black text-sky-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const sEl = document.getElementById('dd-start');
+        const eEl = document.getElementById('dd-end');
+        const incEl = document.getElementById('dd-inc');
+
+        function calc() {
+          if (!sEl.value || !eEl.value) return;
+          const d1 = new Date(sEl.value + 'T00:00:00');
+          const d2 = new Date(eEl.value + 'T00:00:00');
+          if (isNaN(d1.getTime()) || isNaN(d2.getTime())) return;
+          const start = d1 <= d2 ? d1 : d2;
+          const end = d1 <= d2 ? d2 : d1;
+          let diff = Math.round((end - start) / (1000 * 60 * 60 * 24));
+          if (incEl.checked) diff += 1;
+
+          let workdays = 0;
+          const cur = new Date(start);
+          const limit = new Date(end);
+          if (!incEl.checked) limit.setDate(limit.getDate() - 1);
+          while (cur <= limit) {
+            const day = cur.getDay();
+            if (day !== 0 && day !== 6) workdays++;
+            cur.setDate(cur.getDate() + 1);
+          }
+          document.getElementById('dd-total').textContent = `${diff} 天`;
+          document.getElementById('dd-work').textContent = `${workdays} 天`;
+          document.getElementById('dd-weeks').textContent = `${Math.floor(diff / 7)} 週 ${diff % 7} 天`;
+        }
+        [sEl, eEl, incEl].forEach(el => el.addEventListener('change', calc));
+        document.getElementById('dd-clear').addEventListener('click', () => {
+          sEl.value = todayStr; eEl.value = todayStr; incEl.checked = false; calc();
+        });
+        document.getElementById('dd-copy').addEventListener('click', () => {
+          copyText(`${sEl.value} 至 ${eEl.value} 共 ${document.getElementById('dd-total').textContent}（工作日 ${document.getElementById('dd-work').textContent}）`);
+        });
+        calc();
+      }
+
+      // 11. 年齡計算器
+      else if (slug === 'age-calculator') {
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div>
+              <label class="block text-sm font-bold mb-1.5">請選擇西元出生年月日</label>
+              <input id="age-dob" type="date" value="2002-06-15" class="${inputCls} max-w-sm" />
+            </div>
+            <div id="age-err" class="hidden text-sm text-rose-500 font-semibold"></div>
+            <div class="flex flex-wrap gap-3">
+              <button id="age-copy" type="button" class="${btnPrimaryCls}">📋 複製年齡資訊</button>
+              <button id="age-clear" type="button" class="${btnSecondaryCls}">清除</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">精確足歲（實歲）</div>
+                <div id="age-exact" class="text-2xl font-black text-emerald-500">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">台灣傳統虛歲 / 生肖</div>
+                <div id="age-zodiac" class="text-2xl font-black text-slate-900 dark:text-white">-</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500 mb-1">下次生日倒數</div>
+                <div id="age-next" class="text-2xl font-black text-amber-500">-</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const dobEl = document.getElementById('age-dob');
+        const errEl = document.getElementById('age-err');
+        const zodiacs = ['猴', '雞', '狗', '豬', '鼠', '牛', '虎', '兔', '龍', '蛇', '馬', '羊'];
+
+        function calc() {
+          errEl.classList.add('hidden');
+          if (!dobEl.value) return;
+          const dob = new Date(dobEl.value + 'T00:00:00');
+          const now = new Date();
+          now.setHours(0, 0, 0, 0);
+          if (isNaN(dob.getTime())) return;
+          if (dob > now) {
+            errEl.textContent = '⚠️ 出生日期不可晚於今天';
+            errEl.classList.remove('hidden');
+            return;
+          }
+          let years = now.getFullYear() - dob.getFullYear();
+          let months = now.getMonth() - dob.getMonth();
+          let days = now.getDate() - dob.getDate();
+          if (days < 0) {
+            months--;
+            const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+            days += prevMonth.getDate();
+          }
+          if (months < 0) {
+            years--;
+            months += 12;
+          }
+          const nominal = now.getFullYear() - dob.getFullYear() + 1;
+          const zodiac = zodiacs[dob.getFullYear() % 12];
+
+          let nextBday = new Date(now.getFullYear(), dob.getMonth(), dob.getDate());
+          if (nextBday < now) nextBday.setFullYear(now.getFullYear() + 1);
+          const toNext = Math.round((nextBday - now) / (1000 * 60 * 60 * 24));
+
+          document.getElementById('age-exact').textContent = `${years} 歲 ${months} 個月 ${days} 天`;
+          document.getElementById('age-zodiac').textContent = `虛歲 ${nominal} 歲 · 屬${zodiac}`;
+          document.getElementById('age-next').textContent = toNext === 0 ? '今天生日快樂！🎂' : `還有 ${toNext} 天`;
+        }
+        dobEl.addEventListener('change', calc);
+        document.getElementById('age-clear').addEventListener('click', () => {
+          dobEl.value = '';
+          errEl.classList.add('hidden');
+          document.getElementById('age-exact').textContent = '-';
+          document.getElementById('age-zodiac').textContent = '-';
+          document.getElementById('age-next').textContent = '-';
+        });
+        document.getElementById('age-copy').addEventListener('click', () => {
+          copyText(`實歲：${document.getElementById('age-exact').textContent}（${document.getElementById('age-zodiac').textContent}）`);
+        });
+        calc();
+      }
+
+      // 12. 時間單位轉換器
+      else if (slug === 'time-unit-converter') {
+        const units = [
+          { id: 'ms', name: '毫秒 (ms)', factor: 0.001 },
+          { id: 'sec', name: '秒 (sec)', factor: 1 },
+          { id: 'min', name: '分鐘 (min)', factor: 60 },
+          { id: 'hr', name: '小時 (hr)', factor: 3600 },
+          { id: 'day', name: '天 (day)', factor: 86400 },
+          { id: 'week', name: '週 (week)', factor: 604800 },
+          { id: 'year', name: '年 (365天)', factor: 31536000 }
+        ];
+        ws.innerHTML = `
+          <div class="space-y-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">輸入時間數值</label>
+                <input id="tu-val" type="number" step="any" value="120" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">選擇原始單位</label>
+                <select id="tu-unit" class="${inputCls}">
+                  ${units.map(u => `<option value="${u.id}" ${u.id === 'min' ? 'selected' : ''}>${u.name}</option>`).join('')}
+                </select>
+              </div>
+            </div>
+            <div id="tu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+          </div>
+        `;
+        const valEl = document.getElementById('tu-val');
+        const unitEl = document.getElementById('tu-unit');
+
+        function calc() {
+          const val = parseFloat(valEl.value);
+          const uObj = units.find(u => u.id === unitEl.value);
+          const grid = document.getElementById('tu-grid');
+          if (isNaN(val) || !uObj) {
+            grid.innerHTML = '';
+            return;
+          }
+          const totalSec = val * uObj.factor;
+          grid.innerHTML = units.map(u => {
+            const converted = totalSec / u.factor;
+            const formatted = Number.isInteger(converted) ? converted.toLocaleString('zh-TW') : converted.toLocaleString('zh-TW', { maximumFractionDigits: 6 });
+            return `
+              <button type="button" onclick="copyText('${formatted} ${u.name}')" title="點擊複製此單位數值" class="text-left cursor-pointer p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 hover:border-emerald-500 transition-colors">
+                <div class="text-xs text-slate-500 mb-1">${u.name}</div>
+                <div class="text-xl font-black text-slate-900 dark:text-white truncate">${formatted}</div>
+              </button>
+            `;
+          }).join('');
+        }
+        [valEl, unitEl].forEach(el => el.addEventListener('input', calc));
+        calc();
+      }
+
+      // 13. 字數統計器
+      else if (slug === 'word-counter') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <textarea id="wc-text" rows="7" placeholder="請在此輸入或貼上您的中文文章、英文報告、社群貼文..." class="${inputCls} leading-relaxed"></textarea>
+            <div class="flex flex-wrap gap-3">
+              <button id="wc-copy" type="button" class="${btnPrimaryCls}">📋 複製統計數據</button>
+              <button id="wc-clear" type="button" class="${btnSecondaryCls}">清空文字</button>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">總字元數（含空白）</div>
+                <div id="wc-total" class="text-2xl font-black text-emerald-500">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">總字元數（不含空白）</div>
+                <div id="wc-nospace" class="text-2xl font-black text-slate-900 dark:text-white">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">純中文字數</div>
+                <div id="wc-zh" class="text-2xl font-black text-sky-500">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">英文單字數（Words）</div>
+                <div id="wc-en" class="text-2xl font-black text-amber-500">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">段落 / 行數</div>
+                <div id="wc-lines" class="text-2xl font-black text-slate-900 dark:text-white">0</div>
+              </div>
+              <div class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+                <div class="text-xs text-slate-500">預估閱讀時間</div>
+                <div id="wc-read" class="text-2xl font-black text-slate-900 dark:text-white">0 秒</div>
+              </div>
+            </div>
+          </div>
+        `;
+        const txtEl = document.getElementById('wc-text');
+        function calc() {
+          const text = txtEl.value;
+          const total = text.length;
+          const noSpace = text.replace(/\s/g, '').length;
+          const zhMatches = text.match(/[\u4e00-\u9fff]/g);
+          const zhCount = zhMatches ? zhMatches.length : 0;
+          const enMatches = text.match(/[a-zA-Z0-9]+(?:['’-][a-zA-Z0-9]+)*/g);
+          const enCount = enMatches ? enMatches.length : 0;
+          const lines = text.trim() === '' ? 0 : text.split(/\r\n|\r|\n/).filter(l => l.trim().length > 0).length;
+          const readSec = Math.ceil(((zhCount + enCount) / 350) * 60);
+
+          document.getElementById('wc-total').textContent = total.toLocaleString('zh-TW');
+          document.getElementById('wc-nospace').textContent = noSpace.toLocaleString('zh-TW');
+          document.getElementById('wc-zh').textContent = zhCount.toLocaleString('zh-TW');
+          document.getElementById('wc-en').textContent = enCount.toLocaleString('zh-TW');
+          document.getElementById('wc-lines').textContent = lines.toLocaleString('zh-TW');
+          document.getElementById('wc-read').textContent = readSec < 60 ? `${readSec} 秒` : `約 ${Math.ceil(readSec / 60)} 分鐘`;
+        }
+        txtEl.addEventListener('input', calc);
+        document.getElementById('wc-clear').addEventListener('click', () => { txtEl.value = ''; calc(); });
+        document.getElementById('wc-copy').addEventListener('click', () => {
+          copyText(`總字元（不含空白）：${document.getElementById('wc-nospace').textContent}｜中文字數：${document.getElementById('wc-zh').textContent}｜英文單字：${document.getElementById('wc-en').textContent}`);
+        });
+      }
+
+      // 14. 英文字母大小寫轉換器
+      else if (slug === 'case-converter') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <textarea id="cc-text" rows="6" placeholder="Paste your English text here... 例如：hello world! welcome to forlord." class="${inputCls}"></textarea>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="convertCase('upper')" class="${btnPrimaryCls}">全部大寫 (UPPERCASE)</button>
+              <button type="button" onclick="convertCase('lower')" class="${btnSecondaryCls}">全部小寫 (lowercase)</button>
+              <button type="button" onclick="convertCase('title')" class="${btnSecondaryCls}">單字首字大寫 (Title Case)</button>
+              <button type="button" onclick="convertCase('sentence')" class="${btnSecondaryCls}">句首大寫 (Sentence case)</button>
+              <button type="button" onclick="copyText(document.getElementById('cc-text').value)" class="${btnSecondaryCls}">📋 複製文字</button>
+              <button type="button" onclick="document.getElementById('cc-text').value=''" class="${btnSecondaryCls}">清除</button>
+            </div>
+          </div>
+        `;
+        window.convertCase = (type) => {
+          const el = document.getElementById('cc-text');
+          const v = el.value;
+          if (!v.trim()) { showToast('⚠️ 請先輸入英文內容'); return; }
+          if (type === 'upper') el.value = v.toUpperCase();
+          else if (type === 'lower') el.value = v.toLowerCase();
+          else if (type === 'title') {
+            el.value = v.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+          } else if (type === 'sentence') {
+            el.value = v.toLowerCase().replace(/(^\s*\w|[.!?]\s*\w)/g, c => c.toUpperCase());
+          }
+          showToast('已完成大小寫轉換！');
+        };
+      }
+
+      // 15. 空白與多餘換行清理器
+      else if (slug === 'text-cleaner') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <textarea id="tc-text" rows="7" placeholder="請貼上從 PDF、論文或網頁複製過來的雜亂文字..." class="${inputCls}"></textarea>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="cleanText('empty-lines')" class="${btnPrimaryCls}">清除多餘空行與前後空白</button>
+              <button type="button" onclick="cleanText('merge-lines')" class="${btnSecondaryCls}">合併所有斷行為同一段</button>
+              <button type="button" onclick="cleanText('extra-spaces')" class="${btnSecondaryCls}">合併重複空格為單一空白</button>
+              <button type="button" onclick="copyText(document.getElementById('tc-text').value)" class="${btnSecondaryCls}">📋 複製清理結果</button>
+              <button type="button" onclick="document.getElementById('tc-text').value=''" class="${btnSecondaryCls}">清除</button>
+            </div>
+          </div>
+        `;
+        window.cleanText = (mode) => {
+          const el = document.getElementById('tc-text');
+          let v = el.value;
+          if (!v.trim()) { showToast('⚠️ 請先貼上需要清理的文字'); return; }
+          if (mode === 'empty-lines') {
+            v = v.split(/\r?\n/).map(line => line.trim()).filter(line => line.length > 0).join('\n');
+          } else if (mode === 'merge-lines') {
+            v = v.replace(/\s*\r?\n\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+          } else if (mode === 'extra-spaces') {
+            v = v.split(/\r?\n/).map(line => line.replace(/[ \t]{2,}/g, ' ').trim()).join('\n');
+          }
+          el.value = v;
+          showToast('文字排版已清理乾淨！');
+        };
+      }
+    }
+
+      // 16. 圖片壓縮與格式轉換器
+      else if (slug === 'image-compressor-converter') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div>
+              <label class="block text-sm font-bold mb-1.5">選擇圖片檔案</label>
+              <input id="ic-file" type="file" accept="image/*" class="${inputCls}" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">輸出格式</label>
+                <select id="ic-fmt" class="${inputCls}">
+                  <option value="image/webp">WebP（推薦，體積小）</option>
+                  <option value="image/jpeg">JPEG</option>
+                  <option value="image/png">PNG</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">畫質（0.1 ～ 1.0）</label>
+                <input id="ic-qual" type="number" min="0.1" max="1" step="0.05" value="0.82" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">最大寬度（px，0＝原尺寸）</label>
+                <input id="ic-maxw" type="number" min="0" value="0" class="${inputCls}" />
+              </div>
+            </div>
+            <button id="ic-run" type="button" class="${btnPrimaryCls}">壓縮轉換並下載</button>
+            <div id="ic-info" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">尚未選擇圖片</div>
+          </div>
+        `;
+        document.getElementById('ic-run').addEventListener('click', () => {
+          const file = document.getElementById('ic-file').files[0];
+          if (!file) { showToast('⚠️ 請先選擇一張圖片'); return; }
+          const fmt = document.getElementById('ic-fmt').value;
+          const qual = Math.min(1, Math.max(0.1, parseFloat(document.getElementById('ic-qual').value) || 0.82));
+          const maxW = Math.max(0, parseInt(document.getElementById('ic-maxw').value, 10) || 0);
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (maxW > 0 && w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+            const canvas = document.createElement('canvas');
+            canvas.width = w; canvas.height = h;
+            canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+            canvas.toBlob(blob => {
+              if (!blob) { showToast('⚠️ 圖片處理失敗'); return; }
+              const ext = fmt.split('/')[1];
+              const url = URL.createObjectURL(blob);
+              const a = document.createElement('a');
+              a.href = url;
+              a.download = `forlord-${Date.now()}.${ext}`;
+              a.click();
+              setTimeout(() => URL.revokeObjectURL(url), 1000);
+              document.getElementById('ic-info').textContent =
+                `原始大小：${(file.size / 1024).toFixed(1)} KB → 輸出大小：${(blob.size / 1024).toFixed(1)} KB（尺寸：${w} × ${h} px）`;
+              showToast('圖片處理完成並開始下載！');
+            }, fmt, qual);
+          };
+          img.src = URL.createObjectURL(file);
+        });
+      }
+
+      // 17. 純淨文件轉 PDF 工具
+      else if (slug === 'clean-document-to-pdf') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div>
+              <label class="block text-sm font-bold mb-1.5">文件標題</label>
+              <input id="pdf-t" type="text" value="FORLORD 文件摘要" class="${inputCls}" />
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-1.5">文件內容</label>
+              <textarea id="pdf-b" rows="7" placeholder="輸入或貼上欲匯出為 PDF 的文字內容..." class="${inputCls}"></textarea>
+            </div>
+            <button id="pdf-go" type="button" class="${btnPrimaryCls}">產生並列印 / 儲存為 PDF</button>
+          </div>
+        `;
+        document.getElementById('pdf-go').addEventListener('click', () => {
+          const title = escapeHtmlAttr(document.getElementById('pdf-t').value || 'FORLORD Document');
+          const body = escapeHtmlAttr(document.getElementById('pdf-b').value || '');
+          const win = window.open('', '_blank');
+          if (!win) { showToast('⚠️ 瀏覽器阻擋了彈出視窗，請允許彈出視窗'); return; }
+          win.document.write(`<!DOCTYPE html><html><head><title>${title}</title><style>body{font-family:"Noto Sans TC",sans-serif;max-width:740px;margin:40px auto;padding:0 24px;line-height:1.8;color:#111}h1{border-bottom:2px solid #10b981;padding-bottom:10px;margin-bottom:20px}pre{white-space:pre-wrap;font-family:inherit;font-size:15px}</style></head><body><h1>${title}</h1><pre>${body}</pre><script>window.onload=function(){window.print();};<\/script></body></html>`);
+          win.document.close();
+        });
+      }
+
+      // 18. JSON 格式化與驗證器
+      else if (slug === 'json-formatter-validator') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <textarea id="jf-in" rows="7" placeholder='{"brand":"FORLORD","free":true}' class="${inputCls} font-mono text-sm"></textarea>
+            <div class="flex flex-wrap gap-3">
+              <button id="jf-fmt" type="button" class="${btnPrimaryCls}">美化排版</button>
+              <button id="jf-min" type="button" class="${btnSecondaryCls}">壓縮單行</button>
+              <button id="jf-cpy" type="button" class="${btnSecondaryCls}">📋 複製 JSON</button>
+            </div>
+            <div id="jf-st" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-sm font-semibold text-emerald-500">等待輸入 JSON</div>
+          </div>
+        `;
+        const ta = document.getElementById('jf-in');
+        const st = document.getElementById('jf-st');
+        document.getElementById('jf-fmt').addEventListener('click', () => {
+          try { ta.value = JSON.stringify(JSON.parse(ta.value), null, 2); st.textContent = '✓ JSON 格式合法，已完成美化縮排'; }
+          catch (e) { st.textContent = '⚠️ 語法錯誤：' + e.message; }
+        });
+        document.getElementById('jf-min').addEventListener('click', () => {
+          try { ta.value = JSON.stringify(JSON.parse(ta.value)); st.textContent = '✓ JSON 格式合法，已完成壓縮'; }
+          catch (e) { st.textContent = '⚠️ 語法錯誤：' + e.message; }
+        });
+        document.getElementById('jf-cpy').addEventListener('click', () => copyText(ta.value));
+      }
+
+      // 19. UUID 產生器與 Base64/URL 編解碼
+      else if (slug === 'uuid-base64-codec') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center gap-3">
+              <button id="ub-uuid" type="button" class="${btnPrimaryCls}">產生 UUID v4</button>
+              <div id="ub-uuid-out" class="flex-1 p-3 rounded-xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 font-mono text-sm select-all">點擊左側按鈕產生 UUID</div>
+            </div>
+            <textarea id="ub-in" rows="4" placeholder="輸入要進行 Base64 或 URL 編解碼的文字..." class="${inputCls}"></textarea>
+            <div class="flex flex-wrap gap-2.5">
+              <button id="ub-b64e" type="button" class="${btnSecondaryCls}">Base64 編碼</button>
+              <button id="ub-b64d" type="button" class="${btnSecondaryCls}">Base64 解碼</button>
+              <button id="ub-urle" type="button" class="${btnSecondaryCls}">URL 編碼</button>
+              <button id="ub-urld" type="button" class="${btnSecondaryCls}">URL 解碼</button>
+            </div>
+            <div id="ub-out" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 font-mono text-sm break-all">-</div>
+          </div>
+        `;
+        const makeUuid = () => {
+          if (crypto && crypto.randomUUID) return crypto.randomUUID();
+          return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, c => {
+            const r = Math.random() * 16 | 0;
+            const v = c === 'x' ? r : (r & 0x3 | 0x8);
+            return v.toString(16);
+          });
+        };
+        document.getElementById('ub-uuid').addEventListener('click', () => {
+          const id = makeUuid();
+          document.getElementById('ub-uuid-out').textContent = id;
+          copyText(id);
+        });
+        const inp = document.getElementById('ub-in');
+        const out = document.getElementById('ub-out');
+        document.getElementById('ub-b64e').addEventListener('click', () => {
+          out.textContent = btoa(unescape(encodeURIComponent(inp.value)));
+        });
+        document.getElementById('ub-b64d').addEventListener('click', () => {
+          try { out.textContent = decodeURIComponent(escape(atob(inp.value.trim()))); }
+          catch (e) { out.textContent = '⚠️ 無效的 Base64 字串'; }
+        });
+        document.getElementById('ub-urle').addEventListener('click', () => {
+          out.textContent = encodeURIComponent(inp.value);
+        });
+        document.getElementById('ub-urld').addEventListener('click', () => {
+          try { out.textContent = decodeURIComponent(inp.value); }
+          catch (e) { out.textContent = '⚠️ 無效的 URL 編碼'; }
+        });
+      }
+
+      // 20. 結構化 AI 提示詞產生器
+      else if (slug === 'ai-prompt-builder') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">AI 扮演角色</label>
+                <input id="ap-role" type="text" placeholder="例如：資深產品經理 / 英文家教" class="${inputCls}" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">期望輸出格式</label>
+                <input id="ap-fmt" type="text" placeholder="例如：條列重點 + 比較表格" class="${inputCls}" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-bold mb-1.5">任務目標與背景說明</label>
+              <textarea id="ap-task" rows="5" placeholder="清楚描述你想讓 AI 協助完成的事情..." class="${inputCls}"></textarea>
+            </div>
+            <button id="ap-gen" type="button" class="${btnPrimaryCls}">組裝並複製 Prompt</button>
+            <div id="ap-out" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 font-mono text-sm whitespace-pre-wrap">點擊上方按鈕產生提示詞</div>
+          </div>
+        `;
+        document.getElementById('ap-gen').addEventListener('click', () => {
+          const role = document.getElementById('ap-role').value.trim() || '專業助理';
+          const fmt = document.getElementById('ap-fmt').value.trim() || '清楚、有條理的回答';
+          const task = document.getElementById('ap-task').value.trim() || '[請填入具體任務內容]';
+          const prompt = `【角色設定】請擔任${role}。
+【任務目標】${task}
+【輸出格式】${fmt}
+【回答原則】內容精準、實用，避免空泛贅字。`;
+          document.getElementById('ap-out').textContent = prompt;
+          copyText(prompt);
+        });
+      }
+
+      // 21. 專注番茄鐘計時器
+      else if (slug === 'focus-pomodoro-timer') {
+        let secs = 25 * 60;
+        let intervalId = null;
+        ws.innerHTML = `
+          <div class="space-y-6 text-center">
+            <div class="p-8 rounded-3xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800">
+              <div id="pm-mode" class="text-xs font-bold tracking-wider uppercase text-emerald-500 mb-2">專注時段（25 分鐘）</div>
+              <div id="pm-disp" class="text-5xl sm:text-6xl font-black font-mono text-slate-900 dark:text-white">25:00</div>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3">
+              <button id="pm-start" type="button" class="${btnPrimaryCls}">開始計時</button>
+              <button id="pm-pause" type="button" class="${btnSecondaryCls}">暫停</button>
+              <button id="pm-25" type="button" class="${btnSecondaryCls}">重設 25 分鐘</button>
+              <button id="pm-5" type="button" class="${btnSecondaryCls}">切換 5 分鐘休息</button>
+            </div>
+          </div>
+        `;
+        const disp = document.getElementById('pm-disp');
+        const modeEl = document.getElementById('pm-mode');
+        const renderClock = () => {
+          if (!disp) return;
+          const m = String(Math.floor(secs / 60)).padStart(2, '0');
+          const s = String(secs % 60).padStart(2, '0');
+          disp.textContent = `${m}:${s}`;
+          document.title = `${m}:${s} — FORLORD`;
+        };
+        document.getElementById('pm-start').addEventListener('click', () => {
+          if (intervalId) return;
+          intervalId = setInterval(() => {
+            if (!document.getElementById('pm-disp')) { clearInterval(intervalId); intervalId = null; return; }
+            if (secs > 0) { secs--; renderClock(); }
+            else { clearInterval(intervalId); intervalId = null; showToast('⏰ 時間到！'); }
+          }, 1000);
+        });
+        document.getElementById('pm-pause').addEventListener('click', () => { clearInterval(intervalId); intervalId = null; });
+        document.getElementById('pm-25').addEventListener('click', () => { clearInterval(intervalId); intervalId = null; secs = 25 * 60; modeEl.textContent = '專注時段（25 分鐘）'; renderClock(); });
+        document.getElementById('pm-5').addEventListener('click', () => { clearInterval(intervalId); intervalId = null; secs = 5 * 60; modeEl.textContent = '休息時段（5 分鐘）'; renderClock(); });
+      }
+
+      // 22. 本機影音檔案資訊檢測器
+      else if (slug === 'local-media-inspector') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <input id="mi-file" type="file" accept="video/*,audio/*" class="${inputCls}" />
+            <div id="mi-info" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-sm text-slate-600 dark:text-slate-300">尚未選擇影音檔案</div>
+            <video id="mi-vid" controls class="w-full max-h-72 rounded-2xl bg-black hidden"></video>
+          </div>
+        `;
+        document.getElementById('mi-file').addEventListener('change', e => {
+          const f = e.target.files[0];
+          if (!f) return;
+          const url = URL.createObjectURL(f);
+          const vid = document.getElementById('mi-vid');
+          vid.classList.remove('hidden');
+          vid.src = url;
+          vid.onloadedmetadata = () => {
+            document.getElementById('mi-info').textContent =
+              `檔名：${f.name}｜類型：${f.type || '未知'}｜大小：${(f.size / (1024 * 1024)).toFixed(2)} MB｜時長：${vid.duration.toFixed(1)} 秒｜解析度：${vid.videoWidth || 0} × ${vid.videoHeight || 0}`;
+          };
+        });
+      }
+
+      // 23. 瀏覽器與網路環境診斷
+      else if (slug === 'browser-network-diagnostics') {
+        const conn = navigator.connection || {};
+        ws.innerHTML = `
+          <div class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 font-mono text-xs sm:text-sm space-y-2 leading-relaxed">
+            <div>連線狀態：${navigator.onLine ? 'ONLINE（已連線）' : 'OFFLINE（離線）'}</div>
+            <div>預估網路類型：${conn.effectiveType || '未提供'}</div>
+            <div>預估下載頻寬：${conn.downlink ? conn.downlink + ' Mbps' : '未提供'}</div>
+            <div>瀏覽器語系：${navigator.language}</div>
+            <div>系統時區：${Intl.DateTimeFormat().resolvedOptions().timeZone}</div>
+            <div>螢幕解析度：${window.screen.width} × ${window.screen.height}（DPR: ${window.devicePixelRatio}）</div>
+            <div class="break-all">User-Agent：${navigator.userAgent}</div>
+          </div>
+        `;
+      }
+
+      // 24. 色碼轉換與 WCAG 對比度檢查
+      else if (slug === 'color-contrast-checker') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-bold mb-1.5">文字前景色</label>
+                <input id="cc-fg" type="color" value="#10b981" class="w-full h-12 rounded-xl cursor-pointer bg-transparent" />
+              </div>
+              <div>
+                <label class="block text-sm font-bold mb-1.5">背景顏色</label>
+                <input id="cc-bg" type="color" value="#060B19" class="w-full h-12 rounded-xl cursor-pointer bg-transparent" />
+              </div>
+            </div>
+            <div id="cc-prev" class="p-6 rounded-2xl border border-slate-200 dark:border-slate-800 text-center font-bold text-lg">
+              FORLORD — EVERYTHING. MADE SIMPLE.
+            </div>
+            <div id="cc-out" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-sm font-mono"></div>
+          </div>
+        `;
+        const lum = hex => {
+          const rgb = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255)
+            .map(c => c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4));
+          return 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2];
+        };
+        const updateCol = () => {
+          const fg = document.getElementById('cc-fg').value;
+          const bg = document.getElementById('cc-bg').value;
+          const prev = document.getElementById('cc-prev');
+          prev.style.color = fg; prev.style.backgroundColor = bg;
+          const l1 = lum(fg), l2 = lum(bg);
+          const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+          const grade = ratio >= 7 ? '符合 WCAG AAA 高對比標準' : ratio >= 4.5 ? '符合 WCAG AA 建議標準' : '對比度偏低，建議調整明暗';
+          document.getElementById('cc-out').textContent = `前景色：${fg.toUpperCase()}｜背景色：${bg.toUpperCase()}｜對比度：${ratio.toFixed(2)} : 1（${grade}）`;
+        };
+        document.getElementById('cc-fg').addEventListener('input', updateCol);
+        document.getElementById('cc-bg').addEventListener('input', updateCol);
+        updateCol();
+      }
+
+      // 25. 高強度密碼與 SHA-256 雜湊
+      else if (slug === 'password-sha256-generator') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-end gap-3">
+              <div class="w-40">
+                <label class="block text-sm font-bold mb-1.5">密碼長度（8～64）</label>
+                <input id="ps-len" type="number" min="8" max="64" value="20" class="${inputCls}" />
+              </div>
+              <button id="ps-gen" type="button" class="${btnPrimaryCls}">產生安全密碼</button>
+            </div>
+            <div id="ps-out" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 font-mono text-sm break-all"></div>
+            <div>
+              <label class="block text-sm font-bold mb-1.5">SHA-256 雜湊輸入</label>
+              <input id="ps-hin" type="text" placeholder="輸入文字以計算 SHA-256..." class="${inputCls}" />
+            </div>
+            <div id="ps-hout" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 font-mono text-xs break-all">輸入上方文字後顯示 SHA-256</div>
+          </div>
+        `;
+        const genPw = () => {
+          const len = Math.min(64, Math.max(8, parseInt(document.getElementById('ps-len').value, 10) || 20));
+          const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#$%^&*_-+=';
+          const arr = new Uint32Array(len);
+          crypto.getRandomValues(arr);
+          document.getElementById('ps-out').textContent = Array.from(arr, x => chars[x % chars.length]).join('');
+        };
+        document.getElementById('ps-gen').addEventListener('click', genPw);
+        document.getElementById('ps-hin').addEventListener('input', async e => {
+          if (!crypto || !crypto.subtle) { document.getElementById('ps-hout').textContent = '目前環境不支援 Web Crypto'; return; }
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(e.target.value));
+          document.getElementById('ps-hout').textContent = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+        });
+        genPw();
+      }
+
+      // 26. CSV 與 JSON 雙向轉換器
+      else if (slug === 'csv-json-converter') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <textarea id="cj-in" rows="6" placeholder="name,role,score&#10;Alice,PM,95&#10;Bob,Engineer,98" class="${inputCls} font-mono text-sm"></textarea>
+            <div class="flex flex-wrap gap-3">
+              <button id="cj-2j" type="button" class="${btnPrimaryCls}">CSV → JSON</button>
+              <button id="cj-2c" type="button" class="${btnSecondaryCls}">JSON → CSV</button>
+              <button id="cj-cpy" type="button" class="${btnSecondaryCls}">📋 複製結果</button>
+            </div>
+            <div id="cj-out" class="p-4 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 font-mono text-xs whitespace-pre-wrap">轉換結果將顯示於此</div>
+          </div>
+        `;
+        const inp = document.getElementById('cj-in');
+        const out = document.getElementById('cj-out');
+        document.getElementById('cj-2j').addEventListener('click', () => {
+          const lines = inp.value.trim().split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) { out.textContent = '⚠️ 請至少輸入標題列與一筆資料列'; return; }
+          const headers = lines[0].split(',').map(h => h.trim());
+          const rows = lines.slice(1).map(l => {
+            const cols = l.split(',');
+            return Object.fromEntries(headers.map((h, i) => [h, (cols[i] || '').trim()]));
+          });
+          out.textContent = JSON.stringify(rows, null, 2);
+        });
+        document.getElementById('cj-2c').addEventListener('click', () => {
+          try {
+            const arr = JSON.parse(inp.value);
+            if (!Array.isArray(arr) || !arr.length) { out.textContent = '⚠️ 請輸入非空的 JSON 陣列'; return; }
+            const keys = Object.keys(arr[0]);
+            out.textContent = [keys.join(','), ...arr.map(r => keys.map(k => JSON.stringify(r[k] ?? '')).join(','))].join('\n');
+          } catch (e) { out.textContent = '⚠️ 無效的 JSON 格式'; }
+        });
+        document.getElementById('cj-cpy').addEventListener('click', () => copyText(out.textContent));
+      }
+
+      // 27. 隨機數字與抽籤產生器
+      else if (slug === 'random-number-picker') {
+        ws.innerHTML = `
+          <div class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div><label class="block text-sm font-bold mb-1.5">最小值</label><input id="rn-min" type="number" value="1" class="${inputCls}" /></div>
+              <div><label class="block text-sm font-bold mb-1.5">最大值</label><input id="rn-max" type="number" value="100" class="${inputCls}" /></div>
+              <div><label class="block text-sm font-bold mb-1.5">抽出數量（1～50）</label><input id="rn-cnt" type="number" min="1" max="50" value="3" class="${inputCls}" /></div>
+            </div>
+            <button id="rn-go" type="button" class="${btnPrimaryCls}">立即產生隨機數字</button>
+            <div id="rn-out" class="p-5 rounded-2xl bg-slate-50 dark:bg-navy-950 border border-slate-200 dark:border-slate-800 text-2xl font-black text-emerald-500">-</div>
+          </div>
+        `;
+        document.getElementById('rn-go').addEventListener('click', () => {
+          const min = parseInt(document.getElementById('rn-min').value, 10);
+          const max = parseInt(document.getElementById('rn-max').value, 10);
+          const cnt = Math.min(50, Math.max(1, parseInt(document.getElementById('rn-cnt').value, 10) || 1));
+          if (isNaN(min) || isNaN(max) || min > max) { showToast('⚠️ 請確認最小值不大於最大值'); return; }
+          const results = [];
+          for (let i = 0; i < cnt; i++) {
+            results.push(Math.floor(Math.random() * (max - min + 1)) + min);
+          }
+          document.getElementById('rn-out').textContent = results.join(' , ');
+        });
+      }
+
+    // ==========================================
+    // 9. 啟動初始化
+    // ==========================================
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+    });
+    document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+    });
+    window.addEventListener('hashchange', renderRoute);
+
+
+    const LANG_STORAGE_KEY = 'forlord_lang_v1';
+    const langSel = document.getElementById('forlord-lang-select');
+    if (langSel) {
+      const savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'zh-Hant';
+      langSel.value = savedLang;
+      document.documentElement.lang = savedLang;
+      langSel.addEventListener('change', (e) => {
+        const val = e.target.value;
+        localStorage.setItem(LANG_STORAGE_KEY, val);
+        document.documentElement.lang = val;
+        showToast(val === 'en' ? 'Language: English' : val === 'zh-Hans' ? '已切换为简体中文' : '已切換為繁體中文');
+      });
+    }
+
+    applyTheme(state.theme);
+    updateFavBadge();
+    renderRoute();
   </script>
 </body>
 </html>
